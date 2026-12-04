@@ -17,6 +17,7 @@ Disallow: /brisa-sites/admin
 Disallow: /curso/admin
 Disallow: /dashboard_index
 Disallow: /meper
+Disallow: /comida
 Disallow: /hf
 Disallow: /openai/recommend
 Disallow: /playlists/callback

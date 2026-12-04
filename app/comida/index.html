@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F5EFE3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Comer para rodar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5EFE3; --paper:#FFFBF4; --ink:#1E2722; --muted:#5E675F; --line:#E2D8C6;
+  --green:#2E5B45; --green-2:#DCE8DF; --tomato:#D0532A; --tomato-2:#F8DFD3;
+  --mustard:#E0A53A; --mustard-2:#F6E7C6; --plum:#6B3F5E; --plum-2:#EBDDE6;
+  --shadow:0 1px 0 rgba(30,39,34,.04),0 12px 30px -12px rgba(30,39,34,.18);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#151B17; --paper:#1D2520; --ink:#EFE9DD; --muted:#A3AAA2; --line:#2E3832;
+    --green:#7FBF98; --green-2:#24372C; --tomato:#F0825C; --tomato-2:#3A2520;
+    --mustard:#F0C066; --mustard-2:#3A3020; --plum:#D39CC4; --plum-2:#352532;
+    --shadow:0 12px 30px -12px rgba(0,0,0,.6);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#151B17; --paper:#1D2520; --ink:#EFE9DD; --muted:#A3AAA2; --line:#2E3832;
+  --green:#7FBF98; --green-2:#24372C; --tomato:#F0825C; --tomato-2:#3A2520;
+  --mustard:#F0C066; --mustard-2:#3A3020; --plum:#D39CC4; --plum-2:#352532;
+  --shadow:0 12px 30px -12px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3,h4{font-family:Fraunces,Georgia,serif;font-weight:650;letter-spacing:-.02em;margin:0;line-height:1.08}
+em.acc{font-style:italic;font-weight:500;color:var(--tomato)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+button{font:inherit;color:inherit;cursor:pointer}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin-bottom:12px}
+.lead{font-size:clamp(16px,2vw,19px);color:var(--muted);max-width:640px;margin:14px 0 0}
+.h2{font-size:clamp(34px,6vw,60px)}
+.block{margin-top:56px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+.chip.hot{background:var(--tomato);color:#fff;border-color:var(--tomato)}
+.chip.have{background:var(--green-2);color:var(--green);border-color:transparent}
+.btn{border:1px solid var(--line);background:var(--paper);padding:11px 18px;border-radius:99px;font-weight:700;font-size:14px}
+.btn.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.big{width:100%;padding:16px;font-size:16px;border-radius:18px}
+
+.top{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:6px;height:60px}
+.brand{font-family:Fraunces,serif;font-weight:700;font-size:20px;margin-right:auto;white-space:nowrap}
+.tabs{display:flex;gap:4px}
+.tabs button{border:0;background:none;padding:8px 13px;border-radius:99px;font-weight:700;font-size:14px;color:var(--muted);transition:.2s}
+.tabs button.on{background:var(--ink);color:var(--bg)}
+.tabbar{display:none}
+@media (max-width:860px){
+  .top .tabs{display:none}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;z-index:50;background:var(--paper);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:700;color:var(--muted);padding:6px 0;border-radius:14px}
+  .tabbar button span{font-size:21px;line-height:1;transition:transform .25s}
+  .tabbar button.on{color:var(--ink);background:var(--bg)}
+  .tabbar button.on span{transform:translateY(-2px) scale(1.12)}
+}
+.panel{display:none;padding:40px 0 60px}
+.panel.on{display:block;animation:fadeup .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){.panel.on,.marquee div,.spin{animation:none}}
+
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(44px,8vw,100px)}
+.plate{max-width:360px;width:100%;justify-self:end}
+.plate svg{width:100%;overflow:visible}
+.plate .slice{transform-origin:200px 200px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.plate .slice:hover{transform:scale(1.05)}
+.spin{animation:spin 60s linear infinite;transform-origin:200px 200px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:20px;font-size:14px;font-weight:600}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.marquee{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:14px 0;background:var(--paper);margin-top:40px}
+.marquee div{display:inline-block;animation:mq 40s linear infinite;font-family:Fraunces,serif;font-size:24px;font-style:italic}
+.marquee b{font-style:normal;color:var(--tomato);margin:0 20px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px}
+.stat .n{font-family:Fraunces,serif;font-size:44px;font-weight:700;line-height:1}
+.stat .n small{font-size:17px;color:var(--muted);font-weight:500;margin-left:4px}
+.stat p{margin:8px 0 0;color:var(--muted);font-size:14px}
+.readout .big{font-family:Fraunces,serif;font-size:28px;font-weight:700}
+.readout .sub{color:var(--muted);font-size:14px;min-height:21px}
+#chart{width:100%;height:230px;display:block;margin-top:12px}
+.verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.verdict div{border-radius:20px;padding:20px}
+.verdict h3{font-size:21px;margin-bottom:8px}
+.verdict p{margin:0;font-size:15px}
+.v1{background:var(--green-2)} .v2{background:var(--mustard-2)} .v3{background:var(--tomato-2)}
+.calc{display:grid;grid-template-columns:1fr 1.2fr;gap:16px;margin-top:24px}
+.field{margin-bottom:16px}
+.field label{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;margin-bottom:6px}
+.field output{font-family:Fraunces,serif;font-size:20px;color:var(--tomato)}
+input[type=range]{width:100%;accent-color:var(--tomato)}
+.seg{display:inline-flex;background:var(--bg);border-radius:99px;padding:3px;border:1px solid var(--line)}
+.seg button{border:0;background:none;padding:6px 13px;border-radius:99px;font-size:13px;font-weight:700}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.targets{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tg{border-radius:18px;padding:16px;background:var(--bg)}
+.tg .n{font-family:Fraunces,serif;font-size:38px;font-weight:700;line-height:1}
+.tg .n small{font-size:15px;color:var(--muted);font-weight:500}
+.tg p{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+.tg.hl{background:var(--ink);color:var(--bg)} .tg.hl p{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.macro{display:flex;height:12px;border-radius:99px;overflow:hidden;margin:18px 0 8px}
+.macro div{transition:flex .5s}
+.macrolbl{display:flex;justify-content:space-between;font-size:13px;font-weight:700;flex-wrap:wrap;gap:8px}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px;counter-reset:r}
+.rule{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px;transition:transform .3s,box-shadow .3s}
+.rule:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.rule::before{counter-increment:r;content:counter(r,decimal-leading-zero);font-family:Fraunces,serif;font-size:44px;font-style:italic;color:var(--tomato);display:block;line-height:1;margin-bottom:10px}
+.rule h3{font-size:21px;margin-bottom:8px}
+.rule p{margin:0;color:var(--muted);font-size:15px}
+
+.days{display:flex;gap:8px;margin-top:26px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.days button{border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:10px 14px;min-width:78px;text-align:left;transition:.2s;flex-shrink:0}
+.days button b{display:block;font-family:Fraunces,serif;font-size:21px}
+.days button span{font-size:11.5px;color:var(--muted);font-weight:700}
+.days button.on{background:var(--green);border-color:var(--green);color:#fff}
+.days button.on span{color:rgba(255,255,255,.75)}
+.dayview{margin-top:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.meal{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:9px;animation:pop .45s cubic-bezier(.2,.8,.2,1) both}
+.meal.extra{background:transparent;border-style:dashed}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.meal .slot{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.meal h3{font-size:20px;cursor:pointer}
+.meal h3:hover{color:var(--tomato)}
+.meal .alt{font-size:14px;color:var(--muted);margin-top:auto;border-top:1px dashed var(--line);padding-top:9px}
+.meal .alt a{color:var(--ink);font-weight:700;cursor:pointer;text-decoration:underline;text-decoration-color:var(--tomato);text-underline-offset:3px}
+.daynote{margin-top:12px;padding:15px 18px;border-radius:16px;background:var(--mustard-2);font-weight:600}
+
+.filters{display:flex;gap:8px;margin-top:24px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.filters::-webkit-scrollbar{display:none}
+.filters button{border:1px solid var(--line);background:var(--paper);padding:9px 15px;border-radius:99px;font-weight:700;font-size:14px;transition:.2s;white-space:nowrap}
+.filters button.on{background:var(--tomato);border-color:var(--tomato);color:#fff}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.rcard{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:0;overflow:hidden;text-align:left;transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
+.rcard:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.rcard .top2{height:86px;position:relative;display:flex;align-items:flex-end;padding:12px 16px}
+.rcard .emo{font-size:42px;position:absolute;right:14px;top:12px;transition:transform .4s}
+.rcard:hover .emo{transform:rotate(-12deg) scale(1.15)}
+.rcard .min{font-family:Fraunces,serif;font-size:26px;font-weight:700;line-height:1}
+.rcard .min small{font-size:13px;font-weight:500}
+.rcard .body{padding:14px 16px 18px;display:flex;flex-direction:column;gap:9px;flex:1}
+.rcard h3{font-size:21px}
+.rcard p{margin:0;color:var(--muted);font-size:14px}
+.rcard .chips{margin-top:auto}
+.modal{position:fixed;inset:0;z-index:70;display:none;align-items:flex-end;justify-content:center;background:rgba(20,26,22,.5);backdrop-filter:blur(3px)}
+.modal.open{display:flex}
+.sheet{background:var(--paper);width:min(720px,100%);max-height:88vh;overflow:auto;border-radius:28px 28px 0 0;padding:26px 24px calc(34px + env(safe-area-inset-bottom));animation:up .4s cubic-bezier(.2,.8,.2,1)}
+@media (min-width:760px){.modal{align-items:center}.sheet{border-radius:28px}}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+.sheet .x{float:right;border:0;background:var(--bg);width:40px;height:40px;border-radius:50%;font-size:20px}
+.sheet h2{font-size:clamp(28px,5vw,40px);margin:6px 0 10px}
+.sheet ol{padding:0;list-style:none;counter-reset:s;margin:18px 0}
+.sheet ol li{counter-increment:s;padding:12px 0 12px 48px;position:relative;border-bottom:1px solid var(--line);cursor:pointer;transition:opacity .2s}
+.sheet ol li::before{content:counter(s);position:absolute;left:0;top:10px;width:34px;height:34px;border-radius:50%;background:var(--green-2);color:var(--green);font-weight:800;display:grid;place-items:center}
+.sheet ol li.done{opacity:.4;text-decoration:line-through}
+.sheet ol li.done::before{content:"✓";background:var(--green);color:#fff}
+.sheet .tip{background:var(--mustard-2);border-radius:16px;padding:14px 16px;font-weight:600}
+
+.prep{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin-top:24px;align-items:start}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.tl li{position:relative;padding:0 0 20px 60px;cursor:pointer}
+.tl .dot{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:var(--paper);border:2px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:15px;transition:.25s}
+.tl li.done .dot{background:var(--green);border-color:var(--green);color:#fff}
+.tl h3{font-size:19px;padding-top:4px}
+.tl p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.tl li.done h3{text-decoration:line-through;opacity:.5}
+.progress{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 22px}
+.progress div{height:100%;background:var(--green);width:0;transition:width .5s}
+.yield{display:grid;gap:8px}
+.yield div{display:flex;justify-content:space-between;gap:10px;padding:13px 15px;background:var(--bg);border-radius:14px;font-weight:600;font-size:15px}
+.yield div span:last-child{color:var(--muted);font-weight:500;text-align:right}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:5px;margin-top:22px;position:sticky;top:68px;z-index:30}
+.steps button{border:0;background:none;border-radius:14px;padding:11px 6px;font-weight:800;font-size:14px;color:var(--muted)}
+.steps button b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--bg);margin-right:6px;font-size:12px}
+.steps button.on{background:var(--ink);color:var(--bg)}
+.steps button.on b{background:var(--tomato);color:#fff}
+.sub{display:none}.sub.on{display:block;animation:fadeup .35s}
+.mh{font-size:24px;margin:30px 0 4px}
+.mp{color:var(--muted);margin:0 0 14px;font-size:15px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.opt{border:2px solid var(--line);background:var(--paper);border-radius:18px;padding:14px;text-align:left;display:flex;gap:12px;align-items:center;transition:.2s;position:relative}
+.opt .e{font-size:30px}
+.opt b{display:block;font-family:Fraunces,serif;font-size:17px;font-weight:650;line-height:1.15;padding-right:22px}
+.opt small{color:var(--muted);font-weight:600;font-size:12.5px}
+.opt.on{border-color:var(--green);background:var(--green-2)}
+.opt.on::after{content:"✓";position:absolute;top:8px;right:10px;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
+.mtips{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.mtips>div{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px}
+.mtips span{font-size:26px}
+.mtips h3{font-size:19px;margin:6px 0}
+.mtips p{margin:0;color:var(--muted);font-size:14.5px}
+.mtips b{color:var(--ink)}
+.summary{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 4px}
+.summary div{flex:1;min-width:100px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.summary .n{font-family:Fraunces,serif;font-size:32px;font-weight:700;line-height:1}
+.summary p{margin:4px 0 0;font-size:13px;color:var(--muted);font-weight:600}
+.aisle{margin-top:18px}
+.aisle h3{font-size:20px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:baseline}
+.aisle h3 small{font-family:Manrope;font-size:12px;color:var(--muted);font-weight:700}
+.item{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:8px;cursor:pointer;transition:.2s}
+.item input{width:22px;height:22px;accent-color:var(--green);margin:2px 0 0}
+.item .nm{font-weight:800;font-size:15.5px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.item .nm span:last-child{color:var(--tomato);font-weight:800}
+.item .br{font-size:13.5px;color:var(--muted);margin-top:3px}
+.item .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.item .meta .chip{font-size:11px;padding:3px 9px;white-space:normal}
+.item.off{opacity:.55}
+details.more{margin-top:22px}
+details.more summary{cursor:pointer;font-weight:800;padding:14px 16px;background:var(--paper);border:1px solid var(--line);border-radius:16px;list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:" ▾";color:var(--muted)}
+.kcols{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.kcols>div{background:var(--bg);border-radius:16px;padding:16px}
+.kcols h4{margin:0 0 8px;font-size:16px}
+.kcols ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--muted)}
+.kcols li{margin-bottom:7px}
+.kcols b{color:var(--ink)}
+.cartbar{position:sticky;top:132px;z-index:20;background:var(--bg);padding:12px 0 8px}
+.cartbar .row{display:flex;justify-content:space-between;align-items:baseline;font-weight:800}
+.cartbar .row span:first-child{font-family:Fraunces,serif;font-size:26px}
+.cart{display:flex;gap:14px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:15px 16px;margin-bottom:8px;cursor:pointer;transition:.25s;user-select:none;-webkit-user-select:none}
+.cart .box{width:30px;height:30px;border-radius:10px;border:2px solid var(--line);flex-shrink:0;display:grid;place-items:center;font-weight:800;color:#fff;transition:.2s}
+.cart .t{flex:1;min-width:0}
+.cart .t b{display:block;font-size:16px}
+.cart .t small{color:var(--muted);font-size:13px}
+.cart .q{font-weight:800;color:var(--tomato);font-size:14px;text-align:right;max-width:38%}
+.cart.ck{opacity:.45}
+.cart.ck .box{background:var(--green);border-color:var(--green)}
+.cart.ck .t b{text-decoration:line-through}
+.empty{text-align:center;padding:40px 10px;font-family:Fraunces,serif;font-size:26px}
+.bar2{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+
+.dark-sec{background:#1B2620;color:#EFE9DD;border-radius:28px;padding:30px 24px}
+.dark-sec .kicker{color:#9FD0AF}
+.dark-sec .lead{color:#B9C0B7}
+.dark-sec em.acc{color:#F0825C}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.dcard{background:#232F28;border:1px solid #33433A;border-radius:22px;padding:22px}
+.list{list-style:none;padding:0;margin:0}
+.list li{padding:13px 0;border-bottom:1px solid #33433A;display:grid;grid-template-columns:34px 1fr;gap:6px}
+.list li:last-child{border-bottom:0}
+.list li b{display:block}
+.list li span.e{font-size:22px}
+.list li p{margin:2px 0 0;color:#B9C0B7;font-size:15px}
+.care{margin-top:18px;padding:18px 20px;border-radius:18px;background:#2A3A31;font-size:15.5px}
+.order{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.order div{border-radius:14px;padding:12px 14px;font-size:14px}
+.order .y{background:#24372C} .order .n{background:#3A2520}
+.order b{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.dcard h3{font-size:19px;margin-top:22px}
+.dcard h3:first-child{margin-top:0}
+.dcard p.m{color:#B9C0B7;margin:6px 0 0;font-size:15px}
+footer{padding:20px 0 40px;color:var(--muted);font-size:13px;text-align:center}
+
+@media (max-width:900px){
+  .hero,.calc,.prep,.split{grid-template-columns:1fr}
+  .plate{justify-self:center;max-width:280px}
+  .stats{grid-template-columns:1fr 1fr}
+  .verdict,.rules,.mtips,.kcols{grid-template-columns:1fr}
+  .dayview,.rgrid,.opts{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .panel{padding:26px 0 40px}
+  .dayview,.rgrid,.targets,.order,.opts{grid-template-columns:1fr}
+  .stat .n{font-size:34px}
+  .steps{top:64px}
+  .cartbar{top:124px}
+  .marquee div{font-size:20px}
+}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <div class="brand">Comer para <em class="acc">rodar</em></div>
+  <div class="tabs" id="tabsTop"></div>
+</div></header>
+<nav class="tabbar" id="tabsBottom"></nav>
+
+<main>
+<section class="panel" data-tab="inicio"><div class="wrap">
+  <div class="hero">
+    <div>
+      <div class="kicker">Plan de comida · diciembre 2026</div>
+      <h1>Ya entrenas <em class="acc">de sobra</em>. Te falta comer para eso.</h1>
+      <p class="lead">Para alguien picky, sin ganas de cocinar todos los días y con 7 horas de patín a la semana encima del gym y el tenis. Más energía, menos grasa en el abdomen, el mismo peso.</p>
+      <div class="legend">
+        <span><i style="background:var(--green)"></i>Proteína</span>
+        <span><i style="background:var(--mustard)"></i>Carbohidrato</span>
+        <span><i style="background:var(--tomato)"></i>Salsa / sopa</span>
+        <span><i style="background:var(--plum)"></i>Fruta</span>
+      </div>
+    </div>
+    <div class="plate">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <g class="spin"><circle cx="200" cy="200" r="196" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="3 9"/></g>
+        <circle cx="200" cy="200" r="178" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+        <g class="slice"><path d="M200 200 L200 56 A144 144 0 0 1 344 200 Z" fill="var(--green)"/></g>
+        <g class="slice"><path d="M200 200 L344 200 A144 144 0 0 1 200 344 Z" fill="var(--mustard)"/></g>
+        <g class="slice"><path d="M200 200 L200 344 A144 144 0 0 1 75.3 272 Z" fill="var(--tomato)"/></g>
+        <g class="slice"><path d="M200 200 L75.3 272 A144 144 0 0 1 200 56 Z" fill="var(--plum)"/></g>
+        <circle cx="200" cy="200" r="38" fill="var(--paper)"/>
+        <text x="200" y="207" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="20" fill="var(--ink)">tu plato</text>
+      </svg>
+    </div>
+  </div>
+</div>
+<div class="marquee"><div id="mq"></div></div>
+<div class="wrap">
+  <div class="block">
+    <div class="kicker">Lo que dice tu Strava</div>
+    <h2 class="h2">6 meses sobre <em class="acc">ruedas</em></h2>
+    <p class="lead">Patinaje de junio a noviembre. El gym y el tenis no salen aquí: tu gasto real es mayor.</p>
+    <div class="stats">
+      <div class="stat"><div class="n" data-count="50">0<small>mi</small></div><p>promedio semanal, sep → nov</p></div>
+      <div class="stat"><div class="n" data-count="7.3" data-dec="1">0<small>h</small></div><p>patinando por semana</p></div>
+      <div class="stat"><div class="n" data-count="170">0<small>mi</small></div><p>tus semanas pico (agosto y la del belt)</p></div>
+      <div class="stat"><div class="n" data-count="52">0<small>mi</small></div><p>tu día más largo (14 de agosto)</p></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="readout"><div class="big" id="roBig">—</div><div class="sub" id="roSub"></div></div>
+      <svg id="chart" role="img" aria-label="Millas de patinaje por semana"></svg>
+    </div>
+    <div class="verdict">
+      <div class="v1"><h3>¿Más patín? No.</h3><p>50 millas y 7 horas a la semana, más gym y tenis, ya es volumen de atleta amateur serio. Lo que falta es comer para eso.</p></div>
+      <div class="v2"><h3>Picos sin gasolina</h3><p>Semanas de 170 millas y después de 20. Con poco apetito quedas en déficit: pierdes músculo junto con la grasa y te quedas sin energía.</p></div>
+      <div class="v3"><h3>Patinas de noche… y no cenas</h3><p>Casi todo es "Evening" o "Night". Cena completa a las 6 y leche con Milo al volver: ese es el cambio #1.</p></div>
+    </div>
+  </div>
+  <div class="block">
+    <div class="kicker">Tus números</div>
+    <h2 class="h2">Mismo peso, <em class="acc">menos</em> grasa</h2>
+    <p class="lead">Comer lo de mantenimiento, con mucha proteína y el gym que ya haces. La grasa baja de todo el cuerpo y la barriga suele ser lo último.</p>
+    <div class="calc">
+      <div class="card">
+        <div class="field"><label>Peso <span style="display:flex;gap:10px;align-items:center"><output id="oW"></output><span class="seg" id="unit"><button data-u="lb">lb</button><button data-u="kg">kg</button></span></span></label><input type="range" id="w" min="100" max="260" value="134"></div>
+        <div class="field"><label>Estatura <output id="oH"></output></label><input type="range" id="h" min="145" max="200" value="164"></div>
+        <div class="field"><label>Edad <output id="oA"></output></label><input type="range" id="a" min="18" max="60" value="26"></div>
+        <div class="field" style="margin:0"><label>Horas de deporte a la semana <output id="oX"></output></label><input type="range" id="x" min="3" max="25" value="12"></div>
+      </div>
+      <div class="card">
+        <div class="targets">
+          <div class="tg hl"><div class="n" id="tK">—</div><p>calorías al día para mantener</p></div>
+          <div class="tg"><div class="n" id="tP">—</div><p>gramos de proteína al día</p></div>
+          <div class="tg"><div class="n" id="tM">—</div><p>gramos de proteína por comida (3)</p></div>
+          <div class="tg"><div class="n" id="tW">—</div><p>litros de agua</p></div>
+        </div>
+        <div class="macro"><div id="mP" style="background:var(--green)"></div><div id="mC" style="background:var(--mustard)"></div><div id="mF" style="background:var(--tomato)"></div></div>
+        <div class="macrolbl"><span style="color:var(--green)" id="lP"></span><span style="color:#B07C14" id="lC"></span><span style="color:var(--tomato)" id="lF"></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="block">
+    <div class="kicker">Las reglas</div>
+    <h2 class="h2">Seis reglas, <em class="acc">ninguna</em> es comer ensalada</h2>
+    <div class="rules">
+      <div class="rule"><h3>Proteína en todo</h3><p>Cada comida lleva su palma de proteína. Si la cena es arepa, que sea con huevo y queso.</p></div>
+      <div class="rule"><h3>Tres comidas, ninguna a medias</h3><p>7, 1 y 6. No hace falta comer más veces; hace falta que las tres sean completas.</p></div>
+      <div class="rule"><h3>Las verduras van escondidas</h3><p>En salsa licuada y en sopa, que es como sí te gustan: tomate, pimentón, cebolla, zanahoria, ahuyama.</p></div>
+      <div class="rule"><h3>La fruta es tu verdura</h3><p>Te gustan todas. Dos o tres al día te dan la fibra y las vitaminas que no te dan las verduras.</p></div>
+      <div class="rule"><h3>Si patinas después de cenar, recarga</h3><p>Al volver, un vaso grande de leche con Milo. No es otra comida: es recuperación, 2 minutos.</p></div>
+      <div class="rule"><h3>Domingo cocinas, la semana calientas</h3><p>Dos almuerzos: uno para lunes y martes, otro para miércoles y jueves. Desayunos y cenas, rápidos.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="panel" data-tab="semana"><div class="wrap">
+  <div class="kicker">La semana</div>
+  <h2 class="h2">Siete días, casi <em class="acc">cero</em> decisiones</h2>
+  <p class="lead" id="semLead"></p>
+  <div class="days" id="days"></div>
+  <div class="dayview" id="dayview"></div>
+  <div class="daynote" id="daynote"></div>
+</div></section>
+
+<section class="panel" data-tab="recetas"><div class="wrap">
+  <div class="kicker">El recetario</div>
+  <h2 class="h2">Solo con lo que <em class="acc">sí</em> te gusta</h2>
+  <div class="filters" id="filters"></div>
+  <div class="rgrid" id="rgrid"></div>
+</div></section>
+
+<section class="panel" data-tab="domingo"><div class="wrap">
+  <div class="kicker">Domingo de cocina</div>
+  <h2 class="h2">Una tarde y la semana <em class="acc">resuelta</em></h2>
+  <p class="lead" id="domLead"></p>
+  <div class="prep">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;font-weight:800"><span>Progreso</span><span id="prepPct">0%</span></div>
+      <div class="progress"><div id="prepBar"></div></div>
+      <ul class="tl" id="tl"></ul>
+      <button class="btn" id="prepReset">Empezar de nuevo</button>
+    </div>
+    <div class="card">
+      <h3 style="font-size:24px;margin-bottom:14px">Lo que queda en la nevera</h3>
+      <div class="yield" id="yield"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="panel" data-tab="mercado"><div class="wrap">
+  <div class="kicker">Ir a mercar</div>
+  <h2 class="h2">El <em class="acc">mercado</em></h2>
+  <div class="steps" id="msteps">
+    <button data-s="menu"><b>1</b>Menú</button>
+    <button data-s="lista"><b>2</b>Lista</button>
+    <button data-s="super"><b>3</b>Súper</button>
+  </div>
+
+  <div class="sub" data-s="menu">
+    <h3 class="mh">Almuerzo de lunes y martes</h3>
+    <p class="mp">Se cocina el domingo. 2 tuppers.</p>
+    <div class="opts" id="optA"></div>
+    <h3 class="mh">Almuerzo de miércoles y jueves</h3>
+    <p class="mp">También el domingo. 2 tuppers más.</p>
+    <div class="opts" id="optB"></div>
+    <h3 class="mh">Desayunos de la semana</h3>
+    <p class="mp">A las 7, rápidos. Se van rotando.</p>
+    <div class="opts" id="optD"></div>
+    <h3 class="mh">Cenas de la semana</h3>
+    <p class="mp">A las 6, 15 minutos o menos.</p>
+    <div class="opts" id="optC"></div>
+    <div class="mtips">
+      <div><span>📅</span><h3>Cuándo</h3><p><b>Sábado o domingo en la mañana:</b> el mercado grande. <b>Miércoles:</b> 15 min por banano, pan y leche.</p></div>
+      <div><span>🛒</span><h3>Dónde</h3><p><b>Walmart</b> para casi todo: ya compras Great Value y ahí está todo. <b>Sedano's o Presidente</b> solo si no encuentras arepas, Milo o ahuyama.</p></div>
+      <div><span>🔎</span><h3>Qué mirar</h3><p><b>Yogur griego:</b> 15 g de proteína o más. <b>Carne molida:</b> 90/10. <b>Salsa de tomate:</b> menos de 8 g de azúcar.</p></div>
+    </div>
+    <button class="btn dark big" style="margin-top:22px" data-go="lista">Ver mi lista →</button>
+  </div>
+
+  <div class="sub" data-s="lista">
+    <div class="summary" id="lsum"></div>
+    <div id="lgroups"></div>
+    <details class="more"><summary id="moreSum">Otros productos</summary><div id="lmore"></div></details>
+    <details class="more"><summary>Lo que vi en tu cocina (fotos del 3 dic)</summary>
+      <div class="card" style="margin-top:8px">
+        <div class="kcols">
+          <div><h4>✅ Ya tienes</h4><ul><li><b>Arroz jazmín</b> y <b>pasta Barilla</b></li><li><b>Huevos, jamón, Singles, queso blanco y rallado</b></li><li><b>Beef patties</b> y <b>BBQ Kinder's</b></li><li><b>Mango congelado</b> y <b>leche</b></li><li><b>Manzanas</b>, jugo de naranja, <b>ajo pelado</b></li></ul></div>
+          <div><h4>🛒 Lo que más falta</h4><ul><li><b>Pollo</b> y <b>carne molida</b></li><li><b>Yogur griego</b> y <b>banano</b></li><li><b>Pan, arepas, tortillas</b></li><li><b>Tomate, cebolla, pimentón, zanahoria, papa</b></li><li><b>Milo</b>, caldo, sazón</li></ul></div>
+          
+        </div>
+      </div>
+    </details>
+    <button class="btn dark big" style="margin-top:22px" data-go="super">Ir al súper →</button>
+  </div>
+
+  <div class="sub" data-s="super">
+    <div class="cartbar"><div class="row"><span id="cartN">0 / 0</span><span id="cartS" style="color:var(--muted);font-size:14px"></span></div><div class="progress" style="margin:8px 0 0"><div id="cartBar"></div></div></div>
+    <div id="cartList"></div>
+    <div class="bar2"><button class="btn" id="copyList">Copiar lista</button><button class="btn dark" id="cartReset">Vaciar carrito</button></div>
+  </div>
+</div></section>
+
+<footer class="wrap">Hecho con tus datos de Strava (jun–nov 2026). No reemplaza a un nutricionista.</footer>
+</main>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+
+<script>
+const store={get(k,d){try{const v=localStorage.getItem('cpr3_'+k);return v!==null?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('cpr3_'+k,JSON.stringify(v))}catch(e){}}};
+const el=id=>document.getElementById(id);
+
+const R=[
+{id:'sandwich',n:'Sándwich de huevo, jamón y queso',e:'🥪',c:'var(--mustard-2)',t:7,tool:'Sartén',tags:['desayuno','rapida'],p:28,d:'El de Starbucks, hecho en casa en 7 minutos y con el doble de proteína.',s:['Tuesta el pan mientras calientas la sartén.','Fríe o revuelve 2 huevos. Al final, jamón y queso encima para que se derrita.','Arma y envuélvelo en papel aluminio: se come en el carro.'],tip:'Si vas tarde, déjalo armado la noche anterior y 40 s de microondas.'},
+{id:'arepa',n:'Arepa con huevo y queso',e:'🫓',c:'var(--mustard-2)',t:10,tool:'Estufa',tags:['desayuno','cena','rapida'],p:28,d:'La de siempre, armada para que te sostenga.',s:['Arepa a la sartén o la tostadora, 3–4 min por lado.','Revuelve 2–3 huevos con sal.','Ábrela y rellena con huevo y queso. Fruta al lado.'],tip:'Con 2 huevos + queso pasas de ~5 g a ~25 g de proteína.'},
+{id:'batido',n:'Batido de mango y banano',e:'🥤',c:'var(--plum-2)',t:3,tool:'Licuadora',tags:['desayuno','apetito','rapida'],p:26,d:'Desayuno en un vaso que se toma en el carro. Usa el mango congelado que ya tienes.',s:['Licuadora: 1 banano + 1 taza de mango congelado + 300 ml de leche + 1 taza de yogur griego + miel.','Licúa 40 segundos.','Al vaso con tapa y te lo tomas en el camino.'],tip:'Con el mango congelado queda frío sin hielo.'},
+{id:'calentado',n:'Calentado de la nevera',e:'🍳',c:'var(--mustard-2)',t:7,tool:'Sartén',tags:['desayuno','cena','rapida'],p:30,d:'El arroz y el pollo del domingo + un huevo encima.',s:['Sartén con un chorrito de aceite: arroz + pollo desmechado, 4 min revolviendo.','Huevo frito o revuelto al lado.','Con arepa si quieres.'],tip:'Sirve para gastar lo que sobra antes de que se pierda.'},
+{id:'yogur',n:'Yogur griego con granola y fruta',e:'🍓',c:'var(--plum-2)',t:2,tool:'Nada',tags:['desayuno','apetito','rapida','extra'],p:22,d:'Cero cocina: desayuno, merienda o cena liviana.',s:['Yogur en un bowl.','Fruta picada + granola + un hilo de miel.'],tip:'El griego tiene el doble de proteína que el normal.'},
+{id:'bolo',n:'Bolognesa cargada',e:'🍝',c:'var(--tomato-2)',t:40,tool:'Estufa',tags:['domingo','almuerzo'],p:38,d:'Tu salsa favorita con 5 verduras adentro que no vas a ver.',s:['Salsa madre: licúa 4 tomates, 1 pimentón rojo, 1 cebolla, 2 zanahorias, 1 taza de ahuyama y 2 ajos hasta que quede lisa.','Dora la carne molida con sal, 8 min.','Echa la salsa, tapa y 25 min a fuego bajo.','Pasta cocida aparte. Reparte en 2 tuppers.'],tip:'Licuada no se siente la ahuyama ni la zanahoria, y ahí van las vitaminas.'},
+{id:'arrozpollo',n:'Arroz con pollo de arrocera',e:'🍚',c:'var(--green-2)',t:35,tool:'Arrocera',tags:['domingo','almuerzo'],p:32,d:'Todo en la arrocera: pones, aprietas y listo.',s:['Arrocera: 2 tazas de arroz + 2 tazas de agua con caldo + sazón + sal.','Encima: zanahoria rallada, cebolla bien finita y el pollo desmechado.','Botón. Al terminar, revuelve y deja reposar 5 min.'],tip:'La zanahoria rallada aquí es como sí te gusta.'},
+{id:'sopa',n:'Sopa de pollo con verde y ahuyama',e:'🍲',c:'var(--mustard-2)',t:35,tool:'Instant Pot',tags:['domingo','almuerzo','apetito'],p:32,d:'Tipo sancocho rápido. La más fácil de pasar con el estómago revuelto.',s:['Instant Pot: muslos + 1 plátano verde en trozos + 3 papas + 2 tazas de ahuyama + cebolla picadita + caldo + 2 L de agua + sal.','Presión alta 15 min, liberación natural.','Desmecha el pollo y devuélvelo. Aplasta un par de papas para espesar.','Con arroz al lado. Mejora de un día para otro.'],tip:'Si la quieres más espesa, licúa la ahuyama con un poco de caldo.'},
+{id:'cerdo',n:'Lomo de cerdo jugoso',e:'🥩',c:'var(--green-2)',t:40,tool:'Instant Pot',tags:['domingo','almuerzo'],p:40,d:'Una pieza, los almuerzos resueltos.',s:['Sella el lomo por todos lados (modo sauté).','Jugo de 1 naranja, ajo, comino, cebolla en trozos y ½ taza de agua.','Presión 25 min, liberación natural. Reposa 10 min y taja.','Con arroz y 3–4 tajadas de maduro.'],tip:'El jugo que queda, licuado con la cebolla, es la salsa.'},
+{id:'costillas',n:'Costillas caseras',e:'🍖',c:'var(--tomato-2)',t:50,tool:'Instant Pot + airfryer',tags:['domingo','almuerzo'],p:38,d:'El antojo de Flanigan\'s, con tu BBQ Kinder\'s y mucha menos grasa.',s:['Quita la telita de atrás, corta en 3–4 pedazos y aliña con sal, paprika y ajo.','Instant Pot con 1 taza de agua y la rejilla: 25 min, liberación natural.','Guarda en tuppers. El día que las comes: BBQ y airfryer 400 °F por 7 min.','Con papa o arroz.'],tip:'La presión derrite la grasa y se queda en el agua.'},
+{id:'airpollo',n:'Muslos de pollo en airfryer',e:'🔥',c:'var(--green-2)',t:25,tool:'Airfryer',tags:['domingo','almuerzo'],p:40,d:'Crocantes por fuera, sin cuidarlos.',s:['Seca el pollo, aceite, paprika, ajo en polvo y sal.','Airfryer 400 °F por 18–20 min, voltea a la mitad.','Papas en cubos, 15 min en la airfryer.','Con arroz y una fruta.'],tip:'Para recalentar: 4 min de airfryer y vuelven a quedar crocantes.'},
+{id:'quesadilla',n:'Quesadillas de pollo',try:1,e:'🌮',c:'var(--mustard-2)',t:8,tool:'Sartén o airfryer',tags:['cena','rapida'],p:35,d:'Pollo desmechado + queso + tortilla. 8 minutos.',s:['Tortilla, queso, pollo, más queso, otra tortilla.','Sartén 2–3 min por lado o airfryer 370 °F por 6 min.','Corta en triángulos.'],tip:'Para la noche que llegas muerto: no se piensa.'},
+{id:'salmon',n:'Salmón en airfryer',e:'🐟',c:'var(--green-2)',t:12,tool:'Airfryer',tags:['cena','rapida'],p:35,d:'12 minutos. La proteína que más ayuda a recuperarte.',s:['Sal, ajo y limón al salmón.','Airfryer 390 °F, 9–10 min (congelado: +3 min).','Con el arroz del domingo.'],tip:'Un hilo de miel con salsa de soya encima lo cambia todo.'},
+{id:'burger',n:'Hamburguesa con papas',e:'🍔',c:'var(--tomato-2)',t:15,tool:'Airfryer',tags:['cena','rapida'],p:30,d:'Con las beef patties que ya tienes y la lechuga que sí te gusta.',s:['Papas en cubos a la airfryer 400 °F por 15 min (empiézalas primero).','Patty congelada a la airfryer 380 °F por 12 min. Queso el último minuto.','Pan, lechuga y la salsa que quieras.'],tip:'2 patties si vienes de patinar.'},
+{id:'atun',n:'Pasta con atún en salsa',e:'🥫',c:'var(--tomato-2)',t:15,tool:'Estufa',tags:['cena','rapida'],p:35,d:'Para el día que no hay nada.',s:['Cocina la pasta.','Sartén: salsa de tomate + atún escurrido, 5 min.','Mezcla con la pasta y queso encima.'],tip:'Pasta, atún y salsa en la alacena siempre: es tu salvavidas.'},
+{id:'crema',n:'Crema de ahuyama con pollo',e:'🎃',c:'var(--mustard-2)',t:25,tool:'Estufa + licuadora',tags:['cena','apetito'],p:30,d:'Suave, tibia y te deja lleno sin pesar.',s:['Cocina 3 tazas de ahuyama + 1 papa + ½ cebolla en caldo, 15 min.','Licúa con un chorrito de crema de leche.','Sirve con pollo desmechado encima.'],tip:'Congela en vasos: cena en 3 min de microondas.'},
+{id:'milo',n:'Leche con Milo + sándwich de pollo',e:'🥛',c:'var(--mustard-2)',t:5,tool:'Nada',tags:['cena','apetito','extra'],p:35,d:'Tu cena de siempre, con la proteína que le faltaba. También es la recarga post-patín.',s:['Un vaso grande de leche (300 ml) con 2–3 cucharadas de Milo.','Pan + pollo desmechado + queso, 30 s de microondas.','Si no da el estómago, la leche sola ya es mucho mejor que nada.'],tip:'La leche con chocolate tiene la proporción ideal para recuperarse.'},
+{id:'fruta',n:'Fruta de escritorio',e:'🍎',c:'var(--plum-2)',t:0,tool:'Nada',tags:['extra','rapida'],p:2,d:'Banano, mandarina o manzana en la mochila.',s:['Echa 1–2 frutas en la mochila antes de salir.','Si te da hambre entre comidas, ahí está.'],tip:'No es otra comida: es para no llegar muerto de hambre a la 1 o a las 6.'},
+{id:'pre',n:'Banano + pan con miel',e:'🍌',c:'var(--plum-2)',t:1,tool:'Nada',tags:['extra','rapida'],p:6,d:'Para el camino en patín de más de 2 horas.',s:['Banano y pan con miel.','En patín largo lleva además Gatorade.'],tip:'Salir 3 horas con el tanque vacío es la receta del "Not my day".'},
+{id:'afuera',hide:1,n:'Almuerzo afuera',e:'🍽️',c:'var(--bg)',t:0,tool:'Restaurante',tags:[],p:35,d:'Pollo o pescado a la parrilla + papa o arroz.',s:['Proteína a la parrilla, no apanada.','Papa al horno o arroz en vez de papas fritas.','Costillas: una vez por semana, de premio.'],tip:'Agua o limonada en vez de gaseosa.'},
+{id:'libre',hide:1,n:'Libre o lo que sobre',e:'🧺',c:'var(--bg)',t:0,tool:'—',tags:[],p:30,d:'Fin de semana: lo que quieras, con proteína.',s:['Si sobró algo del domingo, ese es el almuerzo.','Si sales, la regla de siempre: proteína + carbohidrato.'],tip:'El fin de semana también cuenta: no saltes comidas.'}
+];
+const RX=Object.fromEntries(R.map(r=>[r.id,r]));
+
+const AISLES=['Frutas y verduras','Carnes','Lácteos y huevos','Panadería','Alacena','Congelados'];
+const P={
+ banano:{n:'Banano',a:0,st:'Walmart',b:'Amarillo con puntas verdes, para que dure la semana',q:'2 racimos (~10)'},
+ mandarina:{n:'Mandarinas',a:0,st:'Walmart',b:'Cuties',q:'1 bolsa de 3 lb'},
+ fresas:{n:'Fresas',a:0,st:'Walmart',b:'Driscoll\'s o Great Value',q:'1 caja de 1 lb'},
+ tomate:{n:'Tomates roma',a:0,st:'Walmart',b:'Sueltos',q:'4'},
+ pimenton:{n:'Pimentón rojo',a:0,st:'Walmart',b:'Red bell pepper, suelto',q:'1'},
+ cebolla:{n:'Cebolla amarilla',a:0,st:'Walmart',b:'Suelta',q:'2'},
+ zanahoria:{n:'Zanahorias',a:0,st:'Walmart',b:'Bolsa de zanahoria entera (no baby)',q:'1 bolsa de 1 lb'},
+ papa:{n:'Papas',a:0,st:'Walmart',b:'Yukon Gold (amarillas)',q:'1 bolsa de 3 lb'},
+ verde:{n:'Plátano verde',a:0,st:'Walmart',b:'Junto al maduro',q:'1'},
+ maduro:{n:'Plátano maduro',a:0,st:'Walmart',b:'Bien amarillo con manchas negras',q:'1'},
+ ahuyama:{n:'Ahuyama',a:0,st:'Walmart o Sedano\'s',b:'Butternut squash en cubos (Walmart) o "calabaza" (Sedano\'s)',q:'1 lb (~2 tazas)'},
+ lechuga:{n:'Lechuga',a:0,st:'Walmart',b:'Iceberg, la de hamburguesa',q:'1'},
+ cilantro:{n:'Cilantro',a:0,st:'Walmart',b:'Manojo',q:'1'},
+ limon:{n:'Limones',a:0,st:'Walmart',b:'Limes',q:'3'},
+ naranja:{n:'Naranja',a:0,st:'Walmart',b:'Para el jugo del cerdo',q:'1'},
+ ajo:{n:'Ajo pelado',a:0,st:'Walmart',b:'Ya tienes un frasco',q:'—',h:1},
+ manzana:{n:'Manzanas',a:0,st:'Walmart',b:'Ya tienes Pink Lady',q:'—',h:1},
+ pechuga:{n:'Pechuga de pollo sin hueso',a:1,st:'Walmart',b:'Great Value Boneless Skinless Chicken Breasts',q:'~2.5 lb'},
+ muslo:{n:'Muslos de pollo sin hueso',a:1,st:'Walmart',b:'Great Value Boneless Skinless Thighs',q:'~2 lb'},
+ molida:{n:'Carne molida',a:1,st:'Walmart',b:'Great Value 90/10 o 93/7',q:'1 lb'},
+ lomo:{n:'Lomo de cerdo',a:1,st:'Walmart',b:'Smithfield Pork Loin Filet',q:'1 pieza de ~1.5 lb'},
+ costilla:{n:'Costillas baby back',a:1,st:'Walmart',b:'Smithfield Baby Back Ribs',q:'1 costillar (~2.5 lb)'},
+ jamon:{n:'Jamón en tajadas',a:1,st:'Walmart',b:'Ya tienes',q:'—',h:1},
+ patty:{n:'Beef patties',a:1,st:'Walmart',b:'Ya tienes la caja',q:'—',h:1},
+ huevos:{n:'Huevos',a:2,st:'Walmart',b:'Eggland\'s Best o Great Value',q:'18 (tienes ~12)'},
+ leche:{n:'Leche entera',a:2,st:'Walmart',b:'Great Value Whole Milk. Tienes un galón: compra otro si va por la mitad',q:'1 galón'},
+ yogur:{n:'Yogur griego natural',a:2,st:'Walmart',b:'Oikos Pro (20 g proteína) o Fage Total 2%',q:'1 envase de 32 oz'},
+ queso:{n:'Queso tajado',a:2,st:'Walmart',b:'Ya tienes Singles y queso blanco',q:'—',h:1},
+ rallado:{n:'Queso rallado',a:2,st:'Walmart',b:'Ya tienes Kraft',q:'—',h:1},
+ parmesano:{n:'Queso parmesano',a:2,st:'Walmart',b:'Kraft Grated Parmesan',q:'1 frasco',pan:1},
+ crema:{n:'Crema de leche',a:2,st:'Walmart',b:'Great Value Heavy Whipping Cream',q:'1 pinta'},
+ pan:{n:'Pan tajado',a:3,st:'Walmart',b:'Nature\'s Own Butterbread o Bimbo',q:'1 bolsa'},
+ panburger:{n:'Pan de hamburguesa',a:3,st:'Walmart',b:'Martin\'s Potato Rolls',q:'1 paquete de 8'},
+ tortilla:{n:'Tortillas de harina',a:3,st:'Walmart',b:'Mission Soft Taco',q:'1 paquete de 10'},
+ arepa:{n:'Arepas',a:3,st:'Walmart (hispano) o Sedano\'s',b:'Doñarepa o La Abuela, ya hechas',q:'1 paquete (5–6)'},
+ arroz:{n:'Arroz jazmín',a:4,st:'Walmart',b:'Ya tienes Mahatma',q:'—',h:1,pan:1},
+ pasta:{n:'Pasta',a:4,st:'Walmart',b:'Ya tienes Barilla',q:'—',h:1,pan:1},
+ bbq:{n:'Salsa BBQ',a:4,st:'Walmart',b:'Ya tienes Kinder\'s',q:'—',h:1,pan:1},
+ atun:{n:'Atún en agua',a:4,st:'Walmart',b:'StarKist Chunk Light',q:'2 latas',pan:1},
+ salsa:{n:'Salsa de tomate',a:4,st:'Walmart',b:'Hunt\'s Tomato Sauce',q:'1 lata de 15 oz',pan:1},
+ milo:{n:'Milo',a:4,st:'Walmart (hispano) o Sedano\'s',b:'Nestlé Milo, lata',q:'1 lata de 400 g',pan:1},
+ granola:{n:'Granola',a:4,st:'Walmart',b:'Nature Valley Protein Granola',q:'1 bolsa',pan:1},
+ miel:{n:'Miel',a:4,st:'Walmart',b:'Great Value Clover Honey',q:'1 osito',pan:1},
+ caldo:{n:'Caldo de pollo',a:4,st:'Walmart',b:'Knorr cubitos o Better Than Bouillon',q:'1 caja',pan:1},
+ sazon:{n:'Sazón',a:4,st:'Walmart',b:'Goya Sazón Culantro y Achiote',q:'1 caja',pan:1},
+ especias:{n:'Paprika, comino y ajo en polvo',a:4,st:'Walmart',b:'Badia (las más baratas)',q:'1 de cada',pan:1},
+ aceite:{n:'Aceite de oliva',a:4,st:'Walmart',b:'Great Value Extra Virgin',q:'1 botella',pan:1},
+ aluminio:{n:'Papel aluminio',a:4,st:'Walmart',b:'Reynolds',q:'1 rollo',pan:1},
+ manzanilla:{n:'Manzanilla o jengibre',a:4,st:'Walmart',b:'Badia en bolsitas',q:'1 caja',pan:1},
+ gatorade:{n:'Gatorade',a:4,st:'Walmart',b:'Para el patín largo',q:'1 six-pack',pan:1},
+ mango:{n:'Mango congelado',a:5,st:'Walmart',b:'Ya tienes',q:'—',h:1},
+ salmon:{n:'Salmón en filetes',a:5,st:'Walmart',b:'Great Value Atlantic Salmon Fillets (congelado)',q:'1 bolsa de 2 lb',pan:1}
+};
+const NEED={
+ sandwich:['pan','huevos','jamon','queso','aluminio'],
+ arepa:['arepa','huevos','queso'],
+ batido:['banano','mango','leche','yogur','miel'],
+ calentado:['arroz','huevos','pechuga'],
+ yogur:['yogur','granola','fresas','miel'],
+ bolo:['molida','tomate','pimenton','cebolla','zanahoria','ahuyama','ajo','pasta','parmesano'],
+ arrozpollo:['pechuga','arroz','zanahoria','cebolla','caldo','sazon'],
+ sopa:['muslo','verde','papa','ahuyama','cebolla','cilantro','caldo','arroz'],
+ cerdo:['lomo','naranja','ajo','cebolla','especias','arroz','maduro'],
+ costillas:['costilla','bbq','especias','papa'],
+ airpollo:['muslo','especias','papa','arroz'],
+ quesadilla:['tortilla','pechuga','rallado'],
+ salmon:['salmon','limon','arroz'],
+ burger:['patty','panburger','queso','lechuga','papa'],
+ atun:['atun','pasta','salsa','rallado'],
+ crema:['ahuyama','papa','cebolla','caldo','crema','pechuga'],
+ milo:['milo','leche','pan','pechuga','queso'],
+ fruta:['banano','mandarina','manzana'],
+ pre:['banano','pan','miel','gatorade']
+};
+const BASICS=['banano','mandarina','leche','huevos','milo','aceite'];
+const LUNCH=['bolo','arrozpollo','sopa','cerdo','costillas','airpollo'];
+const BREAK=['sandwich','arepa','batido','calentado','yogur'];
+const DINNER=['quesadilla','burger','salmon','atun','arepa','crema','milo','calentado'];
+
+let menu=store.get('menu',{A:'bolo',B:'arrozpollo',D:['sandwich','batido','arepa'],C:['quesadilla','burger','salmon','milo']});
+let over=store.get('over',{});
+let cart=store.get('cart',[]);
+const saveMenu=()=>store.set('menu',menu);
+const all=()=>[menu.A,menu.B,...menu.D,...menu.C];
+
+/* tabs */
+const TABS=[['inicio','🏠','Inicio'],['semana','📅','Semana'],['recetas','🍳','Recetas'],['domingo','🥘','Domingo'],['mercado','🛒','Mercado']];
+let tab=store.get('tab','mercado');
+function renderTabs(){
+  el('tabsTop').innerHTML=TABS.map(([k,i,l])=>`<button data-t="${k}" class="${k===tab?'on':''}">${l}</button>`).join('');
+  el('tabsBottom').innerHTML=TABS.map(([k,i,l])=>`<button data-t="${k}" class="${k===tab?'on':''}"><span>${i}</span>${l}</button>`).join('');
+  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>go(b.dataset.t));
+}
+function go(t){tab=t;store.set('tab',t);renderTabs();
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.dataset.tab===t));
+  scrollTo({top:0});
+  if(t==='inicio'){requestAnimationFrame(drawChart);document.querySelectorAll('[data-count]').forEach(count)}
+  if(t==='semana')renderWeek();
+  if(t==='domingo')renderPrep();
+  if(t==='mercado')setStep(mstep);
+}
+
+/* inicio */
+const mqWords=['bolognesa cargada','leche con Milo','arepa con huevo y queso','sopa de ahuyama','costillas caseras','sándwich de huevo y jamón','salmón en airfryer','arroz con pollo'];
+el('mq').innerHTML=(mqWords.map(w=>w+'<b>✦</b>').join('')).repeat(2);
+function count(n){const to=+n.dataset.count,dec=+(n.dataset.dec||0),small=n.querySelector('small').outerHTML,t0=performance.now();
+  (function f(t){const p=Math.min(1,(t-t0)/1200),v=to*(1-Math.pow(1-p,3));n.innerHTML=v.toFixed(dec)+small;if(p<1)requestAnimationFrame(f)})(t0)}
+const weeks=[["2026-05-25",5.0,0.6,1],["2026-06-01",0,0,0],["2026-06-08",27.0,3.3,2],["2026-06-15",20.0,2.5,2],["2026-06-22",31.7,3.5,2],["2026-06-29",1.0,0.3,1],["2026-07-06",14.4,2.0,1],["2026-07-13",49.8,6.9,4],["2026-07-20",53.0,6.8,4],["2026-07-27",89.5,17.1,6],["2026-08-03",27.1,3.2,2],["2026-08-10",170.2,20.4,7],["2026-08-17",28.3,4.1,2],["2026-08-24",46.4,7.8,4],["2026-08-31",66.2,11.2,5],["2026-09-07",29.1,5.3,2],["2026-09-14",35.6,4.1,3],["2026-09-21",54.2,7.6,4],["2026-09-28",52.0,7.7,4],["2026-10-05",47.2,7.5,5],["2026-10-12",15.0,2.0,1],["2026-10-19",50.1,9.0,3],["2026-10-26",29.6,4.3,5],["2026-11-02",170.0,21.0,9],["2026-11-09",37.2,5.9,2],["2026-11-16",42.3,6.6,5],["2026-11-23",21.5,2.8,2]];
+const notes={"2026-07-27":"Nueva York 🗽","2026-08-10":"semana récord: 52 mi en un día","2026-11-02":"la semana del belt 🥋"};
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+function fmtW(d){const a=new Date(d+'T12:00'),b=new Date(a);b.setDate(a.getDate()+6);return a.getDate()+' '+MES[a.getMonth()]+' – '+b.getDate()+' '+MES[b.getMonth()]}
+function drawChart(){
+  const svg=el('chart'),W=svg.clientWidth;if(!W)return;const H=230,pad={l:30,r:6,t:10,b:24};
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const max=180,iw=W-pad.l-pad.r,ih=H-pad.t-pad.b,bw=iw/weeks.length,y=v=>pad.t+ih-(v/max)*ih;
+  let s='';
+  [0,50,100,150].forEach(g=>{s+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(g)}" y2="${y(g)}" stroke="var(--line)"/><text x="${pad.l-6}" y="${y(g)+4}" font-size="11" text-anchor="end" fill="var(--muted)">${g}</text>`});
+  weeks.forEach((w,i)=>{const x=pad.l+i*bw+bw*.15,h=Math.max(2,(w[1]/max)*ih);
+    s+=`<rect class="bar" data-i="${i}" x="${x}" y="${pad.t+ih}" width="${bw*.7}" height="0" rx="${Math.min(5,bw*.2)}" fill="${w[1]>=100?'var(--tomato)':'var(--green)'}" data-h="${h}"/>`;
+    const d=new Date(w[0]+'T12:00');if(d.getDate()<=7)s+=`<text x="${x+bw*.35}" y="${H-6}" font-size="11" text-anchor="middle" fill="var(--muted)">${MES[d.getMonth()]}</text>`});
+  s+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(50)}" y2="${y(50)}" stroke="var(--tomato)" stroke-width="2" stroke-dasharray="6 5"/>`;
+  weeks.forEach((w,i)=>{s+=`<rect data-i="${i}" class="hit" x="${pad.l+i*bw}" y="${pad.t}" width="${bw}" height="${ih}" fill="transparent"/>`});
+  svg.innerHTML=s;
+  requestAnimationFrame(()=>svg.querySelectorAll('rect.bar').forEach((r,i)=>setTimeout(()=>{r.style.transition='y .7s cubic-bezier(.2,.8,.2,1),height .7s cubic-bezier(.2,.8,.2,1),opacity .2s';r.setAttribute('y',pad.t+ih-r.dataset.h);r.setAttribute('height',r.dataset.h)},i*30)));
+  const show=i=>{const w=weeks[i];el('roBig').textContent=w[1].toFixed(1)+' millas';el('roSub').textContent=fmtW(w[0])+' · '+w[2].toFixed(1)+' h · '+w[3]+' salidas'+(notes[w[0]]?' · '+notes[w[0]]:'');svg.querySelectorAll('rect.bar').forEach(r=>r.style.opacity=(+r.dataset.i===i?1:.45))};
+  const reset=()=>{el('roBig').textContent='~50 millas / semana';el('roSub').textContent='promedio sep–nov';svg.querySelectorAll('rect.bar').forEach(r=>r.style.opacity=1)};
+  svg.querySelectorAll('rect.hit').forEach(r=>{r.addEventListener('mouseenter',()=>show(+r.dataset.i));r.addEventListener('touchstart',()=>show(+r.dataset.i),{passive:true})});
+  svg.addEventListener('mouseleave',reset);reset();
+}
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(tab==='inicio')drawChart()},200)});
+
+let unit=store.get('unit','lb');
+['w','h','a','x'].forEach(k=>{const v=store.get(k,null);if(v!==null)el(k).value=v});
+function setUnit(u,convert){const w=el('w');const kg=unit==='lb'?w.value/2.2046:+w.value;unit=u;
+  if(u==='lb'){w.min=100;w.max=260}else{w.min=45;w.max=120}
+  if(convert)w.value=Math.round(u==='lb'?kg*2.2046:kg);
+  document.querySelectorAll('#unit button').forEach(b=>b.classList.toggle('on',b.dataset.u===u));store.set('unit',u);calc()}
+document.querySelectorAll('#unit button').forEach(b=>b.onclick=()=>{if(b.dataset.u!==unit)setUnit(b.dataset.u,true)});
+function calc(){const wv=+el('w').value,kg=unit==='lb'?wv/2.2046:wv,h=+el('h').value,a=+el('a').value,x=+el('x').value;
+  el('oW').textContent=wv+' '+unit;el('oH').textContent=h+' cm';el('oA').textContent=a+' años';el('oX').textContent=x+' h';
+  const bmr=10*kg+6.25*h-5*a+5,kcal=Math.round((bmr*1.35+x*480/7)/50)*50,prot=Math.round(kg*1.8),fat=Math.round(kg*.9),carb=Math.round((kcal-prot*4-fat*9)/4);
+  el('tK').textContent=kcal.toLocaleString('es');el('tP').innerHTML=prot+'<small>g</small>';el('tM').innerHTML=Math.round(prot/3)+'<small>g</small>';el('tW').innerHTML=(kg*.035+x/14).toFixed(1)+'<small>L</small>';
+  el('mP').style.flex=prot*4;el('mC').style.flex=carb*4;el('mF').style.flex=fat*9;
+  el('lP').textContent='Proteína '+prot+' g';el('lC').textContent='Carbohidrato '+carb+' g';el('lF').textContent='Grasa '+fat+' g';
+  ['w','h','a','x'].forEach(k=>store.set(k,el(k).value))}
+['w','h','a','x'].forEach(k=>el(k).addEventListener('input',calc));
+setUnit(unit,false);
+
+/* recetas */
+const F=[['todas','Todas'],['rapida','≤ 15 min'],['domingo','Para el domingo'],['desayuno','Desayuno'],['almuerzo','Almuerzo'],['cena','Cena'],['extra','Extras'],['apetito','Bajo apetito']];
+let fsel=store.get('filter','todas');
+const tryChip=r=>r.try?'<span class="chip hot">Por probar</span>':'';
+function renderFilters(){el('filters').innerHTML=F.map(([k,l])=>`<button data-f="${k}" class="${k===fsel?'on':''}">${l}</button>`).join('');
+  el('filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{fsel=b.dataset.f;store.set('filter',fsel);renderFilters();renderRecipes()})}
+function renderRecipes(){const list=R.filter(r=>!r.hide&&(fsel==='todas'||r.tags.includes(fsel)));
+  el('rgrid').innerHTML=list.map((r,i)=>`<button class="rcard" data-r="${r.id}" style="animation:pop .45s ${i*35}ms both"><div class="top2" style="background:${r.c}"><span class="emo">${r.e}</span><div class="min">${r.t}<small> min</small></div></div><div class="body"><h3>${r.n}</h3><p>${r.d}</p><div class="chips">${tryChip(r)}<span class="chip">${r.tool}</span><span class="chip">~${r.p} g proteína</span></div></div></button>`).join('');
+  el('rgrid').querySelectorAll('.rcard').forEach(b=>b.onclick=()=>openR(b.dataset.r))}
+function openR(id){const r=RX[id];if(!r)return;const done=store.get('steps_'+id,[]);
+  const ing=(NEED[id]||[]).map(k=>P[k].n);
+  el('sheet').innerHTML=`<button class="x" aria-label="Cerrar">×</button><div class="kicker">${r.e} ${r.t?r.t+' min · ':''}${r.tool} · ~${r.p} g proteína</div><h2>${r.n}</h2><p style="color:var(--muted);margin:0">${r.d}</p>${ing.length?`<div class="chips" style="margin-top:10px">${ing.map(i=>`<span class="chip">${i}</span>`).join('')}</div>`:''}<ol>${r.s.map((s,i)=>`<li data-i="${i}" class="${done.includes(i)?'done':''}">${s}</li>`).join('')}</ol><div class="tip">💡 ${r.tip}</div>`;
+  el('sheet').querySelector('.x').onclick=closeR;
+  el('sheet').querySelectorAll('ol li').forEach(li=>li.onclick=()=>{li.classList.toggle('done');store.set('steps_'+id,[...el('sheet').querySelectorAll('ol li.done')].map(x=>+x.dataset.i))});
+  el('modal').classList.add('open');document.body.style.overflow='hidden'}
+function closeR(){el('modal').classList.remove('open');document.body.style.overflow=''}
+el('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeR()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeR()});
+
+/* semana */
+const DAYS=[['Lun','Gym'],['Mar','Patín'],['Mié','Gym'],['Jue','Patín'],['Vie','Tenis'],['Sáb','Patín largo'],['Dom','Cocina']];
+let dsel=store.get('day',(new Date().getDay()+6)%7);
+const SC={Desayuno:'var(--mustard)',Almuerzo:'var(--green)',Cena:'var(--tomato)',Extra:'var(--plum)'};
+function dayMeals(i){
+  const D=menu.D,C=menu.C;
+  const lunch=i<2?menu.A:i<4?menu.B:i===4?'afuera':'libre';
+  const lunchAlt=i<4?null:i===4?'libre':'afuera';
+  return [
+    ['Desayuno · 7:00',D[i%D.length],D[(i+1)%D.length]],
+    ['Almuerzo · 1:00',lunch,lunchAlt],
+    ['Cena · 6:00',C[i%C.length],C[(i+1)%C.length]],
+    i===5?['Extra · durante','pre','milo']:[1,3].includes(i)?['Extra · post-patín','milo','yogur']:['Extra · opcional','fruta','yogur']
+  ];
+}
+const NOTES=['Todo sale del domingo: solo calientas. Almuerzo en el tupper #1.','Patín: la cena de las 6 es tu gasolina y la leche con Milo al volver no se negocia.','Arranca el segundo almuerzo del domingo (sácalo del congelador el martes en la noche).','Patín: cena completa a las 6, Milo al volver.','Almuerzo afuera o lo que sobre. Si es Flanigan\'s: a la parrilla.','Patín largo: carbohidrato en cada comida y Gatorade para el camino. Hoy se come más.','Mercado en la mañana, cocina en la tarde: pestaña Domingo.'];
+function renderWeek(){
+  el('semLead').innerHTML=`Almuerzo lunes–martes: <b>${RX[menu.A].n}</b>. Miércoles–jueves: <b>${RX[menu.B].n}</b>.`;
+  el('days').innerHTML=DAYS.map(([d,k],i)=>`<button class="${i===dsel?'on':''}" data-i="${i}"><b>${d}</b><span>${k}</span></button>`).join('');
+  el('days').querySelectorAll('button').forEach(b=>b.onclick=()=>{dsel=+b.dataset.i;store.set('day',dsel);renderWeek()});
+  el('dayview').innerHTML=dayMeals(dsel).map(([slot,a,b],i)=>{const r=RX[a],r2=b&&b!==a?RX[b]:null;
+    return `<div class="meal${slot.startsWith('Extra')?' extra':''}" style="animation-delay:${i*60}ms"><div class="slot" style="color:${SC[slot.split(' ')[0]]}">${slot}</div><div style="font-size:32px">${r.e}</div><h3 data-r="${r.id}">${r.n}</h3><div class="chips">${tryChip(r)}${r.t?`<span class="chip">${r.t} min</span>`:''}<span class="chip">~${r.p} g prot.</span></div>${r2?`<div class="alt">o: <a data-r="${r2.id}">${r2.n}</a></div>`:''}</div>`}).join('');
+  el('daynote').textContent=NOTES[dsel];
+  el('dayview').querySelectorAll('[data-r]').forEach(x=>x.onclick=()=>openR(x.dataset.r))}
+
+/* domingo */
+const PREPSTEP={
+ bolo:'Licúa 4 tomates, 1 pimentón, 1 cebolla, 2 zanahorias, la ahuyama y ajo. Dora 1 lb de carne molida, echa la salsa y 25 min a fuego bajo. Pasta aparte.',
+ arrozpollo:'Con parte del pollo desmechado: arrocera con 2 tazas de arroz, caldo, sazón, zanahoria rallada y cebolla picadita. Botón.',
+ sopa:'Instant Pot: muslos, plátano verde, 3 papas, ahuyama, cebolla, caldo y 2 L de agua. Presión 15 min. Desmecha el pollo.',
+ cerdo:'Instant Pot: sella el lomo, jugo de naranja, ajo, comino y cebolla. Presión 25 min. Taja y fríe el maduro.',
+ costillas:'Instant Pot con rejilla y 1 taza de agua, 25 min. La BBQ y la airfryer van el día que las comes.',
+ airpollo:'Aliña los muslos (paprika, ajo, sal) y airfryer 400 °F por 20 min. Papas en cubos 15 min.'
+};
+const usesP=k=>all().some(id=>(NEED[id]||[]).includes(k));
+function prepSteps(){const s=[],A=menu.A,B=menu.B;
+  if(usesP('pechuga'))s.push(['Pollo desmechado','Instant Pot: 2.5 lb de pechuga + 1 taza de caldo + ajo, comino y sal. Presión 12 min. Desmecha dentro de la olla.']);
+  if(usesP('arroz'))s.push(['Arroz blanco','Arrocera: 3 tazas de arroz jazmín. Botón y te olvidas.']);
+  s.push(['Lun–Mar: '+RX[A].n,PREPSTEP[A]]);
+  if(B!==A)s.push(['Mié–Jue: '+RX[B].n,PREPSTEP[B]]);
+  s.push(['Tuppers y fruta',B===A?'4 tuppers: 2 a la nevera y 2 al congelador (los sacas el martes en la noche). Lava la fruta.':'2 tuppers de '+RX[A].n.toLowerCase()+' a la nevera y 2 de '+RX[B].n.toLowerCase()+' al congelador (los sacas el martes en la noche). Lava la fruta.']);
+  return s}
+function renderPrep(){const steps=prepSteps(),key='prep_'+menu.A+'_'+menu.B;let done=store.get(key,[]);
+  el('domLead').innerHTML=`Esta semana: <b>${RX[menu.A].n}</b> y <b>${RX[menu.B].n}</b>. Unos ${steps.length>4?90:70} minutos, con las máquinas trabajando al tiempo.`;
+  el('tl').innerHTML=steps.map((p,i)=>`<li class="${done.includes(i)?'done':''}" data-i="${i}"><span class="dot">${done.includes(i)?'✓':i+1}</span><h3>${p[0]}</h3><p>${p[1]}</p></li>`).join('');
+  el('tl').querySelectorAll('li').forEach(li=>li.onclick=()=>{const i=+li.dataset.i;done=done.includes(i)?done.filter(x=>x!==i):[...done,i];store.set(key,done);renderPrep()});
+  const pct=Math.round(done.length/steps.length*100);el('prepPct').textContent=pct+'%';el('prepBar').style.width=pct+'%';
+  el('prepReset').onclick=()=>{store.set(key,[]);renderPrep()};
+  const y=[[RX[menu.A].e+' '+RX[menu.A].n,'2 tuppers · lun y mar'],[RX[menu.B].e+' '+RX[menu.B].n,'2 tuppers · mié y jue']];
+  if(usesP('pechuga'))y.push(['🍗 Pollo desmechado','para '+[...new Set([...menu.D,...menu.C])].filter(id=>(NEED[id]||[]).includes('pechuga')).map(id=>RX[id].n.toLowerCase()).join(', ')]);
+  if(usesP('arroz'))y.push(['🍚 Arroz blanco','~6 porciones · 4–5 días']);
+  y.push(['🍌 Fruta lavada','a la vista, para la mochila']);
+  el('yield').innerHTML=y.map(([a,b])=>`<div><span>${a}</span><span>${b}</span></div>`).join('')}
+
+/* mercado */
+let mstep=store.get('mstep','menu');
+function setStep(s){mstep=s;store.set('mstep',s);
+  document.querySelectorAll('#msteps button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));
+  document.querySelectorAll('.sub').forEach(x=>x.classList.toggle('on',x.dataset.s===s));
+  if(s==='lista')renderList();if(s==='super')renderCart();if(s==='menu')renderMenu()}
+document.querySelectorAll('#msteps button').forEach(b=>b.onclick=()=>setStep(b.dataset.s));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{setStep(b.dataset.go);scrollTo({top:0,behavior:'smooth'})});
+function optHTML(ids,isOn){return ids.map(id=>{const r=RX[id];return `<button class="opt ${isOn(id)?'on':''}" data-id="${id}"><span class="e">${r.e}</span><span><b>${r.n}</b><small>${r.t} min${r.try?' · por probar':''}</small></span></button>`}).join('')}
+function renderMenu(){
+  el('optA').innerHTML=optHTML(LUNCH,id=>menu.A===id);
+  el('optB').innerHTML=optHTML(LUNCH,id=>menu.B===id);
+  el('optD').innerHTML=optHTML(BREAK,id=>menu.D.includes(id));
+  el('optC').innerHTML=optHTML(DINNER,id=>menu.C.includes(id));
+  el('optA').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{menu.A=b.dataset.id;saveMenu();renderMenu()});
+  el('optB').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{menu.B=b.dataset.id;saveMenu();renderMenu()});
+  const multi=(box,key)=>el(box).querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const id=b.dataset.id,a=menu[key];menu[key]=a.includes(id)?(a.length>1?a.filter(x=>x!==id):a):[...a,id];saveMenu();renderMenu()});
+  multi('optD','D');multi('optC','C');
+}
+function needed(){const m={};const add=(k,why)=>{(m[k]=m[k]||new Set()).add(why)};
+  BASICS.forEach(k=>add(k,'básico'));
+  [...new Set(all())].forEach(id=>(NEED[id]||[]).forEach(k=>add(k,RX[id].n)));
+  return m}
+const inList=(k,nd)=>over[k]!==undefined?over[k]:(!!nd[k]&&!P[k].h);
+function itemHTML(k,nd){const p=P[k],on=inList(k,nd),why=nd[k]?[...nd[k]]:[];
+  return `<label class="item ${on?'':'off'}"><input type="checkbox" data-k="${k}" ${on?'checked':''}><div><div class="nm"><span>${p.n}</span><span>${p.q}</span></div><div class="br">${p.b}</div><div class="meta"><span class="chip">📍 ${p.st}</span>${p.h?'<span class="chip have">ya tienes</span>':''}${p.pan&&!p.h?'<span class="chip">despensa</span>':''}${why.length?`<span class="chip">para: ${why.slice(0,3).join(', ').toLowerCase()}${why.length>3?'…':''}</span>`:''}</div></div></label>`}
+function groupHTML(keys,nd){return AISLES.map((a,ai)=>{const ks=keys.filter(k=>P[k].a===ai);if(!ks.length)return'';const c=ks.filter(k=>inList(k,nd)).length;
+  return `<div class="aisle"><h3>${a}<small>${c} de ${ks.length}</small></h3>${ks.map(k=>itemHTML(k,nd)).join('')}</div>`}).join('')}
+function renderList(){const nd=needed(),keys=Object.keys(P);
+  const main=keys.filter(k=>nd[k]),rest=keys.filter(k=>!nd[k]);
+  const n=keys.filter(k=>inList(k,nd)).length,have=main.filter(k=>P[k].h).length;
+  el('lsum').innerHTML=`<div><div class="n">${n}</div><p>a comprar</p></div><div><div class="n">${have}</div><p>ya en casa</p></div><div><div class="n">1</div><p>tienda: Walmart</p></div>`;
+  el('lgroups').innerHTML=groupHTML(main,nd);
+  el('lmore').innerHTML=groupHTML(rest,nd);
+  el('moreSum').textContent='Otros productos ('+rest.length+')';
+  document.querySelectorAll('#lgroups input,#lmore input').forEach(c=>c.onchange=()=>{const k=c.dataset.k,def=!!nd[k]&&!P[k].h;if(c.checked===def)delete over[k];else over[k]=c.checked;store.set('over',over);renderList()})}
+function shopKeys(){const nd=needed();return Object.keys(P).filter(k=>inList(k,nd))}
+function renderCart(){const keys=shopKeys(),got=keys.filter(k=>cart.includes(k)).length;
+  el('cartN').textContent=got+' / '+keys.length;el('cartS').textContent=got===keys.length&&keys.length?'¡Listo! 🎉':'en el carrito';
+  el('cartBar').style.width=(keys.length?got/keys.length*100:0)+'%';
+  if(!keys.length){el('cartList').innerHTML='<div class="empty">La lista está vacía.</div>';return}
+  el('cartList').innerHTML=AISLES.map((a,ai)=>{const ks=keys.filter(k=>P[k].a===ai).sort((x,y)=>cart.includes(x)-cart.includes(y));if(!ks.length)return'';
+    return `<div class="aisle"><h3>${a}<small>${ks.filter(k=>cart.includes(k)).length}/${ks.length}</small></h3>${ks.map(k=>{const p=P[k],ck=cart.includes(k);return `<div class="cart ${ck?'ck':''}" data-k="${k}"><span class="box">${ck?'✓':''}</span><span class="t"><b>${p.n}</b><small>${p.b}${p.st!=='Walmart'?' · '+p.st:''}</small></span><span class="q">${p.q}</span></div>`}).join('')}</div>`}).join('');
+  el('cartList').querySelectorAll('.cart').forEach(c=>c.onclick=()=>{const k=c.dataset.k;cart=cart.includes(k)?cart.filter(x=>x!==k):[...cart,k];store.set('cart',cart);if(navigator.vibrate)navigator.vibrate(12);renderCart()})}
+el('cartReset').onclick=()=>{cart=[];store.set('cart',cart);renderCart()};
+el('copyList').onclick=async()=>{const keys=shopKeys().filter(k=>!cart.includes(k));
+  const txt=AISLES.map((a,ai)=>{const ks=keys.filter(k=>P[k].a===ai);return ks.length?a.toUpperCase()+'\n'+ks.map(k=>'☐ '+P[k].n+' — '+P[k].q+' ('+P[k].b+')').join('\n'):''}).filter(Boolean).join('\n\n');
+  try{await navigator.clipboard.writeText(txt);el('copyList').textContent='¡Copiada!';setTimeout(()=>el('copyList').textContent='Copiar lista',1600)}catch(e){}};
+
+renderFilters();renderRecipes();renderTabs();go(tab);
+</script>
+</body>
+</html>
