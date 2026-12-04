@@ -474,9 +474,9 @@ const el=id=>document.getElementById(id);
 const R=[
 {id:'sandwich',n:'Sándwich de huevo, jamón y queso',e:'🥪',c:'var(--mustard-2)',t:7,tool:'Sartén',tags:['desayuno','rapida'],p:28,d:'El de Starbucks, hecho en casa en 7 minutos y con el doble de proteína.',s:['Tuesta el pan mientras calientas la sartén.','Fríe o revuelve 2 huevos. Al final, jamón y queso encima para que se derrita.','Arma y envuélvelo en papel aluminio: se come en el carro.'],tip:'Si vas tarde, déjalo armado la noche anterior y 40 s de microondas.'},
 {id:'arepa',n:'Arepa con huevo y queso',e:'🫓',c:'var(--mustard-2)',t:10,tool:'Estufa',tags:['desayuno','cena','rapida'],p:28,d:'La de siempre, armada para que te sostenga.',s:['Arepa a la sartén o la tostadora, 3–4 min por lado.','Revuelve 2–3 huevos con sal.','Ábrela y rellena con huevo y queso. Fruta al lado.'],tip:'Con 2 huevos + queso pasas de ~5 g a ~25 g de proteína.'},
-{id:'batido',n:'Batido de mango y banano',e:'🥤',c:'var(--plum-2)',t:3,tool:'Licuadora',tags:['desayuno','apetito','rapida'],p:26,d:'Desayuno en un vaso que se toma en el carro.',s:['Licuadora: 1 banano + 1 taza de mango congelado + 300 ml de leche + 1 taza de yogur griego + miel.','Licúa 40 segundos.','Al vaso con tapa y te lo tomas en el camino.'],tip:'Con el mango congelado queda frío sin hielo.'},
+{id:'batido',n:'Batido de mango y banano',e:'🥤',c:'var(--plum-2)',t:3,tool:'Licuadora',tags:['desayuno','apetito','rapida'],p:26,d:'Desayuno en un vaso que se toma en el carro.',s:['Licuadora: 1 banano + 1 taza de mango congelado + 300 ml de leche + 1 taza de yogur griego + 1 cucharada de azúcar.','Licúa 40 segundos.','Al vaso con tapa y te lo tomas en el camino.'],tip:'Con el mango congelado queda frío sin hielo.'},
 {id:'calentado',n:'Calentado de la nevera',e:'🍳',c:'var(--mustard-2)',t:7,tool:'Sartén',tags:['desayuno','cena','rapida'],p:30,d:'El arroz y el pollo del domingo + un huevo encima.',s:['Sartén con un chorrito de aceite: arroz + pollo desmechado, 4 min revolviendo.','Huevo frito o revuelto al lado.','Con arepa si quieres.'],tip:'Sirve para gastar lo que sobra antes de que se pierda.'},
-{id:'yogur',n:'Yogur griego con granola y fruta',e:'🍓',c:'var(--plum-2)',t:2,tool:'Nada',tags:['desayuno','apetito','rapida','extra'],p:22,d:'Cero cocina: desayuno, merienda o cena liviana.',s:['Yogur en un bowl.','Fruta picada + granola + un hilo de miel.'],tip:'El griego tiene el doble de proteína que el normal.'},
+{id:'yogur',n:'Yogur griego con granola y fruta',e:'🍓',c:'var(--plum-2)',t:2,tool:'Nada',tags:['desayuno','apetito','rapida','extra'],p:22,d:'Cero cocina: desayuno, merienda o cena liviana.',s:['Yogur en un bowl.','Fruta picada + granola encima.'],tip:'El griego tiene el doble de proteína que el normal.'},
 {id:'bolo',n:'Bolognesa cargada',e:'🍝',c:'var(--tomato-2)',t:40,tool:'Estufa',tags:['domingo','almuerzo'],p:38,d:'Tu salsa favorita con 5 verduras adentro que no vas a ver.',s:['Salsa madre: licúa 4 tomates, 1 pimentón rojo, 1 cebolla, 2 zanahorias, 1 taza de ahuyama y 2 ajos hasta que quede lisa.','Dora la carne molida con sal, 8 min.','Echa la salsa, tapa y 25 min a fuego bajo.','Pasta cocida aparte. Reparte en 2 tuppers.'],tip:'Licuada no se siente la ahuyama ni la zanahoria, y ahí van las vitaminas.'},
 {id:'arrozpollo',n:'Arroz con pollo de arrocera',e:'🍚',c:'var(--green-2)',t:35,tool:'Arrocera',tags:['domingo','almuerzo'],p:32,d:'Todo en la arrocera: pones, aprietas y listo.',s:['Arrocera: 2 tazas de arroz + 2 tazas de agua con caldo + sazón + sal.','Encima: zanahoria rallada, cebolla bien finita y el pollo desmechado.','Botón. Al terminar, revuelve y deja reposar 5 min.'],tip:'La zanahoria rallada aquí es como sí te gusta.'},
 {id:'sopa',n:'Sopa de pollo con verde y ahuyama',e:'🍲',c:'var(--mustard-2)',t:35,tool:'Instant Pot',tags:['domingo','almuerzo','apetito'],p:32,d:'Tipo sancocho rápido. La más fácil de pasar con el estómago revuelto.',s:['Instant Pot: muslos + 1 plátano verde en trozos + 3 papas + 2 tazas de ahuyama + cebolla picadita + caldo + 2 L de agua + sal.','Presión alta 15 min, liberación natural.','Desmecha el pollo y devuélvelo. Aplasta un par de papas para espesar.','Con arroz al lado. Mejora de un día para otro.'],tip:'Si la quieres más espesa, licúa la ahuyama con un poco de caldo.'},
@@ -484,25 +484,25 @@ const R=[
 {id:'costillas',n:'Costillas caseras',e:'🍖',c:'var(--tomato-2)',t:50,tool:'Instant Pot + airfryer',tags:['domingo','almuerzo'],p:38,d:'El antojo de Flanigan\'s, con mucha menos grasa.',s:['Quita la telita de atrás, corta en 3–4 pedazos y aliña con sal, paprika y ajo.','Instant Pot con 1 taza de agua y la rejilla: 25 min, liberación natural.','Guarda en tuppers. El día que las comes: BBQ y airfryer 400 °F por 7 min.','Con papa o arroz.'],tip:'La presión derrite la grasa y se queda en el agua.'},
 {id:'airpollo',n:'Muslos de pollo en airfryer',e:'🔥',c:'var(--green-2)',t:25,tool:'Airfryer',tags:['domingo','almuerzo'],p:40,d:'Crocantes por fuera, sin cuidarlos.',s:['Seca el pollo, aceite, paprika, ajo en polvo y sal.','Airfryer 400 °F por 18–20 min, voltea a la mitad.','Papas en cubos, 15 min en la airfryer.','Con arroz y una fruta.'],tip:'Para recalentar: 4 min de airfryer y vuelven a quedar crocantes.'},
 {id:'quesadilla',n:'Quesadillas de pollo',try:1,e:'🌮',c:'var(--mustard-2)',t:8,tool:'Sartén o airfryer',tags:['cena','rapida'],p:35,d:'Pollo desmechado + queso + tortilla. 8 minutos.',s:['Tortilla, queso, pollo, más queso, otra tortilla.','Sartén 2–3 min por lado o airfryer 370 °F por 6 min.','Corta en triángulos.'],tip:'Para la noche que llegas muerto: no se piensa.'},
-{id:'salmon',n:'Salmón en airfryer',e:'🐟',c:'var(--green-2)',t:12,tool:'Airfryer',tags:['cena','rapida'],p:35,d:'12 minutos. La proteína que más ayuda a recuperarte.',s:['Sal, ajo y limón al salmón.','Airfryer 390 °F, 9–10 min (congelado: +3 min).','Con el arroz del domingo.'],tip:'Un hilo de miel con salsa de soya encima lo cambia todo.'},
+{id:'salmon',n:'Salmón en airfryer',e:'🐟',c:'var(--green-2)',t:12,tool:'Airfryer',tags:['cena','rapida'],p:35,d:'12 minutos. La proteína que más ayuda a recuperarte.',s:['Sal, ajo y limón al salmón.','Airfryer 390 °F, 9–10 min (congelado: +3 min).','Con el arroz del domingo.'],tip:'Un chorrito de salsa teriyaki encima lo cambia todo.'},
 {id:'burger',n:'Hamburguesa con papas',e:'🍔',c:'var(--tomato-2)',t:15,tool:'Airfryer',tags:['cena','rapida'],p:30,d:'Beef patties congeladas y la lechuga que sí te gusta.',s:['Papas en cubos a la airfryer 400 °F por 15 min (empiézalas primero).','Patty congelada a la airfryer 380 °F por 12 min. Queso el último minuto.','Pan, lechuga y la salsa que quieras.'],tip:'2 patties si vienes de patinar.'},
 {id:'atun',n:'Pasta con atún en salsa',e:'🥫',c:'var(--tomato-2)',t:15,tool:'Estufa',tags:['cena','rapida'],p:35,d:'Para el día que no hay nada.',s:['Cocina la pasta.','Sartén: salsa de tomate + atún escurrido, 5 min.','Mezcla con la pasta y queso encima.'],tip:'Pasta, atún y salsa en la alacena siempre: es tu salvavidas.'},
 {id:'crema',n:'Crema de ahuyama con pollo',e:'🎃',c:'var(--mustard-2)',t:25,tool:'Estufa + licuadora',tags:['cena','apetito'],p:30,d:'Suave, tibia y te deja lleno sin pesar.',s:['Cocina 3 tazas de ahuyama + 1 papa + ½ cebolla en caldo, 15 min.','Licúa con un chorrito de crema de leche.','Sirve con pollo desmechado encima.'],tip:'Congela en vasos: cena en 3 min de microondas.'},
 {id:'milo',n:'Leche con Milo + sándwich de pollo',e:'🥛',c:'var(--mustard-2)',t:5,tool:'Nada',tags:['cena','apetito','extra'],p:35,d:'Tu cena de siempre, con la proteína que le faltaba. También es la recarga post-patín.',s:['Un vaso grande de leche (300 ml) con 2–3 cucharadas de Milo.','Pan + pollo desmechado + queso, 30 s de microondas.','Si no da el estómago, la leche sola ya es mucho mejor que nada.'],tip:'La leche con chocolate tiene la proporción ideal para recuperarse.'},
 {id:'fruta',n:'Fruta de escritorio',e:'🍎',c:'var(--plum-2)',t:0,tool:'Nada',tags:['extra','rapida'],p:2,d:'Banano, mandarina o manzana en la mochila.',s:['Echa 1–2 frutas en la mochila antes de salir.','Si te da hambre entre comidas, ahí está.'],tip:'No es otra comida: es para no llegar muerto de hambre a la 1 o a las 6.'},
-{id:'pre',n:'Banano + pan con miel',e:'🍌',c:'var(--plum-2)',t:1,tool:'Nada',tags:['extra','rapida'],p:6,d:'Para el camino en patín de más de 2 horas.',s:['Banano y pan con miel.','En patín largo lleva además Gatorade.'],tip:'Salir 3 horas con el tanque vacío es la receta del "Not my day".'},
+{id:'pre',n:'Banano + pan con mermelada',e:'🍌',c:'var(--plum-2)',t:1,tool:'Nada',tags:['extra','rapida'],p:6,d:'Para el camino en patín de más de 2 horas.',s:['Banano y pan con mermelada.','En patín largo lleva además Gatorade.'],tip:'Salir 3 horas con el tanque vacío es la receta del "Not my day".'},
 {id:'jmora',n:'Mora en leche',e:'🫐',c:'var(--plum-2)',t:3,tool:'Licuadora',tags:['bebida'],p:9,d:'El jugo de la casa. Pulpa congelada, leche y licuadora.',s:['Licuadora: 1 paquete de pulpa de mora congelada + 400 ml de leche + 2 cucharadas de azúcar.','Licúa 30 segundos.','Cuélalo si no te gustan las semillitas.'],tip:'En leche en vez de agua: más proteína y te llena más.'},
 {id:'maracuya',n:'Jugo de maracuyá',e:'💛',c:'var(--mustard-2)',t:3,tool:'Licuadora',tags:['bebida'],p:1,d:'Ácido y frío, para el almuerzo o la tarde.',s:['Licuadora: 1 pulpa de maracuyá congelada + 600 ml de agua + azúcar al gusto.','Licúa y sirve con hielo.'],tip:'Rinde para 2 días en una jarra con tapa.'},
 {id:'lulada',n:'Lulada',e:'🍋',c:'var(--green-2)',t:4,tool:'Cuchara',tags:['bebida'],p:1,d:'La del Valle: lulo machacado, limón y hielo. No va licuada.',s:['En un vaso grande: ½ pulpa de lulo medio descongelada + jugo de ½ limón + 2 cucharadas de azúcar.','Machaca con una cuchara y completa con agua fría y hielo.','Revuelve y tómatela con cuchara.'],tip:'Si la pulpa viene en trozos, mejor: queda con textura.'},
-{id:'guanabana',n:'Guanábana en leche',e:'🥛',c:'var(--plum-2)',t:3,tool:'Licuadora',tags:['bebida','apetito'],p:9,d:'Cremosa y suave, cae bien aunque el estómago esté pesado.',s:['Licuadora: 1 pulpa de guanábana + 400 ml de leche + azúcar o miel.','Licúa 30 segundos y sirve frío.'],tip:'Con un banano adentro sirve de merienda completa.'},
-{id:'cocolimon',n:'Limonada de coco',e:'🥥',c:'var(--green-2)',t:4,tool:'Licuadora',tags:['bebida'],p:1,d:'La de restaurante, en casa. Para el fin de semana.',s:['Licuadora: jugo de 3 limones + 4 cucharadas de crema de coco + 2 tazas de hielo + ½ taza de agua.','Licúa hasta que quede granizada.'],tip:'La crema de coco ya trae azúcar: no le eches más.'},
+{id:'guanabana',n:'Guanábana en leche',e:'🥛',c:'var(--plum-2)',t:3,tool:'Licuadora',tags:['bebida','apetito'],p:9,d:'Cremosa y suave, cae bien aunque el estómago esté pesado.',s:['Licuadora: 1 pulpa de guanábana + 400 ml de leche + azúcar al gusto.','Licúa 30 segundos y sirve frío.'],tip:'Con un banano adentro sirve de merienda completa.'},
 {id:'panela',n:'Aguapanela con limón',e:'🟫',c:'var(--mustard-2)',t:10,tool:'Olla',tags:['bebida'],p:0,d:'Fría con limón para la tarde, o caliente con queso para la noche.',s:['Olla: 1 bloque de panela partido + 2 L de agua. Hierve hasta que se disuelva, 10 min.','Deja enfriar y guarda en jarra en la nevera.','Al servir: hielo y jugo de limón.'],tip:'Antes del patín es buena: azúcar rápido que no cae pesado.'},
 {id:'chocolate',n:'Chocolate con queso',e:'☕',c:'var(--tomato-2)',t:6,tool:'Olla',tags:['bebida','apetito'],p:15,d:'Para las noches frescas o cuando no te provoca comer.',s:['Olla: 300 ml de leche + 1 pastilla de chocolate de mesa.','Calienta revolviendo hasta que se derrita y haga espuma.','Un cuadro de queso blanco adentro de la taza.'],tip:'Con un pan, ya es cena liviana.'},
 {id:'kefir',n:'Kéfir de fresa',e:'🍓',c:'var(--plum-2)',t:0,tool:'Nada',tags:['bebida','apetito'],p:11,d:'Ya viene hecho. Bueno para el estómago y para cuando no hay hambre.',s:['Agita la botella y sirve un vaso.','Tómatelo con el desayuno o a media tarde.'],tip:'Tiene probióticos: ayuda a la digestión.'},
-{id:'jengibre',n:'Té de jengibre, miel y limón',e:'🫖',c:'var(--mustard-2)',t:4,tool:'Microondas',tags:['bebida','apetito'],p:0,d:'Para el estómago revuelto o la noche antes de dormir.',s:['Taza de agua caliente + 1 bolsita de jengibre.','Deja 4 min, saca la bolsita.','1 cucharadita de miel y un chorrito de limón.'],tip:'Después de una comida pesada ayuda a bajarla.'},
-{id:'aguacoco',n:'Agua de coco post-patín',e:'🧃',c:'var(--green-2)',t:0,tool:'Nada',tags:['bebida','extra'],p:0,d:'Hidrata mejor que el agua sola después de sudar.',s:['Bien fría, apenas llegas del patín o del tenis.','Si sudaste mucho, una pizca de sal adentro.'],tip:'Más barata que el Gatorade y sin colorantes.'},
-{id:'tedurazno',n:'Té helado de durazno',e:'🍑',c:'var(--mustard-2)',t:8,tool:'Olla',tags:['bebida'],p:0,d:'Hecho en casa, con mucho menos azúcar que el de botella.',s:['Hierve 1 L de agua, apaga y deja 4 bolsitas de té negro 5 min.','Licúa 1 taza de durazno congelado con un poco del té y miel.','Mezcla todo en una jarra y a la nevera.'],tip:'Dura 3 días en la nevera.'},
-{id:'fresabanano',n:'Batido de fresa y banano',e:'🍌',c:'var(--plum-2)',t:3,tool:'Licuadora',tags:['bebida','apetito','desayuno'],p:24,d:'El batido con más proteína de la lista.',s:['Licuadora: 1 taza de fresas + 1 banano + 1 taza de yogur griego + 250 ml de leche + miel.','Licúa 40 segundos.'],tip:'Con fresas congeladas queda tipo malteada.'},
+{id:'tedurazno',n:'Té helado de durazno',e:'🍑',c:'var(--mustard-2)',t:8,tool:'Olla',tags:['bebida'],p:0,d:'Hecho en casa, con mucho menos azúcar que el de botella.',s:['Hierve 1 L de agua, apaga y deja 4 bolsitas de té negro 5 min.','Licúa 1 taza de durazno congelado con un poco del té y 3 cucharadas de azúcar.','Mezcla todo en una jarra y a la nevera.'],tip:'Dura 3 días en la nevera.'},
+{id:'fresabanano',n:'Batido de fresa y banano',e:'🍌',c:'var(--plum-2)',t:3,tool:'Licuadora',tags:['bebida','apetito','desayuno'],p:24,d:'El batido con más proteína de la lista.',s:['Licuadora: 1 taza de fresas + 1 banano + 1 taza de yogur griego + 250 ml de leche + 1 cucharada de azúcar.','Licúa 40 segundos.'],tip:'Con fresas congeladas queda tipo malteada.'},
+{id:'limfresa',n:'Limonada de fresa',e:'🍓',c:'var(--tomato-2)',t:4,tool:'Licuadora',tags:['bebida'],p:1,d:'Rosada, fría y sin pulpa que buscar: fresas y limón.',s:['Licuadora: 1 taza de fresas + jugo de 3 limones + 3 cucharadas de azúcar + 2 tazas de agua + hielo.','Licúa 30 segundos y cuélala si quieres.'],tip:'Con fresas congeladas queda granizada.'},
+{id:'mangoleche',n:'Mango en leche',e:'🥭',c:'var(--mustard-2)',t:3,tool:'Licuadora',tags:['bebida','apetito'],p:9,d:'Cremoso y dulce sin necesidad de mucho azúcar.',s:['Licuadora: 1 taza de mango congelado + 400 ml de leche + 1 cucharada de azúcar.','Licúa 30 segundos.'],tip:'Con un poco de yogur griego sube a ~20 g de proteína.'},
+{id:'salpicon',n:'Salpicón de frutas',e:'🍉',c:'var(--plum-2)',t:6,tool:'Cuchillo',tags:['bebida','extra'],p:2,d:'Se toma y se come: fruta picada en jugo bien frío.',s:['Pica en cubitos lo que haya: fresas, banano, mandarina, manzana, mango.','Échalo en un vaso grande y cubre con jugo de naranja frío.','Hielo y cuchara.'],tip:'Buen post-patín: agua, azúcar y potasio en un vaso.'},
 {id:'afuera',hide:1,n:'Almuerzo afuera',e:'🍽️',c:'var(--bg)',t:0,tool:'Restaurante',tags:[],p:35,d:'Pollo o pescado a la parrilla + papa o arroz.',s:['Proteína a la parrilla, no apanada.','Papa al horno o arroz en vez de papas fritas.','Costillas: una vez por semana, de premio.'],tip:'Agua o limonada en vez de gaseosa.'},
 {id:'libre',hide:1,n:'Libre o lo que sobre',e:'🧺',c:'var(--bg)',t:0,tool:'—',tags:[],p:30,d:'Fin de semana: lo que quieras, con proteína.',s:['Si sobró algo del domingo, ese es el almuerzo.','Si sales, la regla de siempre: proteína + carbohidrato.'],tip:'El fin de semana también cuenta: no saltes comidas.'}
 ];
@@ -552,19 +552,17 @@ const P={
  salsa:{n:'Salsa de tomate',a:4,st:'Walmart',b:'Hunt\'s Tomato Sauce',q:'1 lata de 15 oz',pan:1},
  milo:{n:'Milo',a:4,st:'Walmart (hispano) o Sedano\'s',b:'Nestlé Milo, lata',q:'1 lata de 400 g',pan:1},
  granola:{n:'Granola',a:4,st:'Walmart',b:'Nature Valley Protein Granola',q:'1 bolsa',pan:1},
- miel:{n:'Miel',a:4,st:'Walmart',b:'Great Value Clover Honey',q:'1 osito',pan:1},
  caldo:{n:'Caldo de pollo',a:4,st:'Walmart',b:'Knorr cubitos o Better Than Bouillon',q:'1 caja',pan:1},
  sazon:{n:'Sazón',a:4,st:'Walmart',b:'Goya Sazón Culantro y Achiote',q:'1 caja',pan:1},
  especias:{n:'Paprika, comino y ajo en polvo',a:4,st:'Walmart',b:'Badia (las más baratas)',q:'1 de cada',pan:1},
  aceite:{n:'Aceite de oliva',a:4,st:'Walmart',b:'Great Value Extra Virgin',q:'1 botella',pan:1},
  aluminio:{n:'Papel aluminio',a:4,st:'Walmart',b:'Reynolds',q:'1 rollo',pan:1},
- manzanilla:{n:'Té de jengibre',a:4,st:'Walmart',b:'Bigelow Ginger o Badia jengibre en bolsitas',q:'1 caja',pan:1},
  azucar:{n:'Azúcar',a:4,st:'Walmart',b:'Great Value',q:'1 bolsa de 4 lb',pan:1},
  panela:{n:'Panela',a:4,st:'Sedano\'s o Walmart (hispano)',b:'Goya Panela o piloncillo',q:'1 bloque',pan:1},
  chocolate:{n:'Chocolate de mesa',a:4,st:'Sedano\'s',b:'Corona o Luker',q:'1 caja',pan:1},
- cocolopez:{n:'Crema de coco',a:4,st:'Walmart',b:'Coco López (pasillo de bebidas/mezcladores)',q:'1 lata',pan:1},
+ mermelada:{n:'Mermelada de fresa',a:4,st:'Walmart',b:'Smucker\'s Strawberry',q:'1 frasco',pan:1},
+ jnaranja:{n:'Jugo de naranja',a:2,st:'Walmart',b:'Tropicana o Simply, sin pulpa',q:'1 botella de 52 oz'},
  tenegro:{n:'Té negro',a:4,st:'Walmart',b:'Lipton en bolsitas',q:'1 caja',pan:1},
- aguacoco:{n:'Agua de coco',a:4,st:'Walmart',b:'Vita Coco o Zico',q:'1 caja de 1 L o 6 latas'},
  kefir:{n:'Kéfir de fresa',a:2,st:'Walmart',b:'Lifeway Kefir Strawberry',q:'1 botella de 32 oz'},
  durazno:{n:'Durazno congelado',a:5,st:'Walmart',b:'Great Value Sliced Peaches',q:'1 bolsa'},
  pmora:{n:'Pulpa de mora',a:5,st:'Walmart (congelados hispanos) o Sedano\'s',b:'Goya o La Fe, Blackberry',q:'2 paquetes'},
@@ -578,9 +576,9 @@ const P={
 const NEED={
  sandwich:['pan','huevos','jamon','queso','aluminio'],
  arepa:['arepa','huevos','queso'],
- batido:['banano','mango','leche','yogur','miel'],
+ batido:['banano','mango','leche','yogur','azucar'],
  calentado:['arroz','huevos','pechuga'],
- yogur:['yogur','granola','fresas','miel'],
+ yogur:['yogur','granola','fresas'],
  bolo:['molida','tomate','pimenton','cebolla','zanahoria','ahuyama','ajo','pasta','parmesano'],
  arrozpollo:['pechuga','arroz','zanahoria','cebolla','caldo','sazon'],
  sopa:['muslo','verde','papa','ahuyama','cebolla','cilantro','caldo','arroz'],
@@ -594,30 +592,30 @@ const NEED={
  crema:['ahuyama','papa','cebolla','caldo','crema','pechuga'],
  milo:['milo','leche','pan','pechuga','queso'],
  fruta:['banano','mandarina','manzana'],
- pre:['banano','pan','miel','gatorade'],
+ pre:['banano','pan','mermelada','gatorade'],
  jmora:['pmora','leche','azucar'],
  maracuya:['pmaracuya','azucar'],
  lulada:['plulo','limon','azucar'],
  guanabana:['pguanabana','leche','azucar'],
- cocolimon:['limon','cocolopez'],
  panela:['panela','limon'],
  chocolate:['chocolate','leche','queso'],
  kefir:['kefir'],
- jengibre:['manzanilla','miel','limon'],
- aguacoco:['aguacoco'],
- tedurazno:['tenegro','durazno','miel'],
- fresabanano:['fresas','banano','yogur','leche','miel']
+ tedurazno:['tenegro','durazno','azucar'],
+ fresabanano:['fresas','banano','yogur','leche','azucar'],
+ limfresa:['fresas','limon','azucar'],
+ mangoleche:['mango','leche','azucar'],
+ salpicon:['fresas','banano','mandarina','manzana','jnaranja']
 };
 const BASICS=['banano','mandarina','leche','huevos','milo','aceite'];
 const LUNCH=['bolo','arrozpollo','sopa','cerdo','costillas','airpollo'];
 const BREAK=['sandwich','arepa','batido','calentado','yogur'];
 const DINNER=['quesadilla','burger','salmon','atun','arepa','crema','milo','calentado'];
-const DRINK=['jmora','maracuya','lulada','guanabana','cocolimon','panela','chocolate','kefir','jengibre','aguacoco','tedurazno','fresabanano'];
+const DRINK=['jmora','maracuya','lulada','guanabana','limfresa','panela','chocolate','kefir','mangoleche','salpicon','tedurazno','fresabanano'];
 const WEEKN=Math.floor((Date.now()/864e5+3)/7);
 const DOTW=DRINK[WEEKN%DRINK.length];
 
 let menu=store.get('menu',{A:'bolo',B:'arrozpollo',D:['sandwich','batido','arepa'],C:['quesadilla','burger','salmon','milo']});
-if(!menu.T)menu.T=[DOTW];
+menu.T=(menu.T||[DOTW]).filter(id=>DRINK.includes(id));if(!menu.T.length)menu.T=[DOTW];
 let buy=store.get('buy',null);
 let cart=store.get('cart',[]);
 if(!buy){buy=[...cart];store.set('buy',buy)}
