@@ -173,7 +173,14 @@ input[type=range]{width:100%;accent-color:var(--tomato)}
 .schips button{border:1px solid var(--line);background:var(--bg);padding:8px 12px;border-radius:99px;font-weight:700;font-size:13px}
 .schips button.on{background:var(--green);border-color:var(--green);color:#fff}
 .sidebox{margin-top:26px;padding-top:18px;border-top:2px dashed var(--line)}
-.sidebox h3{font-size:24px;margin:0 0 4px}
+.sdet{margin-top:12px;background:var(--bg);border-radius:18px;padding:0 16px}
+.sdet summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;font-weight:800;font-size:17px;cursor:pointer}
+.sdet summary::-webkit-details-marker{display:none}
+.sdet summary small{color:var(--muted);font-weight:700;white-space:nowrap}
+.sdet summary small::after{content:" ▾";display:inline-block;transition:transform .2s}
+.sdet[open] summary small::after{transform:rotate(180deg)}
+.sdet[open]{padding-bottom:14px}
+.sdet .rstats div{background:var(--paper)}
 .rstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:16px 0 4px}
 .rstats div{background:var(--bg);border-radius:14px;padding:10px 12px}
 .rstats small{display:block;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
@@ -942,10 +949,11 @@ function recHTML(r,done,cls){const stat=(l,v)=>v?`<div><small>${l}</small><b>${v
   ${r.ing?`<h4 class="rh">Ingredientes</h4><ul class="ing">${r.ing.map(([q,n])=>`<li><b>${q}</b><span>${n}</span></li>`).join('')}</ul>`:''}
   <h4 class="rh">Paso a paso</h4><ol class="${cls}">${r.s.map(([t,m,h],i)=>`<li data-i="${i}" class="${done.includes(i)?'done':''}">${t}${m||h?`<div class="sm">${m?`<span>⏱ ${fm(m)}</span>`:''}${h?`<span class="heat">🔥 ${h}</span>`:''}</div>`:''}</li>`).join('')}</ol>
   ${r.keep?`<div class="keep">🧊 ${r.keep}</div>`:''}<div class="tip">💡 ${r.tip}</div>`}
-function openR(id){const r=RX[id];if(!r)return;const done=store.get('steps_'+id,[]);const sd=sideOf(id),S=sd&&RX[sd];
-  el('sheet').innerHTML=`<button class="x" aria-label="Cerrar">×</button><div class="kicker">${r.e} ${r.tool}</div><h2>${r.n}${S?` <span style="color:var(--muted);font-size:.6em">+ ${S.n.toLowerCase()}</span>`:''}</h2><p style="color:var(--muted);margin:0">${r.d}</p>
-  ${recHTML(r,done,'main')}${S?`<div class="sidebox"><div class="kicker">${S.e} Acompañante</div><h3>${S.n}</h3><p style="color:var(--muted);margin:0">${S.d}</p>${recHTML(S,store.get('steps_'+sd,[]),'side')}</div>`:''}`;
+function openR(id,openSide){const r=RX[id];if(!r)return;const done=store.get('steps_'+id,[]);const sd=sideOf(id),S=sd&&RX[sd];
+  el('sheet').innerHTML=`<button class="x" aria-label="Cerrar">×</button><div class="kicker">${r.e} ${r.tool}</div><h2>${r.n}</h2><p style="color:var(--muted);margin:0">${r.d}</p>
+  ${recHTML(r,done,'main')}${SIDE_FOR[id]&&SIDE_FOR[id].length?`<div class="sidebox"><h4 class="rh" style="margin-top:0">Acompañante</h4><div class="schips">${[...SIDE_FOR[id],'no'].map(x=>`<button data-s="${x}" class="${(menu.S[id]||'no')===x?'on':''}">${x==='no'?(id==='burger'?'Nada':'Solo arroz'):RX[x].e+' '+RX[x].n}</button>`).join('')}</div>${S?`<details class="sdet"${openSide?' open':''}><summary><span>${S.e} ${S.n}</span><small>${S.t} min</small></summary><p style="color:var(--muted);margin:10px 0 0">${S.d}</p>${recHTML(S,store.get('steps_'+sd,[]),'side')}</details>`:''}</div>`:''}`;
   el('sheet').querySelector('.x').onclick=closeR;
+  el('sheet').querySelectorAll('.sidebox .schips button').forEach(b=>b.onclick=()=>{const y=el('sheet').scrollTop;menu.S[id]=b.dataset.s;saveMenu();openR(id,b.dataset.s!=='no');el('sheet').scrollTop=y;if(mstep==='menu')renderMenu()});
   el('sheet').querySelectorAll('ul.ing li').forEach(li=>li.onclick=()=>li.classList.toggle('done'));
   [['main',id],['side',sd]].forEach(([c,k])=>{if(!k)return;el('sheet').querySelectorAll('ol.'+c+' li').forEach(li=>li.onclick=()=>{li.classList.toggle('done');store.set('steps_'+k,[...el('sheet').querySelectorAll('ol.'+c+' li.done')].map(x=>+x.dataset.i))})});
   el('modal').classList.add('open');document.body.style.overflow='hidden'}
