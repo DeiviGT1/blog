@@ -168,6 +168,12 @@ input[type=range]{width:100%;accent-color:var(--tomato)}
 .sheet ol li::before{content:counter(s);position:absolute;left:0;top:10px;width:34px;height:34px;border-radius:50%;background:var(--green-2);color:var(--green);font-weight:800;display:grid;place-items:center}
 .sheet ol li.done{opacity:.4;text-decoration:line-through}
 .sheet ol li.done::before{content:"✓";background:var(--green);color:#fff}
+.srow{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:8px}
+.schips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.schips button{border:1px solid var(--line);background:var(--bg);padding:8px 12px;border-radius:99px;font-weight:700;font-size:13px}
+.schips button.on{background:var(--green);border-color:var(--green);color:#fff}
+.sidebox{margin-top:26px;padding-top:18px;border-top:2px dashed var(--line)}
+.sidebox h3{font-size:24px;margin:0 0 4px}
 .rstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:16px 0 4px}
 .rstats div{background:var(--bg);border-radius:14px;padding:10px 12px}
 .rstats small{display:block;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
@@ -432,8 +438,9 @@ footer{padding:20px 0 40px;color:var(--muted);font-size:13px;text-align:center}
     <p class="mp">A las 7, rápidos. Se van rotando.</p>
     <div class="opts" id="optD"></div>
     <h3 class="mh">Cenas de la semana</h3>
-    <p class="mp">A las 6, 15 minutos o menos.</p>
+    <p class="mp">A las 6.</p>
     <div class="opts" id="optC"></div>
+    <div id="sideBox"></div>
     <h3 class="mh">Para tomar</h3>
     <p class="mp">Cambia cada semana para no aburrirte.</p>
     <div class="opts" id="optT"></div>
@@ -554,25 +561,27 @@ const R=[
     ['Saca el pollo, desméchalo y devuélvelo. Aplasta 2 papas contra la pared de la olla para espesar.',5,null],
     ['Cilantro picado al servir.',null,null]],
  keep:'Nevera 4 días. Mejora de un día para otro.',tip:'Dorar el pollo primero es lo que le da el color y el sabor a caldo de casa.'},
-{id:'cerdo',n:'Lomo de cerdo jugoso',e:'🥩',c:'var(--green-2)',pr:10,ck:55,por:'2–3 porciones',tool:'Instant Pot',tags:['domingo','almuerzo'],p:40,d:'Una pieza, los almuerzos resueltos.',
- ut:['Instant Pot','Pinzas','Cuchillo y tabla','Toalla de papel','Sartén (para el maduro)','Licuadora'],
- ing:[['1.5 lb','lomo de cerdo'],['1','naranja (el jugo)'],['3 dientes','ajo'],['1 cdta','comino'],['1 cdta','sal'],['½','cebolla en trozos'],['½ taza','agua'],['2 cdas','aceite'],['1','plátano maduro']],
- s:[['Seca el lomo con toalla de papel y úntale sal y comino por todos lados.',3,null],['Instant Pot en Sauté (alto) con 1 cda de aceite. Cuando brille, sella el lomo 2 min por cada lado hasta dorar.',8,'Sauté alto'],['Apaga. Jugo de naranja, agua, ajo machacado y cebolla. Raspa el fondo con la cuchara (si no, sale el aviso "Burn").',2,null],['Tapa, Sealing y Pressure Cook.',25,'Presión alta'],['Deja liberar sola 10 min. Saca el lomo a la tabla, reposa 10 min y tájalo de 1 cm.',20,null],['Maduro: pélalo, rodajas en diagonal de 1 cm, sartén con 1 cda de aceite, 3 min por lado.',6,'Fuego medio'],['Licúa el jugo que quedó en la olla con la cebolla: esa es la salsa.',1,null]],
+{id:'cerdo',n:'Lomo de cerdo jugoso',e:'🥩',c:'var(--green-2)',pr:10,ck:50,por:'2–3 porciones',tool:'Instant Pot',tags:['domingo','almuerzo'],p:40,d:'Una pieza sellada y en jugo de naranja: los almuerzos resueltos.',
+ ut:['Instant Pot','Pinzas','Cuchillo y tabla','Toalla de papel','Licuadora'],
+ ing:[['1.5 lb','lomo de cerdo'],['1','naranja (el jugo)'],['3 dientes','ajo'],['1 cdta','comino'],['1 cdta','sal'],['½','cebolla en trozos'],['½ taza','agua'],['1 cda','aceite']],
+ s:[['Seca el lomo con toalla de papel y úntale sal y comino por todos lados.',3,null],['Instant Pot en Sauté (alto) con el aceite. Cuando brille, sella el lomo 2 min por cada lado hasta dorar.',8,'Sauté alto'],['Apaga. Jugo de naranja, agua, ajo machacado y cebolla. Raspa el fondo con la cuchara (si no, sale el aviso "Burn").',2,null],['Tapa, Sealing y Pressure Cook.',25,'Presión alta'],['Deja liberar sola 10 min. Saca el lomo a la tabla, reposa 10 min y tájalo de 1 cm.',20,null],['Licúa el jugo que quedó en la olla con la cebolla: esa es la salsa.',1,null]],
  keep:'Nevera 4 días, tajado y con su salsa para que no se seque.',tip:'Por dentro debe llegar a 145 °F. Rosadito en el centro está bien.'},
 {id:'costillas',n:'Costillas caseras',e:'🍖',c:'var(--tomato-2)',pr:10,ck:50,por:'2 porciones',tool:'Instant Pot + airfryer',tags:['domingo','almuerzo'],p:38,d:'El antojo de Flanigan\'s, con mucha menos grasa.',
  ut:['Instant Pot con rejilla','Airfryer','Cuchillo','Toalla de papel','Pinzas','Brocha o cuchara'],
- ing:[['1 costillar','baby back'],['1 cdta','sal'],['1 cdta','paprika'],['1 cdta','ajo en polvo'],['1 taza','agua'],['½ taza','salsa BBQ'],['al lado','papas o arroz']],
+ ing:[['1 costillar','baby back'],['1 cdta','sal'],['1 cdta','paprika'],['1 cdta','ajo en polvo'],['1 taza','agua'],['½ taza','salsa BBQ']],
  s:[['Por detrás, levanta una esquina de la telita blanca con el cuchillo, agárrala con toalla de papel y jálala entera.',3,null],['Corta el costillar en 3–4 pedazos entre los huesos y aliña por los dos lados.',4,null],['Instant Pot: 1 taza de agua, la rejilla y las costillas paradas. Pressure Cook.',25,'Presión alta'],['Deja liberar sola 10 min. Enfría y a tuppers: el domingo termina aquí.',10,null],['El día que las comes: unta BBQ y airfryer, volteando a la mitad.',7,'400 °F']],
  keep:'Nevera 4 días ya cocinadas, sin la BBQ.',tip:'La presión derrite la grasa y se queda en el agua.'},
-{id:'airpollo',n:'Muslos de pollo en airfryer',e:'🔥',c:'var(--green-2)',pr:40,ck:35,por:'2 porciones',tool:'Airfryer',tags:['domingo','almuerzo'],p:40,d:'Marinados en ajo, limón y comino. Crocantes por fuera y jugosos por dentro.',
- ut:['Airfryer','Bowl con tapa (o bolsa ziploc)','Exprimidor o cuchara','Pinzas','Toalla de papel','Cuchillo y tabla'],
- ing:[['2 lb','muslos sin hueso'],['1','limón (el jugo)'],['3 dientes','ajo'],['1 cdta','comino'],['1 cdta','paprika'],['1½ cdta','sal'],['2 cdas','aceite'],['2','papas']],
- s:[['Machaca el ajo con la sal hasta que quede una pasta.',3,null],
-    ['En el bowl: pasta de ajo, jugo de limón, comino, paprika y 1 cda de aceite.',2,null],
-    ['Seca los muslos con toalla de papel, mételos en el adobo y revuelve con la mano. Tapa y a la nevera (si lo dejas desde el sábado en la noche, mejor).',30,null],
-    ['Sácalos del adobo, escurre el exceso y a la airfryer en una sola capa, sin amontonar. Voltea a los 10 min.',20,'400 °F'],
-    ['Papas en cubos de 2 cm con 1 cda de aceite y sal. Agita la canasta a la mitad.',15,'400 °F']],
- keep:'Nevera 4 días. Recalienta 4 min en airfryer y vuelve a quedar crocante.',tip:'Está listo cuando al cortarlo el jugo sale claro (165 °F por dentro).'},
+{id:'airpollo',n:'Muslos de pollo en airfryer',e:'🔥',c:'var(--green-2)',pr:35,ck:20,por:'2 porciones',tool:'Airfryer',tags:['domingo','almuerzo'],p:40,d:'Con el aliño de tu mamá. Crocantes por fuera y jugosos por dentro.',
+ ut:['Airfryer','Bowl con tapa (o bolsa ziploc)','Pinzas','Toalla de papel','Termómetro de cocina (opcional)'],
+ ing:[['2 lb','muslos sin hueso'],['4 cdas (2 por libra)','aliño de tu mamá'],['1 cda','aceite'],['1 cdta','sal, solo si el aliño no trae']],
+ s:[['Seca los muslos con toalla de papel por los dos lados: si quedan mojados no doran.',2,null],
+    ['En el bowl: aliño, aceite y la sal si hace falta. Mete los muslos y úntalos bien con la mano, también por debajo.',3,null],
+    ['Tapa y a la nevera. Mínimo 30 min; si lo dejas desde el sábado en la noche, mejor.',30,null],
+    ['Sácalos del bowl dejando escurrir el exceso: los pedacitos del aliño que quedan sueltos se queman en la airfryer.',1,null],
+    ['Airfryer en una sola capa, sin amontonar (en 2 tandas si no cabe). Voltea con las pinzas a los 10 min.',10,'400 °F'],
+    ['8–10 min más, hasta que estén dorados y al cortar uno el jugo salga claro (165 °F por dentro).',10,'400 °F'],
+    ['Déjalos reposar 5 min antes de guardarlos en tuppers.',5,null]],
+ keep:'Nevera 4 días. Recalienta 4 min en airfryer a 380 °F y vuelve a quedar crocante.',tip:'Si el aliño es muy húmedo, sécalos un poco con toalla antes de la airfryer: quedan más crocantes.'},
 {id:'quesadilla',n:'Quesadillas de pollo',try:1,e:'🌮',c:'var(--mustard-2)',pr:2,ck:6,por:'2 quesadillas',tool:'Sartén o airfryer',tags:['cena','rapida'],p:35,d:'Pollo desmechado, queso y tortilla.',
  ut:['Sartén grande o airfryer','Espátula','Cuchillo'],
  ing:[['4','tortillas de harina'],['1 taza','pollo desmechado'],['1 taza','queso rallado']],
@@ -583,16 +592,45 @@ const R=[
  ing:[['1 filete (6 oz)','salmón'],['1 cdta','aceite'],['¼ cdta','ajo en polvo'],['1 pizca','sal'],['½','limón'],['1 taza','arroz cocido']],
  s:[['Si está congelado: 20 min en agua fría dentro de su bolsa, o directo sumando 3 min.',null,null],['Sécalo, aceite, sal y ajo.',1,null],['Piel abajo, sin voltear. Listo cuando se separa en láminas con el tenedor.',10,'390 °F'],['Limón encima. El arroz, 1 min de microondas con 1 cda de agua y tapado.',1,null]],
  tip:'Un chorrito de salsa teriyaki encima lo cambia todo.'},
-{id:'burger',n:'Hamburguesa con papas',e:'🍔',c:'var(--tomato-2)',pr:3,ck:28,por:'1 hamburguesa',tool:'Airfryer',tags:['cena'],p:30,d:'Beef patties congeladas y la lechuga que sí te gusta.',
- ut:['Airfryer','Cuchillo y tabla','Pinzas'],
- ing:[['1–2','beef patties'],['1','pan de hamburguesa'],['1 tajada','queso'],['2 hojas','lechuga'],['1','papa'],['1 cdta','aceite'],['1 pizca','sal'],['al gusto','salsa']],
- s:[['Papa en cubos de 2 cm con aceite y sal. Agita a la mitad y sácalas a un plato.',15,'400 °F'],['Patty congelada directo, volteando a los 6 min. Queso encima el último minuto.',12,'380 °F'],['Pan abierto 1 min en la airfryer y las papas otro minuto para recalentar.',1,'380 °F'],['Arma con lechuga y la salsa que quieras.',null,null]],
+{id:'burger',n:'Hamburguesa',e:'🍔',c:'var(--tomato-2)',pr:3,ck:14,por:'1 hamburguesa',tool:'Airfryer',tags:['cena'],p:30,d:'Beef patties congeladas y la lechuga que sí te gusta.',
+ ut:['Airfryer','Pinzas','Cuchillo'],
+ ing:[['1–2','beef patties'],['1','pan de hamburguesa'],['1 tajada','queso'],['2 hojas','lechuga'],['al gusto','salsa']],
+ s:[['Lava y seca la lechuga.',2,null],['Patty congelada directo a la airfryer. Voltea a los 6 min.',12,'380 °F'],['Queso encima el último minuto.',1,'380 °F'],['Pan abierto 1 min en la airfryer.',1,'380 °F'],['Arma con lechuga y la salsa que quieras.',null,null]],
  tip:'2 patties si vienes de patinar.'},
-{id:'atun',n:'Pasta con atún en salsa',e:'🥫',c:'var(--tomato-2)',pr:2,ck:18,por:'2 platos',tool:'Estufa',tags:['cena'],p:35,d:'Para el día que no hay nada.',
- ut:['Olla grande','Sartén','Colador','Abrelatas'],
- ing:[['½ caja (8 oz)','pasta'],['2 latas','atún'],['1 lata (15 oz)','salsa de tomate'],['½ taza','queso rallado'],['½ cdta','sal']],
- s:[['Olla con 3 L de agua y la sal hasta que hierva.',8,'Fuego alto'],['Pasta el tiempo del paquete y escurre.',10,'Fuego alto'],['Mientras: escurre el atún y caliéntalo en la sartén con la salsa.',5,'Fuego medio'],['Mezcla con la pasta y queso encima.',null,null]],
- keep:'La otra mitad a un tupper: nevera 3 días.',tip:'Pasta, atún y salsa en la alacena siempre: es tu salvavidas.'},
+{id:'atun',n:'Pasta con atún en salsa roja',e:'🥫',c:'var(--tomato-2)',pr:10,ck:30,por:'2–3 platos',tool:'Estufa',tags:['almuerzo','cena'],p:35,d:'Salsa de tomate de verdad, con cebolla y ajo, y el atún en trozos.',
+ ut:['Sartén honda','Olla grande','Colador','Taza (para guardar agua de la pasta)','Cuchillo y tabla','Abrelatas','Cuchara de palo'],
+ ing:[['8 oz','pasta (penne o espagueti)'],['2 latas','atún'],['½ lata (14 oz)','tomate triturado'],['½','cebolla'],['2 dientes','ajo'],['2 cdas','aceite de oliva'],['½ cdta','orégano'],['1 cdta','sal (½ para el agua)'],['al gusto','parmesano']],
+ s:[['Pica la cebolla bien finita y el ajo en láminas delgadas.',5,null],
+    ['Sartén con el aceite: cebolla con una pizca de sal hasta que esté transparente.',5,'Fuego medio'],
+    ['Agrega el ajo y revuelve sin dejar que se dore (si se dora, amarga).',1,'Fuego medio-bajo'],
+    ['Tomate triturado, ½ cdta de sal y el orégano frotado entre los dedos. Cuando hierva, baja y deja espesar medio tapado, revolviendo de vez en cuando.',15,'Fuego medio-bajo'],
+    ['Mientras: olla con 3 L de agua y ½ cdta de sal. Cuando hierva, la pasta 1 min menos de lo que dice el paquete. Antes de escurrir, saca ½ taza del agua.',12,'Fuego alto'],
+    ['Escurre el atún y échalo a la salsa en trozos. Revuelve poco para que no se deshaga.',3,'Fuego bajo'],
+    ['Pasa la pasta a la sartén con un chorrito del agua guardada y revuelve hasta que la salsa se pegue a la pasta.',1,'Fuego medio'],
+    ['Parmesano encima al servir.',null,null]],
+ keep:'Nevera 3 días.',tip:'El agua de la pasta tiene almidón: hace que la salsa se pegue en vez de quedar aguada.'},
+{id:'pomodoro',n:'Pasta pomodoro',e:'🍅',c:'var(--tomato-2)',pr:15,ck:30,por:'2 platos',tool:'Estufa',tags:['almuerzo','cena'],p:14,d:'La clásica italiana: tomate pelado, ajo, aceite de oliva, mantequilla y parmesano.',
+ ut:['Olla pequeña (para pelar los tomates)','Bowl con agua y hielo','Sartén honda','Olla grande','Colador','Cuchillo y tabla','Taza (para guardar agua de la pasta)','Cuchara de palo'],
+ ing:[['6','tomates roma'],['3 dientes','ajo'],['3 cdas','aceite de oliva'],['1 cda','mantequilla'],['1 cdta','sal (½ para el agua)'],['8 oz','espagueti'],['½ taza','parmesano rallado'],['unas hojas','albahaca (opcional)']],
+ s:[['Pela los tomates como en la bolognesa: cruz en la base, 1 min en agua hirviendo y directo al agua con hielo. Pélalos y quítales el corazón.',10,'Fuego alto'],
+    ['Pícalos bien finito guardando el jugo (o licúalos si los prefieres lisos). Ajo en láminas delgadas.',5,null],
+    ['Aceite y ajo en la sartén todavía fría. Enciende y deja que el ajo burbujee hasta que apenas tome color.',3,'Fuego medio-bajo'],
+    ['Tomate y ½ cdta de sal. Aplasta con la cuchara y deja espesar hasta que el aceite se vea en los bordes.',20,'Fuego medio-bajo'],
+    ['Mientras: la pasta en agua con sal, 1 min menos de lo que dice el paquete. Saca 1 taza del agua antes de escurrir.',12,'Fuego alto'],
+    ['Pasta a la sartén con ¼ de taza del agua y la mantequilla. Revuelve hasta que la salsa quede brillante y pegada.',2,'Fuego medio'],
+    ['Apaga, echa el parmesano y la albahaca rota con la mano.',null,null]],
+ keep:'Nevera 3 días. La salsa sola se congela.',tip:'Sola tiene poca proteína: acompáñala con el pollo en airfryer o el salmón, o échale pollo desmechado.'},
+{id:'carbonara',n:'Carbonara',e:'🥓',c:'var(--mustard-2)',pr:8,ck:15,por:'2 platos',tool:'Estufa',tags:['cena'],p:34,d:'La de verdad, sin crema: tocineta crocante, yemas, parmesano y mucha pimienta.',
+ ut:['Olla grande','Sartén grande','Bowl','Tenedor o batidor','Pinzas','Taza (para guardar agua de la pasta)','Cuchillo y tabla'],
+ ing:[['8 oz','espagueti'],['4 oz','tocineta gruesa o panceta'],['3','yemas'],['1','huevo entero'],['1 taza','parmesano rallado fino'],['1 cdta','pimienta negra'],['¼ cdta','sal (para el agua)']],
+ s:[['Corta la tocineta en tiras de 1 cm.',3,null],
+    ['En el bowl bate las yemas, el huevo, el parmesano y la pimienta hasta que quede una pasta espesa.',3,null],
+    ['Olla con agua y poquita sal (la tocineta y el queso ya son salados). Cuando hierva, la pasta 1 min menos de lo que dice el paquete. Saca 1 taza del agua antes de escurrir.',12,'Fuego alto'],
+    ['Mientras: tocineta en la sartén fría, enciende y deja que suelte la grasa y quede crocante.',8,'Fuego medio'],
+    ['Apaga la sartén. Pasa la pasta escurrida con las pinzas y revuelve en la grasa.',1,'Fuego apagado'],
+    ['Espera 1 min a que baje el calor. Echa la mezcla de huevo y 3 cdas del agua guardada y revuelve sin parar con las pinzas hasta que quede cremosa. Si espesa mucho, otra cda de agua.',2,'Fuego apagado'],
+    ['Sirve de una vez con más pimienta y parmesano.',null,null]],
+ keep:'No se guarda bien: se come recién hecha.',tip:'El fuego apagado es el secreto: el calor de la pasta cocina el huevo y queda crema. Con fuego queda huevo revuelto.'},
 {id:'crema',n:'Crema de ahuyama con pollo',e:'🎃',c:'var(--mustard-2)',pr:10,ck:25,por:'3 platos',tool:'Estufa + licuadora',tags:['cena','apetito'],p:30,d:'Suave, tibia y te deja lleno sin pesar.',
  ut:['Olla mediana con tapa','Licuadora','Cuchillo y tabla','Cucharón','Toalla de cocina'],
  ing:[['3 tazas','ahuyama en cubos'],['1','papa'],['½','cebolla'],['1','cubito de caldo'],['3 tazas','agua'],['¼ taza','crema de leche'],['1 pizca','sal'],['1 taza','pollo desmechado']],
@@ -611,6 +649,33 @@ const R=[
  ut:['Bolsita o papel aluminio'],ing:[['1','banano'],['2 tajadas','pan'],['1 cda','mermelada de fresa'],['1','Gatorade']],
  s:[['Pan con mermelada, envuelto.',1,null],['Banano y Gatorade en la mochila para el patín largo.',null,null]],
  tip:'Salir 3 horas con el tanque vacío es la receta del "Not my day".'},
+{id:'salteadas',n:'Papas salteadas al ajo y limón',e:'🥔',c:'var(--mustard-2)',pr:10,ck:30,por:'2 porciones',tool:'Olla + sartén',tags:['acomp'],p:4,d:'Precocidas, doradas en aceite y mantequilla, con ajo, paprika, orégano, limón y cilantro.',
+ ut:['Olla mediana','Sartén grande antiadherente','Colador','Cuchillo y tabla','Espátula','Exprimidor o cuchara'],
+ ing:[['1.5 lb','papas pequeñas'],['1 cda','aceite'],['1 cda','mantequilla'],['3 dientes','ajo picado bien pequeñito'],['½ cdta','paprika'],['½ cdta','orégano entero'],['¼ cdta','pimienta'],['1 cdta','sal (½ para el agua)'],['½','limón (el jugo)'],['1 cda','cilantro picado']],
+ s:[['Lava bien las papas, con cáscara. A la olla con agua fría que las cubra y ½ cdta de sal.',3,null],
+    ['Cuando hierva, cocínalas hasta que un cuchillo entre con un poco de resistencia. No las dejes deshacer.',15,'Fuego medio-alto'],
+    ['Escúrrelas y déjalas soltar el vapor: secas se doran mejor. Pártelas a la mitad.',5,null],
+    ['Sartén con el aceite y la mantequilla hasta que la mantequilla haga espuma.',1,'Fuego medio-alto'],
+    ['Papas con el corte hacia abajo, sin moverlas, hasta que doren.',5,'Fuego medio-alto'],
+    ['Voltéalas, echa la sal, la pimienta y la paprika y saltéalas moviendo la sartén.',4,'Fuego medio-alto'],
+    ['Baja el fuego. Ajo y orégano frotado entre los dedos, revolviendo sin que el ajo se queme.',1,'Fuego medio-bajo'],
+    ['Apaga. Jugo de limón y cilantro, y revuelve.',null,null]],
+ keep:'Nevera 3 días. Recalienta en airfryer a 380 °F por 4–5 min (el microondas las ablanda).',tip:'El ajo va al final: si entra con las papas, se quema y amarga.'},
+{id:'fritas',n:'Papas fritas',e:'🍟',c:'var(--mustard-2)',pr:40,ck:20,por:'2 porciones',tool:'Airfryer o sartén',tags:['acomp'],p:4,d:'En bastón, remojadas antes para que queden crocantes.',
+ ut:['Cuchillo y tabla','Pelador','Bowl grande','Toalla de cocina','Airfryer (o sartén honda con espumadera)'],
+ ing:[['2','papas russet grandes'],['1 cda','aceite (en airfryer)'],['¾ cdta','sal']],
+ s:[['Pela las papas (o déjales la cáscara) y córtalas en bastones de 1 cm, todos del mismo grosor para que se cocinen igual.',6,null],
+    ['Remójalas en agua fría: suelta el almidón y quedan más crocantes.',30,null],
+    ['Escúrrelas y sécalas muy bien con la toalla.',3,null],
+    ['Airfryer: revuélvelas con el aceite y cocínalas agitando la canasta a la mitad.',12,'380 °F'],
+    ['Sube la temperatura hasta que estén doradas.',7,'400 °F'],
+    ['Sal apenas salen, mientras siguen calientes.',null,null]],
+ keep:'Recalentadas pierden lo crocante: para llevar al trabajo van mejor las salteadas.',tip:'En sartén: aceite de 2 dedos de alto. Primero 5 min a fuego medio (325 °F) y las sacas; después subes a fuego alto (375 °F) y 3 min más hasta doradas.'},
+{id:'cascos',n:'Papas en cascos',e:'🥔',c:'var(--mustard-2)',pr:8,ck:22,por:'2 porciones',tool:'Airfryer',tags:['acomp'],p:4,d:'Gajos con cáscara, crocantes por fuera y blanditos por dentro.',
+ ut:['Cuchillo y tabla','Bowl','Toalla de cocina','Airfryer','Pinzas'],
+ ing:[['2','papas russet'],['1 cda','aceite'],['½ cdta','paprika'],['½ cdta','ajo en polvo'],['¾ cdta','sal'],['¼ cdta','pimienta']],
+ s:[['Lava y seca las papas, con cáscara.',2,null],['Pártelas a lo largo por la mitad y cada mitad en 4 gajos.',3,null],['En el bowl, revuélvelas con el aceite y las especias.',2,null],['Airfryer en una sola capa, con la cáscara hacia abajo.',10,'400 °F'],['Voltéalas y sigue hasta que estén doradas y el cuchillo entre fácil.',10,'400 °F']],
+ keep:'Nevera 3 días. Recalienta 4 min en airfryer a 400 °F.',tip:'No las amontones: si se tocan, se cocinan al vapor y no doran.'},
 {id:'jmora',n:'Mora en leche',e:'🫐',c:'var(--plum-2)',pr:5,ck:0,por:'2 vasos',tool:'Licuadora',tags:['bebida'],p:9,d:'El jugo de la casa. Pulpa congelada, leche y licuadora.',
  ut:['Licuadora','Colador','Jarra'],ing:[['1 paquete (14 oz)','pulpa de mora'],['400 ml','leche'],['2 cdas','azúcar']],
  s:[['Pon la bolsa de pulpa en agua tibia para que se ablande.',5,null],['Licúa todo.',1,'Licuadora alta'],['Cuélalo apretando con una cuchara si no te gustan las semillitas.',1,null]],
@@ -675,6 +740,9 @@ const P={
  cebolla:{n:'Cebolla amarilla',a:0,st:'Walmart',b:'Suelta',q:'2'},
  zanahoria:{n:'Zanahorias',a:0,st:'Walmart',b:'Bolsa de zanahoria entera (no baby)',q:'1 bolsa de 1 lb'},
  papa:{n:'Papas',a:0,st:'Walmart',b:'Yukon Gold (amarillas)',q:'1 bolsa de 3 lb'},
+ papitas:{n:'Papas pequeñas',a:0,st:'Walmart',b:'The Little Potato Company o Great Value Baby Gold',q:'1 bolsa de 1.5 lb'},
+ russet:{n:'Papas russet',a:0,st:'Walmart',b:'Russet sueltas, grandes y firmes',q:'2–4'},
+ albahaca:{n:'Albahaca fresca',a:0,st:'Walmart',b:'Paquetico en la nevera de hierbas',q:'1'},
  verde:{n:'Plátano verde',a:0,st:'Walmart',b:'Junto al maduro',q:'1'},
  maduro:{n:'Plátano maduro',a:0,st:'Walmart',b:'Bien amarillo con manchas negras',q:'1'},
  ahuyama:{n:'Ahuyama',a:0,st:'Walmart o Sedano\'s',b:'Butternut squash en cubos (Walmart) o "calabaza" (Sedano\'s)',q:'1 lb (~2 tazas)'},
@@ -696,7 +764,9 @@ const P={
  yogur:{n:'Yogur griego natural',a:2,st:'Walmart',b:'Oikos Pro (20 g proteína) o Fage Total 2%',q:'1 envase de 32 oz'},
  queso:{n:'Queso tajado',a:2,st:'Walmart',b:'Kraft Singles o queso blanco tajado',q:'1 paquete'},
  rallado:{n:'Queso rallado',a:2,st:'Walmart',b:'Kraft Mexican Style Shredded',q:'1 bolsa de 8 oz'},
- parmesano:{n:'Queso parmesano',a:2,st:'Walmart',b:'Kraft Grated Parmesan',q:'1 frasco',pan:1},
+ parmesano:{n:'Queso parmesano',a:2,st:'Walmart',b:'BelGioioso Parmesan rallado (no el de frasco: ese no derrite)',q:'1 bolsa de 5 oz'},
+ mantequilla:{n:'Mantequilla',a:2,st:'Walmart',b:'Great Value o Land O Lakes, con sal',q:'1 caja'},
+ tocineta:{n:'Tocineta gruesa',a:1,st:'Walmart',b:'Great Value Thick Sliced Bacon (o panceta Boar\'s Head en cubitos)',q:'1 paquete'},
  crema:{n:'Crema de leche',a:2,st:'Walmart',b:'Great Value Heavy Whipping Cream',q:'1 pinta'},
  pan:{n:'Pan tajado',a:3,st:'Walmart',b:'Nature\'s Own Butterbread o Bimbo',q:'1 bolsa'},
  panburger:{n:'Pan de hamburguesa',a:3,st:'Walmart',b:'Martin\'s Potato Rolls',q:'1 paquete de 8'},
@@ -706,12 +776,14 @@ const P={
  pasta:{n:'Pasta',a:4,st:'Walmart',b:'Barilla',q:'1 caja de 1 lb',pan:1},
  bbq:{n:'Salsa BBQ',a:4,st:'Walmart',b:'Kinder\'s o Sweet Baby Ray\'s',q:'1 botella',pan:1},
  atun:{n:'Atún en agua',a:4,st:'Walmart',b:'StarKist Chunk Light',q:'2 latas',pan:1},
+ triturado:{n:'Tomate triturado',a:4,st:'Walmart',b:'Hunt\'s o Cento Crushed Tomatoes',q:'1 lata de 28 oz',pan:1},
+ oregano:{n:'Orégano entero',a:4,st:'Walmart',b:'Badia',q:'1 frasco',pan:1},
  salsa:{n:'Salsa de tomate',a:4,st:'Walmart',b:'Hunt\'s Tomato Sauce',q:'1 lata de 15 oz',pan:1},
  milo:{n:'Milo',a:4,st:'Walmart (hispano) o Sedano\'s',b:'Nestlé Milo, lata',q:'1 lata de 400 g',pan:1},
  granola:{n:'Granola',a:4,st:'Walmart',b:'Nature Valley Protein Granola',q:'1 bolsa',pan:1},
  caldo:{n:'Caldo de pollo',a:4,st:'Walmart',b:'Knorr cubitos o Better Than Bouillon',q:'1 caja',pan:1},
  sazon:{n:'Sazón',a:4,st:'Walmart',b:'Goya Sazón Culantro y Achiote',q:'1 caja',pan:1},
- especias:{n:'Paprika, comino y ajo en polvo',a:4,st:'Walmart',b:'Badia (las más baratas)',q:'1 de cada',pan:1},
+ especias:{n:'Paprika, comino, ajo en polvo y pimienta',a:4,st:'Walmart',b:'Badia (las más baratas)',q:'1 de cada',pan:1},
  aceite:{n:'Aceite de oliva',a:4,st:'Walmart',b:'Great Value Extra Virgin',q:'1 botella',pan:1},
  aluminio:{n:'Papel aluminio',a:4,st:'Walmart',b:'Reynolds',q:'1 rollo',pan:1},
  azucar:{n:'Azúcar',a:4,st:'Walmart',b:'Great Value',q:'1 bolsa de 4 lb',pan:1},
@@ -741,13 +813,18 @@ const NEED={
  arroz:['arroz','aceite'],
  arrozpollo:['arroz','zanahoria','cebolla','pimenton','ajo','caldo','sazon','aceite'],
  sopa:['muslo','verde','papa','ahuyama','cebolla','pimenton','ajo','cilantro','caldo','especias'],
- cerdo:['lomo','naranja','ajo','cebolla','especias','maduro'],
- costillas:['costilla','bbq','especias','papa'],
- airpollo:['muslo','limon','ajo','especias','papa','aceite'],
+ cerdo:['lomo','naranja','ajo','cebolla','especias','aceite'],
+ costillas:['costilla','bbq','especias'],
+ airpollo:['muslo','aceite'],
  quesadilla:['tortilla','rallado'],
  salmon:['salmon','limon','especias'],
- burger:['patty','panburger','queso','lechuga','papa'],
- atun:['atun','pasta','salsa','rallado'],
+ burger:['patty','panburger','queso','lechuga'],
+ atun:['atun','pasta','triturado','cebolla','ajo','aceite','oregano','parmesano'],
+ pomodoro:['tomate','ajo','aceite','mantequilla','pasta','parmesano','albahaca'],
+ carbonara:['pasta','tocineta','huevos','parmesano','especias'],
+ salteadas:['papitas','aceite','mantequilla','ajo','especias','oregano','limon','cilantro'],
+ fritas:['russet','aceite'],
+ cascos:['russet','aceite','especias'],
  crema:['ahuyama','papa','cebolla','caldo','crema'],
  milo:['milo','leche','pan','queso'],
  fruta:['banano','mandarina','manzana'],
@@ -766,14 +843,17 @@ const NEED={
  salpicon:['fresas','banano','mandarina','manzana','jnaranja']
 };
 const BASICS=['banano','mandarina','leche','huevos','milo','aceite'];
-const LUNCH=['bolo','arrozpollo','sopa','cerdo','costillas','airpollo'];
+const LUNCH=['bolo','arrozpollo','sopa','cerdo','costillas','airpollo','atun','pomodoro'];
 const BREAK=['sandwich','arepa','batido','calentado','yogur'];
-const DINNER=['quesadilla','burger','salmon','atun','arepa','crema','milo','calentado'];
+const DINNER=['quesadilla','burger','salmon','carbonara','atun','arepa','crema','milo','calentado'];
+const SIDE_FOR={airpollo:['salteadas','fritas','cascos'],cerdo:['salteadas','fritas','cascos'],costillas:['salteadas','fritas','cascos'],salmon:['salteadas','cascos'],burger:['fritas','cascos'],pomodoro:[]};
+const sideOf=id=>SIDE_FOR[id]&&SIDE_FOR[id].length&&menu.S[id]&&menu.S[id]!=='no'?menu.S[id]:null;
 const DRINK=['jmora','maracuya','lulada','guanabana','limfresa','panela','chocolate','kefir','mangoleche','salpicon','tedurazno','fresabanano'];
 const WEEKN=Math.floor((Date.now()/864e5+3)/7);
 const DOTW=DRINK[WEEKN%DRINK.length];
 
 let menu=store.get('menu',{A:'bolo',B:'arrozpollo',D:['sandwich','batido','arepa'],C:['quesadilla','burger','salmon','milo']});
+menu.S=Object.assign({airpollo:'salteadas',cerdo:'salteadas',costillas:'salteadas',salmon:'salteadas',burger:'fritas'},menu.S||{});
 menu.T=(menu.T||[DOTW]).filter(id=>DRINK.includes(id));if(!menu.T.length)menu.T=[DOTW];
 let buy=store.get('buy',null);
 let cart=store.get('cart',[]);
@@ -781,7 +861,8 @@ if(!buy){buy=[...cart];store.set('buy',buy)}
 const saveMenu=()=>store.set('menu',menu);
 const USES_POLLO=['arrozpollo','calentado','quesadilla','crema','milo'],USES_ARROZ=['sopa','cerdo','costillas','airpollo','salmon','calentado'];
 const base=()=>{const m=[menu.A,menu.B,...menu.D,...menu.C];return [...(m.some(x=>USES_POLLO.includes(x))?['pollo']:[]),...(m.some(x=>USES_ARROZ.includes(x))?['arroz']:[])]};
-const all=()=>[menu.A,menu.B,...menu.D,...menu.C,...menu.T,...base()];
+const sides=()=>[...new Set([menu.A,menu.B,...menu.C].map(sideOf).filter(Boolean))];
+const all=()=>[menu.A,menu.B,...menu.D,...menu.C,...menu.T,...base(),...sides()];
 
 /* tabs */
 const TABS=[['inicio','🏠','Inicio'],['semana','📅','Semana'],['recetas','🍳','Recetas'],['mercado','🛒','Mercado']];
@@ -846,7 +927,7 @@ function calc(){const wv=+el('w').value,kg=unit==='lb'?wv/2.2046:wv,h=+el('h').v
 setUnit(unit,false);
 
 /* recetas */
-const F=[['todas','Todas'],['rapida','≤ 15 min'],['domingo','Para el domingo'],['desayuno','Desayuno'],['almuerzo','Almuerzo'],['cena','Cena'],['bebida','Para tomar'],['extra','Extras'],['apetito','Bajo apetito']];
+const F=[['todas','Todas'],['rapida','≤ 15 min'],['domingo','Para el domingo'],['desayuno','Desayuno'],['almuerzo','Almuerzo'],['cena','Cena'],['acomp','Acompañantes'],['bebida','Para tomar'],['extra','Extras'],['apetito','Bajo apetito']];
 let fsel=store.get('filter','todas');
 const tryChip=r=>r.try?'<span class="chip hot">Por probar</span>':r.id===DOTW?'<span class="chip hot">De la semana</span>':'';
 function renderFilters(){el('filters').innerHTML=F.map(([k,l])=>`<button data-f="${k}" class="${k===fsel?'on':''}">${l}</button>`).join('');
@@ -855,17 +936,18 @@ function renderRecipes(){const list=R.filter(r=>!r.hide&&(fsel==='todas'||r.tags
   el('rgrid').innerHTML=list.map((r,i)=>`<button class="rcard" data-r="${r.id}" style="animation:pop .45s ${i*35}ms both"><div class="top2" style="background:${r.c}"><span class="emo">${r.e}</span><div class="min">${r.t}<small> min</small></div></div><div class="body"><h3>${r.n}</h3><p>${r.d}</p><div class="chips">${tryChip(r)}<span class="chip">${r.tool}</span><span class="chip">~${r.p} g proteína</span></div></div></button>`).join('');
   el('rgrid').querySelectorAll('.rcard').forEach(b=>b.onclick=()=>openR(b.dataset.r))}
 const fm=m=>m<1?Math.round(m*60)+' s':m+' min';
-function openR(id){const r=RX[id];if(!r)return;const done=store.get('steps_'+id,[]);
-  const stat=(l,v)=>v?`<div><small>${l}</small><b>${v}</b></div>`:'';
-  el('sheet').innerHTML=`<button class="x" aria-label="Cerrar">×</button><div class="kicker">${r.e} ${r.tool}</div><h2>${r.n}</h2><p style="color:var(--muted);margin:0">${r.d}</p>
-  <div class="rstats">${stat('Preparación',r.pr?r.pr+' min':'')}${stat('Cocción',r.ck?r.ck+' min':'')}${stat('Rinde',r.por)}${stat('Proteína','~'+r.p+' g')}</div>
+function recHTML(r,done,cls){const stat=(l,v)=>v?`<div><small>${l}</small><b>${v}</b></div>`:'';
+  return `<div class="rstats">${stat('Preparación',r.pr?r.pr+' min':'')}${stat('Cocción',r.ck?r.ck+' min':'')}${stat('Rinde',r.por)}${r.tags.includes('acomp')?'':stat('Proteína','~'+r.p+' g')}</div>
   ${r.ut?`<h4 class="rh">Necesitas</h4><div class="chips">${r.ut.map(u=>`<span class="chip">${u}</span>`).join('')}</div>`:''}
   ${r.ing?`<h4 class="rh">Ingredientes</h4><ul class="ing">${r.ing.map(([q,n])=>`<li><b>${q}</b><span>${n}</span></li>`).join('')}</ul>`:''}
-  <h4 class="rh">Paso a paso</h4><ol>${r.s.map(([t,m,h],i)=>`<li data-i="${i}" class="${done.includes(i)?'done':''}">${t}${m||h?`<div class="sm">${m?`<span>⏱ ${fm(m)}</span>`:''}${h?`<span class="heat">🔥 ${h}</span>`:''}</div>`:''}</li>`).join('')}</ol>
-  ${r.keep?`<div class="keep">🧊 ${r.keep}</div>`:''}<div class="tip">💡 ${r.tip}</div>`;
+  <h4 class="rh">Paso a paso</h4><ol class="${cls}">${r.s.map(([t,m,h],i)=>`<li data-i="${i}" class="${done.includes(i)?'done':''}">${t}${m||h?`<div class="sm">${m?`<span>⏱ ${fm(m)}</span>`:''}${h?`<span class="heat">🔥 ${h}</span>`:''}</div>`:''}</li>`).join('')}</ol>
+  ${r.keep?`<div class="keep">🧊 ${r.keep}</div>`:''}<div class="tip">💡 ${r.tip}</div>`}
+function openR(id){const r=RX[id];if(!r)return;const done=store.get('steps_'+id,[]);const sd=sideOf(id),S=sd&&RX[sd];
+  el('sheet').innerHTML=`<button class="x" aria-label="Cerrar">×</button><div class="kicker">${r.e} ${r.tool}</div><h2>${r.n}${S?` <span style="color:var(--muted);font-size:.6em">+ ${S.n.toLowerCase()}</span>`:''}</h2><p style="color:var(--muted);margin:0">${r.d}</p>
+  ${recHTML(r,done,'main')}${S?`<div class="sidebox"><div class="kicker">${S.e} Acompañante</div><h3>${S.n}</h3><p style="color:var(--muted);margin:0">${S.d}</p>${recHTML(S,store.get('steps_'+sd,[]),'side')}</div>`:''}`;
   el('sheet').querySelector('.x').onclick=closeR;
   el('sheet').querySelectorAll('ul.ing li').forEach(li=>li.onclick=()=>li.classList.toggle('done'));
-  el('sheet').querySelectorAll('ol li').forEach(li=>li.onclick=()=>{li.classList.toggle('done');store.set('steps_'+id,[...el('sheet').querySelectorAll('ol li.done')].map(x=>+x.dataset.i))});
+  [['main',id],['side',sd]].forEach(([c,k])=>{if(!k)return;el('sheet').querySelectorAll('ol.'+c+' li').forEach(li=>li.onclick=()=>{li.classList.toggle('done');store.set('steps_'+k,[...el('sheet').querySelectorAll('ol.'+c+' li.done')].map(x=>+x.dataset.i))})});
   el('modal').classList.add('open');document.body.style.overflow='hidden'}
 function closeR(){el('modal').classList.remove('open');document.body.style.overflow=''}
 el('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeR()});
@@ -893,8 +975,8 @@ function renderWeek(){
   el('days').innerHTML=DAYS.map(([d,k],i)=>`<button class="${i===dsel?'on':''}" data-i="${i}"><b>${d}</b><span>${k}</span></button>`).join('');
   el('days').querySelectorAll('button').forEach(b=>b.onclick=()=>{dsel=+b.dataset.i;store.set('day',dsel);renderWeek()});
   el('dayview').innerHTML=dayMeals(dsel).map(([slot,a,b],i)=>{const r=RX[a],r2=b&&b!==a?RX[b]:null;
-    return `<div class="meal${slot.startsWith('Extra')||slot.startsWith('Para')?' extra':''}" style="animation-delay:${i*60}ms"><div class="slot" style="color:${SC[slot.split(' ')[0]]}">${slot}</div><div style="font-size:32px">${r.e}</div><h3 data-r="${r.id}">${r.n}</h3><div class="chips">${tryChip(r)}${r.t?`<span class="chip">${r.t} min</span>`:''}<span class="chip">~${r.p} g prot.</span></div>${r2?`<div class="alt">o: <a data-r="${r2.id}">${r2.n}</a></div>`:''}</div>`}).join('');
-  if(dsel===6){const c=[...base(),menu.A,...(menu.B!==menu.A?[menu.B]:[])];
+    return `<div class="meal${slot.startsWith('Extra')||slot.startsWith('Para')?' extra':''}" style="animation-delay:${i*60}ms"><div class="slot" style="color:${SC[slot.split(' ')[0]]}">${slot}</div><div style="font-size:32px">${r.e}</div><h3 data-r="${r.id}">${r.n}${sideOf(r.id)?' + '+RX[sideOf(r.id)].n.toLowerCase():''}</h3><div class="chips">${tryChip(r)}${r.t?`<span class="chip">${r.t} min</span>`:''}<span class="chip">~${r.p} g prot.</span></div>${r2?`<div class="alt">o: <a data-r="${r2.id}">${r2.n}</a></div>`:''}</div>`}).join('');
+  if(dsel===6){const c=[...base(),menu.A,...(menu.B!==menu.A?[menu.B]:[]),...[...new Set([menu.A,menu.B].map(sideOf).filter(x=>x&&x!=='fritas'))]];
     el('daynote').innerHTML='Mercado en la mañana. En la tarde se cocina: '+c.map(id=>`<a data-r="${id}" style="font-weight:800;text-decoration:underline;cursor:pointer">${RX[id].n}</a>`).join(', ')+'. Lo de lunes–martes a la nevera y lo de miércoles–jueves al congelador.';
     el('daynote').querySelectorAll('[data-r]').forEach(x=>x.onclick=()=>openR(x.dataset.r))}
   else el('daynote').textContent=NOTES[dsel];
@@ -919,6 +1001,9 @@ function renderMenu(){
   el('optB').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{menu.B=b.dataset.id;saveMenu();renderMenu()});
   const multi=(box,key,min=1)=>el(box).querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const id=b.dataset.id,a=menu[key];menu[key]=a.includes(id)?(a.length>min?a.filter(x=>x!==id):a):[...a,id];saveMenu();renderMenu()});
   multi('optD','D');multi('optC','C');multi('optT','T',0);
+  const withS=[...new Set([menu.A,menu.B,...menu.C])].filter(id=>SIDE_FOR[id]&&SIDE_FOR[id].length);
+  el('sideBox').innerHTML=withS.length?`<h3 class="mh">Acompañantes</h3>`+withS.map(id=>`<div class="srow"><b>${RX[id].e} ${RX[id].n}</b><div class="schips">${[...SIDE_FOR[id],'no'].map(sd=>`<button data-p="${id}" data-s="${sd}" class="${(menu.S[id]||'no')===sd?'on':''}">${sd==='no'?(id==='burger'?'Nada':'Solo arroz'):RX[sd].n}</button>`).join('')}</div></div>`).join(''):'';
+  el('sideBox').querySelectorAll('button').forEach(b=>b.onclick=()=>{menu.S[b.dataset.p]=b.dataset.s;saveMenu();renderMenu()});
 }
 function needed(){const m={};const add=(k,why)=>{(m[k]=m[k]||new Set()).add(why)};
   BASICS.forEach(k=>add(k,'básico'));
