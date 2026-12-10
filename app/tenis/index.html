@@ -659,8 +659,8 @@ const CFG = {
   },
 };
 const ORDEN = ['Primero · para empezar a imprimir', 'Segundo · tarda en llegar y sus medidas definen piezas', 'Tercero · electrónica para probar sobre la mesa', 'Cuarto · para el armado final'];
-const ETAPA = { petg: 0, tpu: 0, tpus: 0, epoxi: 0, ca: 0, m775p: 1, m775s: 1, b3536: 1, b5010: 1, esc: 1, hub: 1, ds: 1, mg996: 1, mg90: 1, lfp: 1, lfp7: 1, lfpc: 1, jack: 1, sw: 1, aa: 1, aak: 1, hold: 1,
-  dev: 2, c3: 2, proto: 2, bts: 2, mos: 2, tc: 2, sch: 2, knob: 2, lm: 2, cap: 2, hall: 2, iman: 2, pf: 3, fus: 3, wire: 3, xt: 3, tor: 3, grasa: 3, bolso: 3 };
+const ETAPA = { petg: 0, tpu: 0, tpus: 0, m775p: 1, m775s: 1, b3536: 1, b5010: 1, esc: 1, hub: 1, ds: 1, mg996: 1, mg90: 1, lfp: 1, lfp7: 1, lfpc: 1, jack: 1, sw: 1, aa: 1, aak: 1, hold: 1,
+  dev: 2, c3: 2, proto: 2, bts: 2, mos: 2, tc: 2, sch: 2, knob: 2, lm: 2, cap: 2, hall: 2, iman: 2, pf: 3, fus: 3, wire: 3, xt: 3, tor: 3, grasa: 3, bolso: 3, epoxi: 3, ca: 3 };
 let HECHO = {}; try { HECHO = JSON.parse(localStorage.getItem('tenis-compra')) || {}; } catch (e) {}
 function marcarCompra() {
   let falta = 0;
