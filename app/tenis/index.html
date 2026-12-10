@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Máquina de pelotas de tenis impresa en 3D — guía de construcción</title>
@@ -85,6 +84,7 @@
   .opt div { flex:1; }
   .opt span.lk { margin-top:3px; }
   .opt a, #buyTable a { color:var(--accent); }
+  #buyTable tr.hecho td:not(:first-child) { opacity:.45; text-decoration:line-through; }
   .scroll { overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:var(--card); }
   table { border-collapse:collapse; width:100%; font-size:14.5px; }
   th, td { text-align:left; padding:9px 13px; border-bottom:1px solid var(--line); vertical-align:top; }
@@ -127,7 +127,7 @@
     </div>
     <nav class="toc">
       <a href="#cambios">Qué cambió</a><a href="#vistas">Vistas</a><a href="#sim">Simulador</a><a href="#costos">Opciones y costo</a><a href="#compra">Lista de compra</a>
-      <a href="#pasos">Paso a paso</a><a href="#medidas">Medidas y encajes</a><a href="#piezas">Piezas</a><a href="piezas.html">Imagen de cada pieza</a><a href="#electronica">Electrónica</a><a href="#transporte">Transporte</a><a href="#venta">Venta</a><a href="guia-usuario.html">Guía del cliente</a><a href="#extra">Extra: carcasa</a>
+      <a href="#pasos">Paso a paso</a><a href="#medidas">Medidas y encajes</a><a href="#piezas">Piezas</a><a href="piezas.html">Piezas y archivos STL</a><a href="#electronica">Electrónica</a><a href="#transporte">Transporte</a><a href="#venta">Venta</a><a href="impresoras.html">Qué impresora comprar</a><a href="comparacion-impresoras.html">Las tres finalistas</a><a href="guia-usuario.html">Guía del cliente</a><a href="#extra">Extra: carcasa</a>
     </nav>
   </div>
 </header>
@@ -224,7 +224,7 @@
     <div class="scroll"><table id="plasTable" style="min-width:720px"></table></div>
     <h3 id="compra">Lista de compra</h3>
     <p class="sub">Para cada artículo está el precio más bajo que encontré con existencias el 10 de diciembre de 2026, contando el envío, en Walmart, eBay (solo vendedores en Estados Unidos, artículo nuevo y precio fijo), Elegoo y Pololu. Amazon no lo pude leer: su enlace abre la búsqueda del mismo artículo para que compares antes de pagar. Casi todo lo venden terceros y esas publicaciones cambian: si una ya no abre, usa la segunda opción. Varios artículos solo se venden en paquete, así que sobran piezas.</p>
-    <div class="scroll"><table id="buyTable" style="min-width:1040px"></table></div>
+    <div class="scroll"><table id="buyTable" style="min-width:1140px"></table></div>
     <h3>Lo que no está en la lista</h3>
     <div class="card"><ul id="extraCompra" style="margin:0; padding-left:20px"></ul></div>
   </section>
@@ -300,7 +300,7 @@
         <li>El riel lleva una barra redonda por debajo; el lanzador, dos horquillas en forma de V. Sueltas el riel cerca y la barra resbala sola hasta el fondo.</li>
         <li>Perdona 14 mm de error a lo largo y 8 mm de lado, así que no hay que apuntar.</li>
         <li>Solo entra en un sentido: la barra está en el extremo de la compuerta.</li>
-        <li>La pata trasera se engancha en una muesca del riel, siempre en el mismo punto, y queda parada donde el riel la deja. No hay que medir distancias en el piso.</li>
+        <li>El riel apoya entre las dos mejillas de la silla de la pata trasera, que queda parada donde el riel la deja. No hay que medir distancias en el piso.</li>
       </ul></div></div>
       <div><h3 style="margin-top:0">Para armar en la cancha</h3>
       <video id="vidArm" controls loop muted playsinline style="width:100%; border-radius:12px; border:1px solid var(--line); margin-bottom:12px"></video>
@@ -380,13 +380,13 @@ const INFO = {
     bajada: 'Dos ruedas de 130 mm con banda de TPU disparan la pelota a 50–80 km/h. El riel carga 11 pelotas, un servo las mete de a una y todo se controla desde el celular. Estructura encajada sin tornillos; el cabezal sí lleva tornillos porque carga más de 200 N por rueda.',
     simTitle: 'Simulador de tiro',
     hallazgos: [
-      ['Ruedas mucho más juntas', 'Con 62 mm de separación la pelota apenas se aprieta 5 mm y sale a ~7 m/s por más rápido que giren los motores. Va a 44 mm, ajustable entre 38 y 52 con soportes de motor ranurados.'],
+      ['Ruedas mucho más juntas', 'Con 62 mm de separación la pelota apenas se aprieta 5 mm y sale a ~7 m/s por más rápido que giren los motores. Va a 44 mm, ajustable entre 36 y 52: cada motor corre 8 mm en una ranura de la placa.'],
       ['Ruedas de 130 mm con banda estriada', 'Más diámetro agarra mejor la pelota y pide 20 % menos revoluciones. La banda de TPU baja a 8 mm de grosor, con costillas, y va enchavetada al núcleo: una banda suelta crece 1,6 mm a 5.500 rpm.'],
       ['Más velocidad o más inclinación', 'Desde la línea de fondo, 14–16 m/s no alcanza. Hacen falta 18–22 m/s a 15–25°. El arco de inclinación pasa de 6–25° a 10–35°.'],
       ['Acople metálico al eje', 'El encaje impreso a presión aguanta en frío, pero con el calor del motor baja a un tercio y se suelta. Va un acople de 5 mm con prisionero, atornillado al núcleo.'],
       ['Sensor de revoluciones', 'Cada tiro frena las ruedas 22–29 %. Sin sensor tardan ~2,8 s en recuperarse (una pelota cada 4 s). Con un sensor por rueda y lazo cerrado bajan a ~0,45 s.'],
       ['Mínimo 8 kg con lastre', 'Con 3,4 kg la máquina resbala y cabecea en cada tiro. La batería (cerca de 1 kg) cuelga bajo el núcleo, se suma lastre, pies de TPU y una pata apuntando hacia atrás.'],
-      ['Arranque suave y protección', 'Cada motor pide ~60 A si arranca de golpe. Rampa de 2–3 s, PWM de 16–20 kHz, diodo Schottky por motor y fusible de 15 A.'],
+      ['Arranque suave y protección', 'Cada motor pide ~60 A si arranca de golpe. Rampa de 2–3 s, PWM de 16–20 kHz y fusible de 15 A junto a la batería.'],
       ['Patas con manguito', 'La cola de milano a mitad de pata era el punto débil (14 de 25 MPa). Se cambia por un manguito de 45 mm y las patas se imprimen acostadas.'],
     ],
   },
@@ -558,13 +558,11 @@ const IT = {
   c3: ['Placa ESP32-C3 SuperMini, 1 unidad', 'El mismo cerebro en versión del tamaño de una estampilla.', 4.75, 'eBay', 'https://www.ebay.com/itm/227493844603', 'esp32-c3 supermini', 'Envío gratis', 'Walmart: 5 por $18,99'],
   hub: ['Acoples de brida para eje de 5 mm, paquete de 4', 'Un disco metálico que se aprieta al eje del motor con un tornillito y trae agujeros para atornillarle la rueda. Mide la separación de los agujeros antes de imprimir el núcleo.', 9.48, 'eBay', 'https://www.ebay.com/itm/800982580335', '5mm flange shaft coupling hub', 'Envío gratis', 'Pololu: 2 por $11,49 más envío, con medidas publicadas'],
   lm: ['Reductores de voltaje LM2596, paquete de 2', 'Una plaquita que baja los 12 V de la batería a los 5 V que usan el ESP32 y el servo.', 4.99, 'eBay', 'https://www.ebay.com/itm/227416244917', 'lm2596 buck converter module', 'Envío gratis', 'Walmart: $7,99, hacia el 28 dic'],
-  cap: ['Condensadores de 1000 µF 25 V, paquete de 5', 'Un cilindrito que guarda un poco de energía. Evita que el ESP32 se reinicie cuando el servo arranca.', 4.79, 'eBay', 'https://www.ebay.com/itm/283792645106', '1000uf 25v electrolytic capacitor', 'Envío gratis', 'Walmart: 10 por $7,09, hacia el 14 dic'],
-  sch: ['Diodos Schottky de 15 A, paquete de 5', 'Una pieza que deja pasar la corriente en un solo sentido. Protege la electrónica del golpe eléctrico del motor al apagarse.', 7.49, 'Walmart', 'https://www.walmart.com/ip/Uxcell-5Pcs-15SQ045-Schottky-Rectifiers-Diode-15A-45V-R-6-High-Current-Electronic-Direct-Plug-in-Rectifiers-Diodes/13890719202', '15sq045 schottky diode', 'Hacia el 21 dic', 'eBay: 25 por $8,46'],
-  pf: ['Portafusible en línea EverStart, 1 unidad', 'Un cable con una cápsula donde va el fusible. Va entre la batería y todo lo demás.', 4.22, 'Walmart', 'https://www.walmart.com/ip/18734411595', 'inline atc fuse holder 14 awg', 'Hacia el 15 dic; envío gratis desde $35', 'eBay: 3 por $7,95'],
+  cap: ['Condensadores de 1000 µF 25 V, paquete de 5', 'Un cilindrito que guarda un poco de energía. Va junto al servo: cuando arranca pide corriente de golpe, y sin esto el voltaje cae y el ESP32 se reinicia.', 4.79, 'eBay', 'https://www.ebay.com/itm/283792645106', '1000uf 25v electrolytic capacitor', 'Envío gratis', 'Walmart: 10 por $7,09, hacia el 14 dic'],
+  sch: ['Diodos Schottky de 15 A, paquete de 5', 'Una pieza que deja pasar la corriente en un solo sentido. Protege el módulo MOSFET del golpe eléctrico del motor al apagarse. El BTS7960 y los ESC ya lo traen dentro.', 7.49, 'Walmart', 'https://www.walmart.com/ip/Uxcell-5Pcs-15SQ045-Schottky-Rectifiers-Diode-15A-45V-R-6-High-Current-Electronic-Direct-Plug-in-Rectifiers-Diodes/13890719202', '15sq045 schottky diode', 'Hacia el 21 dic', 'eBay: 25 por $8,46'],
+  pf: ['Portafusible en línea EverStart, 1 unidad', 'Un cable con una cápsula donde va el fusible. Va pegado a la batería: si dos cables se tocan, corta antes de que el cable se derrita.', 4.22, 'Walmart', 'https://www.walmart.com/ip/18734411595', 'inline atc fuse holder 14 awg', 'Hacia el 15 dic; envío gratis desde $35', 'eBay: 3 por $7,95'],
   fus: ['Fusibles de 15 A, paquete de 5', 'Los fusibles de carro, azules. Se queman si algo hace corto y así no se quema el cable.', 3.98, 'eBay', 'https://www.ebay.com/itm/285947961581', '15 amp atc blade fuse', 'Envío gratis', 'Walmart: $4,59, hacia el 14 dic'],
   sw: ['Interruptor de 20 A con cables', 'El interruptor general de encendido, redondo y con luz.', 7.99, 'eBay', 'https://www.ebay.com/itm/127653885162', '12v 20a round rocker switch', 'Envío gratis', 'Walmart: $8,99, hacia el 18 dic'],
-  btn: ['Botones pulsadores de 16 mm, paquete de 2', 'Un botón metálico que solo actúa mientras lo aprietas. Sirve para arrancar y para parar de emergencia.', 7.99, 'Walmart', 'https://www.walmart.com/ip/Nilight-16mm-Momentary-Push-Button-Switch-12V-Waterproof-Black-Metal-Round-Starter-Power-Switches-2PCS-2-Pin-Screw-Terminal-Car-Truck-Horn-Boat-Marin/18719865012', '16mm momentary push button switch', 'Hacia el 18 dic', 'eBay: 10 sin cable por $7,99'],
-  buz: ['Zumbadores de 5 V, paquete de 10', 'Un pito pequeño. Avisa un segundo antes de que salga cada pelota.', 4.95, 'eBay', 'https://www.ebay.com/itm/287425565230', '5v active buzzer', 'Envío gratis', 'Walmart: $9,46, hacia el 19 dic'],
   wire: ['Cable de silicona 16 AWG, 5 m rojo + 5 m negro', 'El cable de potencia. El de silicona es flexible y aguanta calor.', 13.99, 'Walmart', 'https://www.walmart.com/ip/MMOBIEL-16-AWG-Silicone-Wire-16-4FT-600V-Red-Black/19502515384', '16 awg silicone wire red black', 'Hacia el 14 dic', 'eBay: 3 m + 3 m por $11,75, última unidad'],
   xt: ['Conectores XT60, 10 pares', 'Enchufes amarillos que solo entran en un sentido. Sirven para conectar y desconectar la batería sin equivocarse.', 6.49, 'eBay', 'https://www.ebay.com/itm/126736448227', 'xt60 connectors pairs', 'Envío gratis', 'Walmart: $6,92, hacia el 16 dic'],
   tor: ['Surtido de tornillos y tuercas M2–M5', 'Caja con tornillos de varias medidas. Solo se usan en el cabezal, donde van los motores.', 13.99, 'Walmart', 'https://www.walmart.com/ip/1407Pcs-Metric-Hex-Nut-Bolt-Assortment-Kit-M2-M3-M4-M5-304-Stainless-Steel-Assorted-Screws-Nut-Bolt-Washer-Set-4-Hex-Wrench-Tweezers-Length-4-25-mm/20599365891', 'm3 m4 screw nut assortment kit', 'Hacia el 12 dic', 'eBay: 320 piezas por $7,73'],
@@ -591,7 +589,7 @@ const CFG = {
       ] },
       { id: 'driver', t: 'Control de los motores', o: [
         { k: 'bts', n: '2 módulos BTS7960', it: [['bts', 1]], d: 'Recomendado. Regula fino, mide la corriente y puede frenar las ruedas.', def: 1 },
-        { k: 'mos', n: 'Módulos MOSFET + chip TC4427', it: [['mos', 1], ['tc', 1]], d: 'Más barato, pero no frena: al apagar, las ruedas siguen girando varios segundos.' },
+        { k: 'mos', n: 'Módulos MOSFET + chip TC4427', it: [['mos', 1], ['tc', 1], ['sch', 1]], d: 'Más barato, pero no frena: al apagar, las ruedas siguen girando varios segundos. Necesita un diodo por motor.' },
         { k: 'knob', n: 'Regulador con perilla', it: [['knob', 1]], d: 'Sin programar la velocidad: una perilla para los dos motores. Pierdes el control desde el celular.', manual: 1 },
       ] },
       { id: 'power', t: 'Energía', o: [
@@ -611,7 +609,7 @@ const CFG = {
         { k: 'c3', n: 'ESP32-C3 SuperMini', it: [['c3', 1]], d: 'Más pequeño y más barato, pero hay que soldarle los cables.' },
       ] },
     ],
-    fixed: [['hub', 1], ['lm', 1], ['cap', 1], ['sch', 1], ['pf', 1], ['fus', 1], ['sw', 1], ['btn', 1], ['buz', 1], ['wire', 1], ['xt', 1], ['tor', 1], ['proto', 1], ['epoxi', 2], ['ca', 2], ['petg', 4], ['tpu', 1]],
+    fixed: [['hub', 1], ['lm', 1], ['cap', 1], ['pf', 1], ['fus', 1], ['sw', 1], ['wire', 1], ['xt', 1], ['tor', 1], ['proto', 1], ['epoxi', 2], ['ca', 2], ['petg', 4], ['tpu', 1]],
     kg: 3.6,
   },
   alimentador: {
@@ -638,10 +636,23 @@ const CFG = {
         { k: 'petg', n: 'Pies de PETG con una banda de caucho pegada', it: [], d: 'Sirve si no quieres comprar TPU.' },
       ] },
     ],
-    fixed: [['cap', 1], ['btn', 1], ['buz', 1], ['wire', 1], ['proto', 1], ['epoxi', 2], ['ca', 2]],
+    fixed: [['cap', 1], ['wire', 1], ['proto', 1], ['epoxi', 2], ['ca', 2]],
     kg: 4.3,
   },
 };
+const ORDEN = ['Primero · para empezar a imprimir', 'Segundo · tarda en llegar y sus medidas definen piezas', 'Tercero · electrónica para probar sobre la mesa', 'Cuarto · para el armado final'];
+const ETAPA = { petg: 0, tpu: 0, tpus: 0, epoxi: 0, ca: 0, m775p: 1, m775s: 1, b3536: 1, b5010: 1, esc: 1, hub: 1, ds: 1, mg996: 1, mg90: 1, lfp: 1, lfp7: 1, lfpc: 1, jack: 1, sw: 1, aa: 1, aak: 1, hold: 1,
+  dev: 2, c3: 2, proto: 2, bts: 2, mos: 2, tc: 2, sch: 2, knob: 2, lm: 2, cap: 2, hall: 2, iman: 2, pf: 3, fus: 3, wire: 3, xt: 3, tor: 3, grasa: 3, bolso: 3 };
+let HECHO = {}; try { HECHO = JSON.parse(localStorage.getItem('tenis-compra')) || {}; } catch (e) {}
+function marcarCompra() {
+  const filas = [...document.querySelectorAll('#buyTable tr[data-k]')]; let falta = 0;
+  for (const f of filas) { const ok = !!HECHO[f.dataset.k]; f.querySelector('input').checked = ok; f.classList.toggle('hecho', ok); if (!ok) falta += +f.dataset.p; }
+  for (const s of document.querySelectorAll('#buyTable span[data-e]')) { const g = filas.filter((f) => f.dataset.e == s.dataset.e); s.textContent = g.filter((f) => HECHO[f.dataset.k]).length + ' de ' + g.length + ' comprados'; }
+  $('#faltaCompra').textContent = usd2(falta);
+}
+document.addEventListener('change', (e) => { const f = e.target.closest('#buyTable tr[data-k]'); if (!f) return;
+  if (e.target.checked) HECHO[f.dataset.k] = 1; else delete HECHO[f.dataset.k];
+  try { localStorage.setItem('tenis-compra', JSON.stringify(HECHO)); } catch (x) {} marcarCompra(); });
 const usd2 = (n) => '$' + n.toFixed(2).replace('.', ',');
 const sumIt = (it) => it.reduce((s, [k, q]) => s + IT[k][2] * q, 0);
 const SEL = { lanzador: {}, alimentador: {} };
@@ -676,9 +687,10 @@ function cfg() {
   const fx = sumIt(c.fixed); total += fx; buy.push(...c.fixed);
   rows += `<tr><td>Lo que va siempre (${c.fixed.length} artículos, abajo)</td><td class="n">${usd(fx)}</td></tr>`;
   $('#bomTable').innerHTML = `<tbody>${rows}<tr class="total"><td>Total de materiales</td><td class="n">${usd(total)}</td></tr></tbody>`;
-  $('#buyTable').innerHTML = '<thead><tr><th>Qué comprar</th><th>Qué es</th><th class="n">Cant.</th><th class="n">Precio</th><th>Dónde sale más barato</th><th>Entrega</th><th>Segunda opción</th></tr></thead><tbody>' + buy.map(([k, q]) => { const i = IT[k];
-    return `<tr><td><a href="${i[4]}" target="_blank" rel="noopener">${i[0]}</a></td><td>${i[1]}</td><td class="n">${q}</td><td class="n">${usd2(i[2] * q)}</td><td style="white-space:nowrap"><a href="${i[4]}" target="_blank" rel="noopener">${i[3]}</a></td><td>${i[6]}</td><td>${i[7]}${i[7] ? ' · ' : ''}<a href="https://www.amazon.com/s?k=${encodeURIComponent(i[5])}" target="_blank" rel="noopener">Amazon</a></td></tr>`; }).join('') +
-    `<tr class="total"><td>Total</td><td></td><td></td><td class="n">${usd2(total)}</td><td></td><td></td><td></td></tr></tbody>`;
+  $('#buyTable').innerHTML = '<thead><tr><th>Listo</th><th class="n">Orden</th><th>Qué comprar</th><th>Qué es</th><th class="n">Cant.</th><th class="n">Precio</th><th>Dónde sale más barato</th><th>Entrega</th><th>Segunda opción</th></tr></thead><tbody>' + buy.map((b, n) => [ETAPA[b[0]], n, b]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(([e, , [k, q]], n, l) => { const i = IT[k];
+    return (n && l[n - 1][0] == e ? '' : `<tr><th colspan="9" style="text-align:left">${ORDEN[e]} · ${usd2(l.filter((x) => x[0] == e).reduce((t, x) => t + IT[x[2][0]][2] * x[2][1], 0))} · <span data-e="${e}"></span></th></tr>`) + `<tr data-k="${k}" data-e="${e}" data-p="${i[2] * q}"><td><input type="checkbox" aria-label="Comprado: ${i[0]}" style="width:18px;height:18px"></td><td class="n">${n + 1}</td><td><a href="${i[4]}" target="_blank" rel="noopener">${i[0]}</a></td><td>${i[1]}</td><td class="n">${q}</td><td class="n">${usd2(i[2] * q)}</td><td style="white-space:nowrap"><a href="${i[4]}" target="_blank" rel="noopener">${i[3]}</a></td><td>${i[6]}</td><td>${i[7]}${i[7] ? ' · ' : ''}<a href="https://www.amazon.com/s?k=${encodeURIComponent(i[5])}" target="_blank" rel="noopener">Amazon</a></td></tr>`; }).join('') +
+    `<tr class="total"><td></td><td></td><td>Total</td><td></td><td></td><td class="n">${usd2(total)}</td><td></td><td></td><td></td></tr><tr class="total"><td></td><td></td><td>Falta por comprar</td><td></td><td></td><td class="n" id="faltaCompra"></td><td></td><td></td><td></td></tr></tbody>`;
+  marcarCompra();
   plastico(pick, buy);
   $('#extraCompra').innerHTML = ['Cautín y estaño, para soldar los cables cuando la electrónica pase a la caja de control.', 'Cable USB de datos para programar el ESP32. Muchos cables de carga no pasan datos.', 'Lija de grano 120 a 220, para ajustar encajes y preparar las caras antes de pegar.', 'Destornilladores pequeños y llaves Allen.',
     PROD == 'alimentador' ? 'Lastre: dos o tres botellas de 2 litros llenas de agua.' : 'Lastre: una bolsa que cierre bien, para llenarla con unos 3,5 kg de agua o arena en la cancha.', 'Pelotas de tenis: ' + (PROD == 'alimentador' ? '28 para llenar la espiral.' : '11 para llenar el riel.')].map((x) => `<li>${x}</li>`).join('');
@@ -720,7 +732,7 @@ const COMUN1 = { t: 'Fase 1 · Riel y compuerta sobre la mesa', i: [
 const PASOS = {
   alimentador: [COMUN0, COMUN1,
     { t: 'Fase 2 · Compuerta y rampa', i: [
-      ['Imprime la cuna del servo, el balancín y las 2 paletas', 'Brazo de 25 mm. Las paletas entran de lado, a la altura del centro de la pelota: una sale mientras la otra entra. Así ninguna pelota puede pasar por encima.'],
+      ['Imprime la cuna del servo y el balancín con dos dedos', 'El balancín es una sola pieza en U montada sobre el servo. Los dedos entran de lado, a la altura del centro de la pelota: uno sale mientras el otro entra. Así ninguna pelota puede pasar por encima.'],
       ['Imprime la rampa de salida en 2 mitades', '300 mm a 30°: 150 mm de caída.'],
       ['Imprime una vuelta de la espiral y pruébala con pelotas', '4 cuartos de pista, que se unen de a dos, y 1 poste con brazos. Suelta 9 pelotas usadas y húmedas: deben rodar solas hasta la compuerta. Si se frenan, sube la subida por vuelta de 100 a 110 mm.'],
       ['Mide la velocidad de salida', 'Con la rampa al borde de una mesa de altura h, la pelota debe caer a d = v·√(2h/g). Para 1,4 m/s y mesa de 75 cm: unos 55 cm.'],
@@ -733,7 +745,6 @@ const PASOS = {
     ] },
     { t: 'Fase 4 · Control desde el celular', i: [
       ['El ESP32 crea su propia red WiFi y sirve una página', 'Intervalo, cantidad de pelotas, inicio con cuenta regresiva y pausa.'],
-      ['Agrega el botón físico y el zumbador', 'Tres pitidos antes de la primera pelota.'],
       ['Pasa de la protoboard a la caja de control', 'Cables soldados o con conectores, tapa a clip.'],
     ] },
     { t: 'Fase 5 · Cancha', i: [
@@ -759,14 +770,14 @@ const PASOS = {
       ['Prueba de aceptación: 30 tiros seguidos', 'Misma velocidad ±10 %, sin atascos, motores tibios pero no calientes.'],
     ] },
     { t: 'Fase 4 · Estructura', i: [
-      ['Imprime núcleo, 6 tramos de pata, tubo y cabezal basculante', 'El arco dentado va de 10° a 35° con pasador.'],
+      ['Imprime núcleo, 6 tramos de pata, tubo y cabezal basculante', 'El abanico de agujeros bajo la placa va de 10° a 34° con pasador.'],
       ['Imprime la pata trasera del riel', '4 tubos de Ø 52 y unos 19 cm cada uno, base ancha y silla.'],
       ['Engancha la cuna de la batería bajo el núcleo y suma lastre hasta 8 kg', 'Una pata apuntando hacia atrás, pies de TPU.'],
       ['Pasa el cabezal de la tabla al trípode', 'Cable de 16 AWG de la batería a los drivers, fusible junto a la batería.'],
       ['Dispara 10 pelotas a máxima velocidad', 'La máquina no debe deslizarse ni levantar patas.'],
     ] },
     { t: 'Fase 5 · Firmware y control', i: [
-      ['Arranque suave y parada de emergencia', 'Botón físico que corta los motores. Nada gira al encender.'],
+      ['Arranque suave', 'Nada gira al encender: las ruedas suben en 2–3 s. El interruptor general corta todo.'],
       ['Página de control en el celular', 'Velocidad, intervalo, cantidad, pausa. Aviso de batería baja.'],
       ['Bloqueo de seguridad', 'El servo no empuja si las ruedas no llegaron a la velocidad pedida.'],
     ] },
@@ -782,16 +793,16 @@ const done = JSON.parse(localStorage.getItem('lt-pasos') || '{}');
 const IMG_PASO = {
   'Imprime una probeta de cada encaje con tres holguras': 'v:encajes-general', 'Deja fijo el perfil de impresión': 'p:comunes/tubo-mastil', 'Compra la electrónica de la sección «Opciones y costo»': 'g:compra',
   'Imprime los 4 tramos del riel y el tope trasero': { alimentador: 'p:alimentador/tramo-salida', x: 'p:lanzador/riel-tramo' }, 'Arma el riel y apóyalo sobre libros a 10°': { alimentador: 'v:alimentador-compuerta', x: 'v:{P}-lateral' },
-  'Conecta el servo al ESP32 en protoboard': { alimentador: 'p:alimentador/compuerta-cuna', x: 'p:lanzador/compuerta-soporte' }, 'Programa el ciclo básico': 'g:codigo', 'Prueba de aceptación: 50 ciclos seguidos': 'g:prueba',
-  'Imprime la cuna del servo, el balancín y las 2 paletas': 'p:comunes/compuerta-balancin', 'Imprime la rampa de salida en 2 mitades': 'p:alimentador/rampa-mitad-alta', 'Imprime una vuelta de la espiral y pruébala con pelotas': 'p:alimentador/espiral-cuarto', 'Mide la velocidad de salida': 'v:alimentador-compuerta',
+  'Conecta el servo al ESP32 en protoboard': 'p:comunes/compuerta-soporte', 'Programa el ciclo básico': 'g:codigo', 'Prueba de aceptación: 50 ciclos seguidos': 'g:prueba',
+  'Imprime la cuna del servo y el balancín con dos dedos': 'p:comunes/compuerta-balancin', 'Imprime la rampa de salida en 2 mitades': 'p:alimentador/rampa-mitad-alta', 'Imprime una vuelta de la espiral y pruébala con pelotas': 'p:alimentador/espiral-cuarto', 'Mide la velocidad de salida': 'v:alimentador-compuerta',
   'Imprime 2 tubos y pruébales el juego': 'p:comunes/tubo-mastil', 'Imprime los otros 4 tubos, el núcleo y los 9 tramos de pata': 'p:alimentador/nucleo-base', 'Imprime el bloque de salida con su brazo y las otras 2 vueltas de la espiral': 'p:alimentador/bloque-salida', 'Arma todo y cuelga el lastre': 'v:alimentador-base',
-  'El ESP32 crea su propia red WiFi y sirve una página': 'g:codigo', 'Agrega el botón físico y el zumbador': 'p:alimentador/caja-control-tapa', 'Pasa de la protoboard a la caja de control': 'p:alimentador/caja-control',
+  'El ESP32 crea su propia red WiFi y sirve una página': 'g:codigo', 'Pasa de la protoboard a la caja de control': 'p:alimentador/caja-control',
   'Mide el rebote real': 'v:alimentador-lateral', 'Verifica que el punto de golpe quede a ~90 cm del aparato': 'v:alimentador-arriba', 'Sesión completa de 30 minutos': 'v:alimentador-general',
-  'Imprime los 2 núcleos con estrías exteriores': 'p:lanzador/rueda-nucleo', 'Imprime las 2 bandas de TPU': 'p:lanzador/rueda-banda-tpu', 'Atornilla el acople metálico al núcleo': 'p:lanzador/motor-soporte', 'Balancea cada rueda': 'g:prueba',
+  'Imprime los 2 núcleos con estrías exteriores': 'p:lanzador/rueda-nucleo', 'Imprime las 2 bandas de TPU': 'p:lanzador/rueda-banda-tpu', 'Atornilla el acople metálico al núcleo': 'p:lanzador/rueda-nucleo', 'Balancea cada rueda': 'g:prueba',
   'Monta motores, placa y guardas sobre una tabla sujeta a la mesa': 'p:lanzador/placa-mitad-1', 'Arranca sin pelota, subiendo de a poco': 'p:lanzador/rueda-guarda', 'Primera pelota con las ruedas a 50 mm': 'v:lanzador-arriba', 'Cierra la separación hasta 44 mm midiendo la velocidad': 'v:lanzador-cabezal',
   'Monta la recámara y el servo empujador': 'p:lanzador/recamara', 'Instala los sensores de revoluciones y cierra el lazo': 'g:cable', 'Prueba de aceptación: 30 tiros seguidos': 'v:lanzador-frente',
   'Imprime núcleo, 6 tramos de pata, tubo y cabezal basculante': 'p:lanzador/bloque-basculante', 'Imprime la pata trasera del riel': 'p:lanzador/pata-trasera-tubo', 'Engancha la cuna de la batería bajo el núcleo y suma lastre hasta 8 kg': 'p:lanzador/bateria-cuna', 'Pasa el cabezal de la tabla al trípode': 'v:lanzador-base', 'Dispara 10 pelotas a máxima velocidad': 'v:lanzador-general',
-  'Arranque suave y parada de emergencia': 'p:lanzador/caja-control-tapa', 'Página de control en el celular': 'g:codigo', 'Bloqueo de seguridad': 'p:lanzador/servo-empujador-brazo',
+  'Arranque suave': 'p:lanzador/caja-control-tapa', 'Página de control en el celular': 'g:codigo', 'Bloqueo de seguridad': 'p:lanzador/servo-empujador-brazo',
   'Calibra con el simulador': 'v:lanzador-lateral', 'Sesión de 100 pelotas': 'v:lanzador-atras', 'Mide la autonomía real de la batería': 'p:lanzador/caja-control',
   'Imprime el anillo giratorio y la cuna del servo de giro': 'p:aleatorio/anillo-plato', 'Imprime el tubo de caída y el soporte delantero del riel': 'p:aleatorio/tubo-caida', 'Calibra el centro y los topes': 'v:aleatorio-arriba', 'Programa el sorteo': 'g:codigo', 'Prueba de aceptación: 50 tiros al azar': 'v:aleatorio-general',
   'Imprime el núcleo con sus 3 zócalos y prueba una pata': { alimentador: 'p:alimentador/nucleo-base', x: 'p:lanzador/nucleo-base' }, 'Prueba de carga': { alimentador: 'p:alimentador/pata-tramo-nucleo', x: 'p:lanzador/pata-tramo-nucleo' }, 'Prueba de empaque': 'e:', 'Arma y desarma 10 veces seguidas, cronometrando': 'v:{P}-general', 'Pega las uniones fijas': 'v:encajes-general',
@@ -822,15 +833,15 @@ const DIMS = {
 };
 const PARTS = {
   lanzador: [['Tramo de riel en U', 4, 'Acostado, canal arriba', 440], ['Tope trasero y boquilla del riel', 2, 'Planos', 45], ['Pata trasera: 4 tubos Ø 52, base y silla', 6, 'Tubos de pie', 535], ['Núcleo de la base', 1, 'Boca arriba', 180], ['Tramo de pata', 6, 'Acostado', 400],
-    ['Tubo de mástil y cabezal basculante con arco dentado', 2, 'Tubo de pie', 250], ['Placa del cabezal, 2 mitades', 2, 'Plana, 5 perímetros', 320], ['Recámara, tope, cuna del servo y brazo', 4, 'Planos', 120], ['Núcleo de rueda', 2, 'Plano, relleno 40 %', 150],
-    ['Soporte de motor ranurado y guarda', 4, 'Soporte plano, 6 perímetros', 260], ['Cuna de batería, caja de control y tapa', 3, 'Planas', 180], ['Banda de rueda (TPU)', 2, 'Plana, 80 % de relleno', 240], ['Pie antideslizante (TPU)', 3, 'Plano', 30]],
-  alimentador: [['Cuarto de vuelta de la espiral', 12, 'Acostado, canal arriba', 1260], ['Poste de vuelta con 4 brazos', 3, 'De pie', 390], ['Tramo de salida', 1, 'Acostado, canal arriba', 110], ['Rampa de salida, 2 mitades', 2, 'Acostada', 150], ['Tope y boca de carga', 1, 'Plano', 40], ['Compuerta: cuna, balancín y 2 paletas', 4, 'Planos', 90], ['Bloque de salida con su brazo', 1, 'Plano', 90],
+    ['Tubo de mástil y bloque basculante', 2, 'De pie', 250], ['Placa del cabezal, 2 mitades', 2, 'Plana, 5 perímetros', 320], ['Recámara, tope y brazo empujador', 3, 'Planos', 110], ['Núcleo de rueda', 2, 'Plano, relleno 40 %', 150],
+    ['Guarda de rueda', 2, 'Plana', 120], ['Cuna de batería, caja de control y tapa', 3, 'Planas', 180], ['Banda de rueda (TPU)', 2, 'Plana, 80 % de relleno', 240], ['Pie antideslizante (TPU)', 3, 'Plano', 30]],
+  alimentador: [['Cuarto de vuelta de la espiral', 12, 'Acostado, canal arriba', 1260], ['Poste de vuelta con 4 brazos', 3, 'De pie', 390], ['Tramo de salida', 1, 'Acostado, canal arriba', 110], ['Rampa de salida, 2 mitades', 2, 'Acostada', 150], ['Tope y boca de carga', 1, 'Plano', 40], ['Compuerta: cuna del servo y balancín con dos dedos', 2, 'Planos', 15], ['Bloque de salida con su brazo', 1, 'Plano', 90],
     ['Tubo de mástil', 6, 'De pie, costura atrás', 660], ['Núcleo de la base con 2 ganchos de lastre', 3, 'Boca arriba', 200], ['Tramo de pata', 9, 'Acostado', 825], ['Caja de control y tapa', 2, 'Planas', 80], ['Pie antideslizante (TPU)', 3, 'Plano', 30]],
 };
 const WIRES = {
-  lanzador: [['Batería 12 V (+)', 'Fusible de 15 A → interruptor → drivers y reductor', '16 AWG, conector XT60'], ['Enchufe de carga', 'Entre el fusible y el interruptor', 'Carga con la máquina apagada; la protección interna de la batería corta sola al llenarse'], ['Driver 1 y 2', 'Un motor cada uno', '18 AWG; diodo Schottky ≥ 10 A y condensador de 100 nF en cada motor'], ['Reductor a 5 V', 'ESP32 y servo', 'Condensador de 1000 µF junto al servo'],
-    ['ESP32 → drivers', '2 salidas PWM a 16–20 kHz', 'Una por rueda, para poder igualarlas'], ['ESP32 → servo', '1 salida PWM a 50 Hz', ''], ['Sensores Hall → ESP32', '2 entradas con interrupción', 'Un imán por rueda'], ['Botón y zumbador', '1 entrada y 1 salida', 'El botón detiene los motores'], ['Divisor de voltaje → ESP32', '1 entrada analógica', 'Para avisar batería baja']],
-  alimentador: [['4 AA (4,8 V)', 'Interruptor → ESP32 y servo', 'Condensador de 1000 µF junto al servo'], ['ESP32 → servo', '1 salida PWM a 50 Hz', ''], ['Botón y zumbador', '1 entrada y 1 salida', '']],
+  lanzador: [['Batería 12 V (+)', 'Fusible de 15 A → interruptor → drivers y reductor', '16 AWG, conector XT60'], ['Enchufe de carga', 'Entre el fusible y el interruptor', 'Carga con la máquina apagada; la protección interna de la batería corta sola al llenarse'], ['Driver 1 y 2', 'Un motor cada uno', '18 AWG. Solo con módulos MOSFET: un diodo Schottky en cada motor'], ['Reductor a 5 V', 'ESP32 y servo', 'Condensador de 1000 µF junto al servo'],
+    ['ESP32 → drivers', '2 salidas PWM a 16–20 kHz', 'Una por rueda, para poder igualarlas'], ['ESP32 → servo', '1 salida PWM a 50 Hz', ''], ['Sensores Hall → ESP32', '2 entradas con interrupción', 'Un imán por rueda'], ['Divisor de voltaje → ESP32', '1 entrada analógica', 'Para avisar batería baja']],
+  alimentador: [['4 AA (4,8 V)', 'Interruptor → ESP32 y servo', 'Condensador de 1000 µF junto al servo'], ['ESP32 → servo', '1 salida PWM a 50 Hz', '']],
 };
 const ELEC = {
   lanzador: ['Nada gira al encender: el ESP32 arranca con los motores en cero y sube en rampa de 2–3 s.', 'Las ruedas guardan 40–80 J cada una. Con las guardas puestas siempre, y el empujador bloqueado hasta que lleguen a velocidad.'],
@@ -883,11 +894,11 @@ const F_TRANS = { t: 'Transporte', i: [
   ['Pega las uniones fijas', 'Solo las de la lista «Lo que pegas tú una sola vez», en la sección «Transporte». Deja curar el epoxi 24 horas antes de cargar peso.'],
 ] };
 CFG.lanzador.fixed.push(['mg90', 1]);
-PARTS.lanzador.push(['Compuerta del riel: soporte lateral, balancín y 2 paletas', 4, 'Planos', 45], ['Almohadilla de la recámara (TPU)', 1, 'Plana', 5]);
+PARTS.lanzador.push(['Compuerta del riel: cuna del servo y balancín con dos dedos', 2, 'Planos', 15], ['Almohadilla de la recámara (TPU)', 1, 'Plana', 5]);
 ELEC.lanzador.push('Antes de vender: tapas en los bornes de la batería, guardas cerradas por arriba y por dentro salvo el paso de la pelota, un sensor de inclinación que corte los motores si la máquina se cae, y una etiqueta de no meter la mano en la recámara. El sensor no está en la lista de compra: no verifiqué su precio.');
 WIRES.lanzador.push(['ESP32 → servo de la compuerta', '1 salida PWM a 50 Hz', 'Suelta una pelota; después empuja el otro servo']);
-DIMS.lanzador.push(['Placa del cabezal', '240 × 334 mm'], ['Guía de encaje del riel', 'Barra de 12 mm que cae en 2 horquillas en V con boca de 40 mm; perdona 14 mm de error a lo largo y 8 mm de lado']);
-PARTS.lanzador.push(['Guía de encaje: barra del riel, 2 horquillas y muesca de la pata trasera', 4, 'Planas', 40]);
+DIMS.lanzador.push(['Placa del cabezal', '210 × 334 mm'], ['Guía de encaje del riel', 'Barra de 12 mm que cae en 2 horquillas en V con boca de 40 mm; perdona 14 mm de error a lo largo y 8 mm de lado']);
+PARTS.lanzador.push(['Guía de encaje: barra del riel y 2 horquillas con poste', 3, 'Acostadas', 90]);
 for (const p of ['lanzador', 'alimentador']) { CFG[p].groups.push(G_BOLSO); PASOS[p].push(F_TRANS); DIMS[p].push(['Unión de las patas', 'Zócalo cónico de 45 mm en el núcleo, con bayoneta de un cuarto de vuelta'], ['Guardado', 'Bolso de 61 × 30 × 29 cm']); }
 
 /* ---------- lanzador aleatorio: el lanzador más un giro a izquierda y derecha ---------- */
@@ -901,7 +912,7 @@ INFO.aleatorio = {
     ['Cabezal sobre un anillo giratorio', 'El cabezal descansa en un anillo de 80 mm de radio con un labio que lo retiene: su peso cae 64 mm delante del eje, así que un anillo más chico lo dejaría volcar. Un servo DS3218 lo gira hasta 10° a cada lado, con un acople flexible de TPU.'],
     ['La pelota entra por el eje de giro', 'La recámara se corre 56 mm para quedar sobre el eje, y la pelota baja por un tubo corto. Así el cabezal gira libre debajo del riel.'],
     ['Soporte delantero del riel', 'El riel ya no se apoya en el cabezal. Lo sostiene una columna fija al mástil que sube por detrás del cabezal; carga solo 6,5 N y queda a 19 mm de la pieza más cercana con el cabezal inclinado y girado a tope.'],
-    ['Compuerta y tubo de caída', 'La misma compuerta de paletas del alimentador suelta una pelota, que cae 105 mm por un tubo con embudo. La recámara lleva una almohadilla de TPU y un resalto de 8 mm para que la pelota no rebote hasta las ruedas, y el empujador espera medio segundo.'],
+    ['Compuerta y tubo de caída', 'La misma compuerta de dos dedos del alimentador suelta una pelota, que cae 105 mm por un tubo con embudo. La recámara lleva una almohadilla de TPU y un resalto de 8 mm para que la pelota no rebote hasta las ruedas, y el empujador espera medio segundo.'],
     ['Precisión del giro', 'Un servo de hobby tiene entre medio grado y un grado de juego: son 17 a 34 cm de error lateral al otro lado de la cancha. Por eso el giro se limita a ±10° y no a lo que da la cancha.'],
     ['El programa solo elige tiros buenos', 'Sortea entre combinaciones de giro y velocidad que el simulador da como válidas. Con ±10° y 19–20,5 m/s, todo cae entre 18 y 20 m y a menos de 3,5 m del centro.'],
     ['Gira justo antes de disparar', 'El cabezal espera en el ángulo del tiro anterior y se mueve medio segundo antes del siguiente. Si lo miras fijamente algo se nota; las máquinas comerciales tienen el mismo límite.'],
@@ -932,12 +943,12 @@ MARKET.aleatorio = { rows: MARKET.lanzador.rows, price: 449,
   note: 'El tiro a lados distintos es una función de las máquinas de marca, que arrancan en $660. No verifiqué modelo por modelo cuáles la traen ni a qué precio.' };
 
 /* ---------- transporte ---------- */
-const ARM_L = ['Encaja las 3 patas en el núcleo, con un cuarto de vuelta cada una.', 'Encaja el mástil con un cuarto de vuelta. Ya trae pegados el bloque basculante y la caja de control.', 'Monta el cabezal en el bloque, pon el pasador de inclinación y conecta su cable.', 'Arma la pata trasera: disco, tramo de abajo y tramo de arriba, que ya trae la silla.', 'Une las 2 mitades del riel y engánchale la pata trasera en su muesca. Deja caer la barra del frente en las horquillas del cabezal: se centra sola.', 'Engancha la cuna con la batería bajo el núcleo y conecta el enchufe amarillo.', 'Llena la bolsa de lastre y cuélgala. Carga las pelotas.'];
+const ARM_L = ['Encaja las 3 patas en el núcleo, con un cuarto de vuelta cada una.', 'Encaja el mástil con un cuarto de vuelta. Ya trae pegados el bloque basculante y la caja de control.', 'Monta el cabezal en el bloque, pon el pasador de inclinación y conecta su cable.', 'Arma la pata trasera: disco, tramo de abajo y tramo de arriba, que ya trae la silla.', 'Une las 2 mitades del riel y apóyalo entre las mejillas de la silla de la pata trasera. Deja caer la barra del frente en las horquillas del cabezal: se centra sola.', 'Engancha la cuna con la batería bajo el núcleo y conecta el enchufe amarillo.', 'Llena la bolsa de lastre y cuélgala. Carga las pelotas.'];
 const PEGA_L = ['Los tramos de cada pata y su pie de TPU: cada pata queda de una sola pieza.', 'Los tramos del riel de a dos, con el tope trasero y la boquilla: quedan 2 mitades.', 'Los tubos de la pata trasera de a dos; la silla va pegada al tramo de arriba.', 'El tubo del mástil con el bloque basculante, y la caja de control fija al mástil.', 'Las bandas de TPU sobre los núcleos de las ruedas.'];
 const SUELTO_L = 'Quedan sin pegar: las patas en el núcleo, el mástil en el núcleo, el cabezal sobre el bloque, la unión entre las 2 mitades del riel, la pata trasera con su disco, la cuna de la batería y la tapa de la caja de control.';
 const TRANS = {
   lanzador: { kg: 4.5, mov: 13, min: '3–5 min', arm: ARM_L, pega: PEGA_L, suelto: SUELTO_L, lastre: 'El lastre (unos 3,5 kg) es una bolsa que se llena con agua o arena en la cancha y viaja vacía.' },
-  aleatorio: { kg: 4.8, mov: 14, min: '3–5 min', arm: [ARM_L[0], 'Encaja el mástil con un cuarto de vuelta y ponle encima el anillo giratorio. Ya trae pegados el bloque y la caja de control.', ARM_L[2], 'Sujeta el soporte delantero al mástil.', ARM_L[3], 'Une las 2 mitades del riel, ponle el tubo de caída y engánchale la pata trasera en su muesca. Deja caer la barra del frente en las horquillas del soporte delantero: se centra sola.', ...ARM_L.slice(5)], pega: [...PEGA_L, 'La abrazadera, la columna y la silla del soporte delantero: queda de una pieza.'], suelto: SUELTO_L + ' Tampoco el anillo giratorio, el tubo de caída ni el soporte delantero.', lastre: 'El lastre (unos 3,5 kg) es una bolsa que se llena con agua o arena en la cancha y viaja vacía.' },
+  aleatorio: { kg: 4.8, mov: 14, min: '3–5 min', arm: [ARM_L[0], 'Encaja el mástil con un cuarto de vuelta y ponle encima el anillo giratorio. Ya trae pegados el bloque y la caja de control.', ARM_L[2], 'Sujeta el soporte delantero al mástil.', ARM_L[3], 'Une las 2 mitades del riel, ponle el tubo de caída y apóyalo entre las mejillas de la silla de la pata trasera. Deja caer la barra del frente en las horquillas del soporte delantero: se centra sola.', ...ARM_L.slice(5)], pega: [...PEGA_L, 'La abrazadera, la columna y la silla del soporte delantero: queda de una pieza.'], suelto: SUELTO_L + ' Tampoco el anillo giratorio, el tubo de caída ni el soporte delantero.', lastre: 'El lastre (unos 3,5 kg) es una bolsa que se llena con agua o arena en la cancha y viaja vacía.' },
   alimentador: { kg: 4.5, mov: 22, min: '4–6 min', arm: ['Une los 2 tramos de cada pata y encájalas en el núcleo, con un cuarto de vuelta.', 'Encaja los 3 pares de tubos del mástil, girando un cuarto de vuelta cada uno.', 'Encaja el bloque de salida y engancha la caja de control con las pilas.', 'Engancha el tramo de salida (la compuerta ya va puesta) y la rampa.', 'Por cada vuelta de la espiral: encaja su poste con un cuarto de vuelta y cuelga las 2 medias vueltas en sus brazos. Son 3 vueltas.', 'Cuelga 2 o 3 botellas con agua del núcleo. Echa las pelotas por la boca de arriba.'],
     pega: ['Los 2 tramos largos de cada pata, y el pie de TPU en el tramo del pie.', 'Los tubos del mástil de a dos: quedan 3 pares.', 'Cada poste de la espiral con sus 4 brazos.', 'Los cuartos de pista de a dos: quedan 6 medias vueltas. La boca de carga va pegada a la última.', 'Las 2 mitades de la rampa.', 'La cuna de la compuerta en el tramo de salida.'],
     suelto: 'Quedan sin pegar: las patas en el núcleo, la unión a mitad de cada pata, los pares de tubos entre sí, los postes, las medias vueltas en sus brazos, el tramo de salida, la rampa y la tapa de la caja de control. En el alimentador pegar no le quita pasos al cliente: si pegas más, ya no cabe en el bolso.',
