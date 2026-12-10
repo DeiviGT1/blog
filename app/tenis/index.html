@@ -15,28 +15,28 @@
   html { scroll-behavior:smooth; scroll-padding-top:120px; }
   body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 -apple-system, "Helvetica Neue", Arial, sans-serif; }
   header.top { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); }
-  .bar { max-width:1100px; margin:0 auto; padding:12px 20px; display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; }
+  .bar { max-width:1560px; margin:0 auto; padding:12px clamp(18px,3.5vw,56px); display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; }
   .seg { display:inline-flex; border:1px solid var(--line); border-radius:999px; padding:3px; background:var(--card); }
   .seg button { border:0; background:none; color:var(--ink); font:inherit; font-size:14.5px; padding:6px 14px; border-radius:999px; cursor:pointer; }
   .seg button[aria-pressed="true"] { background:var(--ink); color:var(--bg); }
   nav.toc { display:flex; gap:4px 14px; flex-wrap:wrap; font-size:14px; }
   nav.toc a { color:var(--mute); text-decoration:none; padding:4px 0; }
   nav.toc a:hover { color:var(--ink); }
-  main { max-width:1100px; margin:0 auto; padding:28px 20px 80px; }
-  h1 { font-size:32px; line-height:1.12; margin:0 0 10px; text-wrap:balance; }
-  h2 { font-size:23px; margin:56px 0 6px; text-wrap:balance; }
+  main { max-width:1560px; margin:0 auto; padding:36px clamp(18px,3.5vw,56px) 96px; }
+  h1 { font-size:clamp(30px,3.2vw,44px); line-height:1.12; margin:0 0 10px; text-wrap:balance; }
+  h2 { font-size:clamp(23px,2vw,28px); margin:72px 0 8px; text-wrap:balance; }
   h3 { font-size:16.5px; margin:26px 0 8px; }
-  p { margin:0 0 12px; max-width:70ch; }
+  p { margin:0 0 12px; max-width:92ch; }
   .sub { color:var(--mute); }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
-  .grid { display:grid; gap:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px 22px; }
+  .grid { display:grid; gap:18px; }
   .g2 { grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); }
   .g3 { grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); }
   .g4 { grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); }
   .hero { border-radius:14px; overflow:hidden; border:1px solid var(--line); background:var(--soft); }
   .hero img { display:block; width:100%; height:auto; }
-  .viewer { display:grid; grid-template-columns:minmax(0,1fr) 236px; gap:12px; margin-top:16px; }
-  .stage { position:relative; aspect-ratio:16/10; border-radius:16px; overflow:hidden; background:#86d2b4; border:1px solid var(--line); }
+  .viewer { display:grid; grid-template-columns:minmax(0,1fr) 280px; gap:12px; margin-top:16px; }
+  .stage { position:relative; aspect-ratio:16/10; max-height:76vh; width:100%; border-radius:16px; overflow:hidden; background:#86d2b4; border:1px solid var(--line); }
   .stage img, .stage video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
   .stage img { cursor:zoom-in; }
   .stage .nav { position:absolute; top:50%; translate:0 -50%; width:42px; height:42px; border-radius:50%; border:0; cursor:pointer; background:rgba(20,28,24,.55); color:#fff; font-size:24px; line-height:1; display:grid; place-items:center; opacity:0; transition:opacity .2s, background .2s; }
@@ -83,8 +83,26 @@
   .opt span { display:block; color:var(--mute); font-size:13.5px; }
   .opt div { flex:1; }
   .opt span.lk { margin-top:3px; }
-  .opt a, #buyTable a { color:var(--accent); }
-  #buyTable tr.hecho td:not(:first-child) { opacity:.45; text-decoration:line-through; }
+  .opt a { color:var(--accent); }
+  #optGroups [data-g] { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:8px; } #optGroups .opt { margin:0; }
+  .buy { display:grid; gap:18px; }
+  .etapa { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  .etapa header { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 18px; padding:16px 22px 14px; }
+  .etapa header b { font-size:18px; margin-right:auto; }
+  .etapa header span { color:var(--mute); font-variant-numeric:tabular-nums; }
+  .etapa header strong { font-size:18px; font-variant-numeric:tabular-nums; }
+  .etapa .progress { margin:0; border-radius:0; height:4px; }
+  .it { display:grid; grid-template-columns:26px 26px minmax(0,2.4fr) 96px minmax(0,1fr) minmax(0,1.3fr); gap:4px 22px; align-items:start; padding:16px 22px; border-top:1px solid var(--line); }
+  .it input { width:22px; height:22px; margin:1px 0 0; accent-color:var(--accent); cursor:pointer; }
+  .it .num { color:var(--mute); font-variant-numeric:tabular-nums; }
+  .it b { font-weight:600; } .it a { color:var(--accent); } .it .nm a { color:var(--ink); text-decoration:none; } .it .nm a:hover { text-decoration:underline; }
+  .it small { display:block; color:var(--mute); font-size:14px; line-height:1.45; margin-top:2px; }
+  .it .pr { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .it .pr b { font-size:17px; }
+  .it.hecho > :not(input) { opacity:.4; } .it.hecho .nm b { text-decoration:line-through; }
+  .buy .tot { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px 44px; padding:4px 22px; font-size:17px; }
+  .buy .tot b { font-variant-numeric:tabular-nums; margin-left:10px; }
+  @media (max-width:900px) { .it { grid-template-columns:26px minmax(0,1fr) auto; } .it .num { display:none; } .it .st, .it .alt { grid-column:2 / -1; } }
   .scroll { overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:var(--card); }
   table { border-collapse:collapse; width:100%; font-size:14.5px; }
   th, td { text-align:left; padding:9px 13px; border-bottom:1px solid var(--line); vertical-align:top; }
@@ -224,7 +242,7 @@
     <div class="scroll"><table id="plasTable" style="min-width:720px"></table></div>
     <h3 id="compra">Lista de compra</h3>
     <p class="sub">Para cada artículo está el precio más bajo que encontré con existencias el 10 de diciembre de 2026, contando el envío, en Walmart, eBay (solo vendedores en Estados Unidos, artículo nuevo y precio fijo), Elegoo y Pololu. Amazon no lo pude leer: su enlace abre la búsqueda del mismo artículo para que compares antes de pagar. Casi todo lo venden terceros y esas publicaciones cambian: si una ya no abre, usa la segunda opción. Varios artículos solo se venden en paquete, así que sobran piezas.</p>
-    <div class="scroll"><table id="buyTable" style="min-width:1140px"></table></div>
+    <div class="buy" id="buyList"></div>
     <h3>Lo que no está en la lista</h3>
     <div class="card"><ul id="extraCompra" style="margin:0; padding-left:20px"></ul></div>
   </section>
@@ -645,12 +663,13 @@ const ETAPA = { petg: 0, tpu: 0, tpus: 0, epoxi: 0, ca: 0, m775p: 1, m775s: 1, b
   dev: 2, c3: 2, proto: 2, bts: 2, mos: 2, tc: 2, sch: 2, knob: 2, lm: 2, cap: 2, hall: 2, iman: 2, pf: 3, fus: 3, wire: 3, xt: 3, tor: 3, grasa: 3, bolso: 3 };
 let HECHO = {}; try { HECHO = JSON.parse(localStorage.getItem('tenis-compra')) || {}; } catch (e) {}
 function marcarCompra() {
-  const filas = [...document.querySelectorAll('#buyTable tr[data-k]')]; let falta = 0;
-  for (const f of filas) { const ok = !!HECHO[f.dataset.k]; f.querySelector('input').checked = ok; f.classList.toggle('hecho', ok); if (!ok) falta += +f.dataset.p; }
-  for (const s of document.querySelectorAll('#buyTable span[data-e]')) { const g = filas.filter((f) => f.dataset.e == s.dataset.e); s.textContent = g.filter((f) => HECHO[f.dataset.k]).length + ' de ' + g.length + ' comprados'; }
+  let falta = 0;
+  for (const g of document.querySelectorAll('#buyList .etapa')) { const filas = [...g.querySelectorAll('.it')]; let n = 0;
+    for (const f of filas) { const ok = !!HECHO[f.dataset.k]; f.querySelector('input').checked = ok; f.classList.toggle('hecho', ok); if (ok) n++; else falta += +f.dataset.p; }
+    g.querySelector('.cnt').textContent = n + ' de ' + filas.length + ' comprados'; g.querySelector('.progress i').style.width = 100 * n / filas.length + '%'; }
   $('#faltaCompra').textContent = usd2(falta);
 }
-document.addEventListener('change', (e) => { const f = e.target.closest('#buyTable tr[data-k]'); if (!f) return;
+document.addEventListener('change', (e) => { const f = e.target.closest('#buyList .it'); if (!f) return;
   if (e.target.checked) HECHO[f.dataset.k] = 1; else delete HECHO[f.dataset.k];
   try { localStorage.setItem('tenis-compra', JSON.stringify(HECHO)); } catch (x) {} marcarCompra(); });
 const usd2 = (n) => '$' + n.toFixed(2).replace('.', ',');
@@ -687,9 +706,16 @@ function cfg() {
   const fx = sumIt(c.fixed); total += fx; buy.push(...c.fixed);
   rows += `<tr><td>Lo que va siempre (${c.fixed.length} artículos, abajo)</td><td class="n">${usd(fx)}</td></tr>`;
   $('#bomTable').innerHTML = `<tbody>${rows}<tr class="total"><td>Total de materiales</td><td class="n">${usd(total)}</td></tr></tbody>`;
-  $('#buyTable').innerHTML = '<thead><tr><th>Listo</th><th class="n">Orden</th><th>Qué comprar</th><th>Qué es</th><th class="n">Cant.</th><th class="n">Precio</th><th>Dónde sale más barato</th><th>Entrega</th><th>Segunda opción</th></tr></thead><tbody>' + buy.map((b, n) => [ETAPA[b[0]], n, b]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(([e, , [k, q]], n, l) => { const i = IT[k];
-    return (n && l[n - 1][0] == e ? '' : `<tr><th colspan="9" style="text-align:left">${ORDEN[e]} · ${usd2(l.filter((x) => x[0] == e).reduce((t, x) => t + IT[x[2][0]][2] * x[2][1], 0))} · <span data-e="${e}"></span></th></tr>`) + `<tr data-k="${k}" data-e="${e}" data-p="${i[2] * q}"><td><input type="checkbox" aria-label="Comprado: ${i[0]}" style="width:18px;height:18px"></td><td class="n">${n + 1}</td><td><a href="${i[4]}" target="_blank" rel="noopener">${i[0]}</a></td><td>${i[1]}</td><td class="n">${q}</td><td class="n">${usd2(i[2] * q)}</td><td style="white-space:nowrap"><a href="${i[4]}" target="_blank" rel="noopener">${i[3]}</a></td><td>${i[6]}</td><td>${i[7]}${i[7] ? ' · ' : ''}<a href="https://www.amazon.com/s?k=${encodeURIComponent(i[5])}" target="_blank" rel="noopener">Amazon</a></td></tr>`; }).join('') +
-    `<tr class="total"><td></td><td></td><td>Total</td><td></td><td></td><td class="n">${usd2(total)}</td><td></td><td></td><td></td></tr><tr class="total"><td></td><td></td><td>Falta por comprar</td><td></td><td></td><td class="n" id="faltaCompra"></td><td></td><td></td><td></td></tr></tbody>`;
+  const orden = buy.map((b, n) => [ETAPA[b[0]], n, b]).sort((a, b) => a[0] - b[0] || a[1] - b[1]); let nn = 0;
+  $('#buyList').innerHTML = ORDEN.map((t, e) => { const l = orden.filter((x) => x[0] == e); if (!l.length) return '';
+    const [paso, por] = t.split(' · ');
+    return `<div class="etapa" data-e="${e}"><header><b>${paso} · ${por}</b><span class="cnt"></span><strong>${usd2(l.reduce((s, x) => s + IT[x[2][0]][2] * x[2][1], 0))}</strong></header><div class="progress"><i></i></div>` + l.map(([, , [k, q]]) => { const i = IT[k];
+      return `<div class="it" data-k="${k}" data-p="${i[2] * q}"><input type="checkbox" aria-label="Comprado: ${i[0]}"><span class="num">${++nn}</span>` +
+        `<div class="nm"><a href="${i[4]}" target="_blank" rel="noopener"><b>${i[0]}</b></a><small>${i[1]}</small></div>` +
+        `<div class="pr"><b>${usd2(i[2] * q)}</b>${q > 1 ? `<small>${q} × ${usd2(i[2])}</small>` : ''}</div>` +
+        `<div class="st"><a href="${i[4]}" target="_blank" rel="noopener">${i[3]}</a><small>${i[6]}</small></div>` +
+        `<div class="alt"><small>${i[7]}${i[7] ? ' · ' : ''}<a href="https://www.amazon.com/s?k=${encodeURIComponent(i[5])}" target="_blank" rel="noopener">Buscar en Amazon</a></small></div></div>`; }).join('') + '</div>'; }).join('') +
+    `<div class="tot"><span>Total<b>${usd2(total)}</b></span><span>Falta por comprar<b id="faltaCompra"></b></span></div>`;
   marcarCompra();
   plastico(pick, buy);
   $('#extraCompra').innerHTML = ['Cautín y estaño, para soldar los cables cuando la electrónica pase a la caja de control.', 'Cable USB de datos para programar el ESP32. Muchos cables de carga no pasan datos.', 'Lija de grano 120 a 220, para ajustar encajes y preparar las caras antes de pegar.', 'Destornilladores pequeños y llaves Allen.',
