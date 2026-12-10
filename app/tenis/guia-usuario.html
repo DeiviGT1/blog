@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de armado</title>
+<style>
+  :root { --bg:#f5f3ec; --ink:#1c2320; --mute:#5c6761; --line:#d3d6cd; --card:#fffdf8; --accent:#c94f14; --soft:#ece9df; --court:#86d2b4; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#131715; --ink:#eef1ec; --mute:#9aa59e; --line:#363d39; --card:#1b201d; --accent:#ff8a4a; --soft:#232a26; } }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  header { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); }
+  .bar { max-width:980px; margin:0 auto; padding:12px 20px; display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; justify-content:space-between; }
+  .bar b { font-size:15px; letter-spacing:.04em; text-transform:uppercase; color:var(--mute); }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:999px; padding:3px; background:var(--card); }
+  .seg button { border:0; background:none; color:var(--ink); font:inherit; font-size:14.5px; padding:6px 14px; border-radius:999px; cursor:pointer; }
+  .seg button[aria-pressed="true"] { background:var(--ink); color:var(--bg); }
+  main { max-width:980px; margin:0 auto; padding:0 20px 90px; }
+  .hero { position:relative; margin:24px 0 0; border-radius:20px; overflow:hidden; background:var(--court); aspect-ratio:16/9; }
+  .hero img { width:100%; height:100%; object-fit:cover; display:block; }
+  .hero div { position:absolute; left:0; right:0; bottom:0; padding:70px 28px 24px; background:linear-gradient(transparent, rgba(12,20,16,.78)); color:#fff; }
+  .hero h1 { margin:0 0 4px; font-size:clamp(26px, 4.4vw, 42px); line-height:1.08; text-wrap:balance; }
+  .hero p { margin:0; font-size:17px; opacity:.92; }
+  .facts { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin:14px 0 0; }
+  .facts div { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:11px 14px; }
+  .facts small { display:block; color:var(--mute); font-size:13px; }
+  .facts b { font-size:19px; }
+  h2 { font-size:25px; margin:60px 0 14px; text-wrap:balance; }
+  p { margin:0 0 12px; max-width:68ch; }
+  .bolso { display:grid; grid-template-columns:minmax(0, 1.15fr) minmax(0, 1fr); gap:20px; align-items:start; }
+  .bolso img { width:100%; border-radius:14px; border:1px solid var(--line); display:block; }
+  .bolso ol { margin:0; padding:0; list-style:none; counter-reset:b; columns:1; }
+  .bolso li { counter-increment:b; position:relative; padding:6px 0 6px 38px; border-bottom:1px solid var(--line); font-size:15.5px; }
+  .bolso li::before { content:counter(b); position:absolute; left:0; top:6px; width:26px; height:26px; border-radius:50%; background:var(--soft); display:grid; place-items:center; font-size:13px; font-weight:700; }
+  .step { display:grid; grid-template-columns:minmax(0, 1.25fr) minmax(0, 1fr); gap:0; background:var(--card); border:1px solid var(--line); border-radius:18px; overflow:hidden; margin-bottom:16px; }
+  .step:nth-child(even) .pic { order:2; }
+  .step .pic { background:var(--court); aspect-ratio:16/10; }
+  .step .pic img { width:100%; height:100%; object-fit:cover; display:block; cursor:zoom-in; }
+  .step .txt { padding:22px 26px; display:flex; flex-direction:column; justify-content:center; }
+  .step .n { font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:6px; }
+  .step h3 { margin:0 0 8px; font-size:22px; line-height:1.2; text-wrap:balance; }
+  .step p { margin:0; color:var(--mute); }
+  .cols { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px; }
+  .box { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; }
+  .box h3 { margin:0 0 8px; font-size:18px; }
+  .box ul { margin:0; padding-left:20px; } .box li { margin-bottom:6px; }
+  .box.alerta { border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); }
+  dialog { border:0; padding:0; background:none; max-width:min(1100px, 94vw); } dialog::backdrop { background:rgba(10,14,12,.82); }
+  dialog img { display:block; max-width:100%; max-height:86vh; border-radius:12px; cursor:zoom-out; }
+  @media (max-width:760px) { .step, .bolso { grid-template-columns:1fr; } .step:nth-child(even) .pic { order:0; } }
+  @media print { header { position:static; } .seg { display:none; } .step { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <b>Guía de armado</b>
+  <div class="seg" id="seg">
+    <button data-p="alimentador">Alimentador</button><button data-p="lanzador">Lanzador</button><button data-p="aleatorio">Lanzador aleatorio</button>
+  </div>
+</div></header>
+<main>
+  <figure class="hero"><img id="hImg" alt=""><div><h1 id="hT"></h1><p id="hS"></p></div></figure>
+  <div class="facts" id="facts"></div>
+
+  <h2>Qué viene en el bolso</h2>
+  <div class="bolso"><img id="bImg" alt="Las piezas acomodadas dentro del bolso, cada una con su número"><ol id="bList"></ol></div>
+
+  <h2>Armado</h2>
+  <div id="steps"></div>
+
+  <h2>Antes de jugar</h2>
+  <div class="cols" id="antes"></div>
+
+  <h2>Para guardar</h2>
+  <div class="cols" id="guardar"></div>
+</main>
+<dialog id="lb"><img alt=""></dialog>
+
+<script src="fuentes/render/empaque.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+const TRASERA = ['Arma la pata trasera', 'Encaja el tramo de abajo en el disco y el tramo de arriba sobre el de abajo, con un cuarto de vuelta. La silla ya viene puesta arriba.'];
+const BAT = ['Conecta la batería', 'Engancha la cuna con la batería debajo de la base y une los dos enchufes amarillos. Solo entran en un sentido.'];
+const LASTRE = ['Cuelga el lastre', 'Llena la bolsa con agua o arena y cuélgala debajo de la base. Sin lastre la máquina se mueve con cada tiro.'];
+const SEGURO = ['No metas la mano entre las ruedas ni en la recámara mientras esté encendida.', 'Nadie se para delante de la máquina cuando está encendida.', 'Apágala antes de moverla, cargarla o destrabar una pelota.', 'Usa pelotas secas y sin arena.'];
+const D = {
+  lanzador: {
+    t: 'Lanzador de pelotas', s: 'Sale del bolso y queda lista para jugar, sin herramientas.', min: '3 a 5 minutos', pelotas: '11 pelotas',
+    pasos: [
+      ['Encaja las 3 patas', 'Mete cada pata en un hueco de la base y gírala un cuarto de vuelta hasta que trabe. Deja una pata apuntando hacia atrás.'],
+      ['Encaja el mástil', 'Entra en el centro de la base y traba con un cuarto de vuelta. La caja de control ya viene puesta.'],
+      ['Monta el cabezal', 'Apóyalo sobre el bloque de arriba del mástil, pon el pasador en el ángulo que quieras y conecta su cable a la caja de control.'],
+      TRASERA,
+      ['Une las 2 mitades del riel', 'Deslízalas una en la otra hasta que queden al ras.'],
+      ['Coloca el riel', 'Engancha la pata trasera en la muesca del riel y deja caer la barra del frente en las dos horquillas del cabezal. Se centra sola.'],
+      BAT, LASTRE,
+      ['Carga las pelotas', 'Caben 11 en el riel. Ruedan solas hacia el cabezal.'],
+    ],
+    antes: [['Dónde ponerla', ['Sobre piso plano, en la línea de fondo o en la de saque.', 'Con el cabezal apuntando al otro lado de la red.', 'El pasador del cabezal cambia la altura del tiro: más inclinado, más alto y más corto.']], ['Batería', ['Se carga por el enchufe redondo de la caja de control, sin sacarla.', 'Una carga completa toma entre 4 y 5 horas.']], ['Cuidado', SEGURO, 1]],
+  },
+  alimentador: {
+    t: 'Alimentador de pelotas', s: 'Suelta las pelotas de a una para que entrenes el golpe sin compañero.', min: '4 a 6 minutos', pelotas: '28 pelotas',
+    pasos: [
+      ['Arma y encaja las 3 patas', 'Une los dos tramos de cada pata. Mete cada pata en un hueco de la base y gírala un cuarto de vuelta hasta que trabe.'],
+      ['Arma el mástil', 'Son 3 tramos. Encaja el primero en la base y los otros dos encima, girando un cuarto de vuelta cada uno.'],
+      ['Pon el bloque de salida y la caja de control', 'El bloque va arriba del mástil, con un cuarto de vuelta. La caja de control, con sus pilas, se engancha al mástil.'],
+      ['Engancha el tramo de salida y la rampa', 'La compuerta ya viene puesta en el tramo de salida. La rampa se engancha en su extremo.'],
+      ['Primera vuelta de la espiral', 'Encaja el poste con un cuarto de vuelta y cuelga 2 medias vueltas de pista en sus brazos.'],
+      ['Segunda vuelta', 'Otro poste encima y otras 2 medias vueltas.'],
+      ['Tercera vuelta', 'El último poste y las 2 medias vueltas que quedan. La que tiene la boca de carga va arriba.'],
+      ['Cuelga el lastre', 'Llena 2 o 3 botellas de 2 litros con agua y cuélgalas debajo de la base.'],
+      ['Carga las pelotas', 'Échalas por la boca de arriba. Caben 28 y bajan solas por la espiral.'],
+    ],
+    antes: [['Dónde ponerla', ['Sobre piso plano, con las patas bien abiertas.', 'La pelota cae delante de la rampa y rebota a la altura del golpe, a unos 90 cm del aparato.', 'Párate de lado a la rampa, no delante.']], ['Pilas', ['Usa 4 pilas AA en la caja de control.', 'Sácalas si vas a guardar el alimentador por varias semanas.']], ['Cuidado', ['Con la espiral llena, no lo muevas ni lo empujes: es alto y puede volcarse.', 'Siempre con las botellas de lastre colgadas.', 'Usa pelotas secas y sin arena.'], 1]],
+  },
+};
+D.aleatorio = {
+  t: 'Lanzador aleatorio', s: 'Tira cada pelota a un lado distinto. Sale del bolso y se arma sin herramientas.', min: '3 a 5 minutos', pelotas: '11 pelotas',
+  pasos: [D.lanzador.pasos[0],
+    ['Encaja el mástil y el anillo giratorio', 'El mástil entra en el centro de la base y traba con un cuarto de vuelta. El anillo va encima del bloque.'],
+    ['Monta el cabezal', 'Apóyalo sobre el anillo giratorio, pon el pasador en el ángulo que quieras y conecta su cable a la caja de control.'],
+    ['Sujeta el soporte delantero', 'Se abraza al mástil y sube por detrás del cabezal. Es el que sostiene el riel.'],
+    TRASERA,
+    ['Une el riel y ponle el tubo de caída', 'Desliza una mitad en la otra hasta que queden al ras. El tubo de caída va en el extremo de la compuerta.'],
+    ['Coloca el riel', 'Engancha la pata trasera en la muesca del riel y deja caer la barra del frente en las dos horquillas del soporte delantero. Se centra sola.'],
+    BAT, LASTRE, D.lanzador.pasos[8]],
+  antes: D.lanzador.antes,
+};
+const GUARDAR = ['Saca las pelotas y vacía el lastre.', 'Desarma en el orden contrario al armado.', 'Acomoda cada pieza en el bolso según su número en la imagen de arriba: así cierra sin forzar.'];
+const CUIDAR = ['No la dejes armada y al sol durante días: el plástico cede con calor y peso.', 'Guárdala seca.', 'Si un encaje se siente flojo, límpiale la arena antes de volver a armar.'];
+
+function set(p) {
+  if (!D[p]) p = 'lanzador'; const d = D[p];
+  document.querySelectorAll('#seg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.p == p));
+  document.title = 'Guía de armado · ' + d.t;
+  $('#hImg').src = `img/${p}-general.jpg`; $('#hT').textContent = d.t; $('#hS').textContent = d.s;
+  const f = (a, b) => `<div><small>${a}</small><b>${b}</b></div>`;
+  $('#facts').innerHTML = f('Pasos', d.pasos.length) + f('Tiempo de armado', d.min) + f('Herramientas', 'Ninguna') + f('Capacidad', d.pelotas);
+  $('#bImg').src = `img/empaque-${p}.jpg`; $('#bList').innerHTML = EMPAQUE[p].map((x) => `<li>${x[0]}</li>`).join('');
+  $('#steps').innerHTML = d.pasos.map((s, i) => `<article class="step"><div class="pic"><img src="img/guia/${p}-${i + 1}.jpg" alt="${s[0]}" loading="lazy"></div><div class="txt"><span class="n">Paso ${i + 1} de ${d.pasos.length}</span><h3>${s[0]}</h3><p>${s[1]}</p></div></article>`).join('');
+  const box = (b) => `<div class="box${b[2] ? ' alerta' : ''}"><h3>${b[0]}</h3><ul>${b[1].map((x) => `<li>${x}</li>`).join('')}</ul></div>`;
+  $('#antes').innerHTML = d.antes.map(box).join('');
+  $('#guardar').innerHTML = box(['Al terminar', GUARDAR]) + box(['Para que dure', CUIDAR]);
+  history.replaceState(null, '', '#' + p);
+}
+$('#seg').onclick = (e) => e.target.dataset.p && set(e.target.dataset.p);
+$('#steps').onclick = (e) => { if (e.target.tagName == 'IMG') { $('#lb img').src = e.target.src; $('#lb').showModal(); } };
+$('#lb').onclick = () => $('#lb').close();
+set(location.hash.slice(1));
+</script>
+</body>
+</html>

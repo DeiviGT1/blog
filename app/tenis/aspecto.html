@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta de aspecto para los lanzadores</title>
+<style>
+  :root { --bg:#f5f3ec; --ink:#1c2320; --mute:#5c6761; --line:#d3d6cd; --card:#fffdf8; --accent:#c94f14; --soft:#ece9df; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#131715; --ink:#eef1ec; --mute:#9aa59e; --line:#363d39; --card:#1b201d; --accent:#ff8a4a; --soft:#232a26; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16.5px/1.55 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width:1180px; margin:0 auto; padding:32px 20px 80px; }
+  a.back { color:var(--mute); font-size:14.5px; text-decoration:none; }
+  h1 { font-size:34px; line-height:1.1; margin:14px 0 8px; text-wrap:balance; }
+  h2 { font-size:22px; margin:52px 0 12px; }
+  p { margin:0 0 12px; max-width:70ch; } .sub { color:var(--mute); }
+  .par { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px; }
+  figure { margin:0; position:relative; border-radius:16px; overflow:hidden; border:1px solid var(--line); background:#86d2b4; }
+  figure img { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; cursor:zoom-in; }
+  figcaption { position:absolute; left:12px; top:12px; background:rgba(20,28,24,.62); color:#fff; font-size:13px; font-weight:600; padding:3px 11px; border-radius:99px; }
+  figure.new { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+  figure.new figcaption { background:var(--accent); }
+  .solo { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .cols { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:14px; }
+  .box { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 20px; }
+  .box h3 { margin:0 0 6px; font-size:17px; } .box p { margin:0; color:var(--mute); font-size:15.5px; }
+  ul { margin:0; padding-left:20px; max-width:72ch; } li { margin-bottom:7px; }
+  dialog { border:0; padding:0; background:none; max-width:min(1300px, 95vw); } dialog::backdrop { background:rgba(10,14,12,.84); }
+  dialog img { display:block; max-width:100%; max-height:90vh; border-radius:12px; cursor:zoom-out; }
+  @media (max-width:760px) { .par, .solo { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="index.html#extra">← Guía de construcción</a>
+  <h1>Propuesta de aspecto para los lanzadores</h1>
+  <p class="sub">Extra para después de probar el primer prototipo. Es un boceto en 3D: las piezas imprimibles no han cambiado, y la carcasa y la base todavía no están modeladas ni calculadas.</p>
+
+  <div id="pares"></div>
+
+  <h2>Lanzador aleatorio con la misma propuesta</h2>
+  <div class="solo">
+    <figure class="new"><img src="img/concepto/aleatorio-general.jpg" alt="Lanzador aleatorio con carcasa, vista general"><figcaption>Propuesta</figcaption></figure>
+    <figure class="new"><img src="img/concepto/aleatorio-cabezal.jpg" alt="Lanzador aleatorio con carcasa, cabezal"><figcaption>Propuesta</figcaption></figure>
+  </div>
+
+  <h2>Qué cambia</h2>
+  <div class="cols">
+    <div class="box"><h3>Carcasa en el cabezal</h3><p>Una tapa cubre las ruedas y el servo, y una panza cubre los motores. Solo quedan a la vista el canal por donde entra la pelota y la boca por donde sale. Reemplaza las guardas transparentes.</p></div>
+    <div class="box"><h3>Base cerrada</h3><p>La batería y la electrónica van dentro de una sola carcasa bajo el núcleo, con el botón, la luz y el enchufe de carga al frente. La caja de control deja de ir colgada del mástil.</p></div>
+    <div class="box"><h3>Dos tonos y un acento</h3><p>Cuerpos en blanco, tubos y riel en gris oscuro. El naranja queda solo en la boca de salida y el botón. Las uniones dejan de resaltar.</p></div>
+  </div>
+
+  <h2>Lo que implica</h2>
+  <ul>
+    <li>Son piezas nuevas: la tapa del cabezal mide unos 25 × 35 cm, así que se imprime en 2 mitades; la panza y la base cerrada, en 1 o 2 cada una.</li>
+    <li>Más plástico y más horas de impresión por máquina. No lo he calculado.</li>
+    <li>La caja de control baja a la base: el cable del cabezal tiene que bajar por dentro del mástil.</li>
+    <li>La base cerrada es más grande que la batería sola. Hay que volver a comprobar que no toca las patas, que el lastre tiene dónde colgar y que cabe en el bolso.</li>
+    <li>La tapa cubre las ruedas por arriba: para destrabar una pelota hay que poder quitarla sin herramientas.</li>
+    <li>Dos colores son dos rollos de filamento. Ya estaba en la lista comprar PETG blanco o gris; faltaría el otro tono.</li>
+    <li>El riel y la pata trasera siguen iguales, solo cambian de color.</li>
+  </ul>
+</main>
+<dialog id="lb"><img alt=""></dialog>
+<script>
+const V = [['general', 'Vista general'], ['cabezal', 'Cabezal'], ['frente', 'De frente'], ['base', 'Base'], ['lateral', 'Lateral']];
+document.querySelector('#pares').innerHTML = V.map(([k, n]) => `<h2>${n}</h2><div class="par">
+  <figure><img src="img/lanzador-${k}.jpg" alt="${n}, diseño de hoy"><figcaption>Hoy</figcaption></figure>
+  <figure class="new"><img src="img/concepto/lanzador-${k}.jpg" alt="${n}, propuesta"><figcaption>Propuesta</figcaption></figure></div>`).join('');
+const lb = document.querySelector('#lb');
+document.querySelector('main').onclick = (e) => { if (e.target.tagName == 'IMG') { lb.firstElementChild.src = e.target.src; lb.showModal(); } };
+lb.onclick = () => lb.close();
+</script>
+</body>
+</html>
