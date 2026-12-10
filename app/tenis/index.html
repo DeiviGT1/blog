@@ -210,7 +210,7 @@
 
   <section id="costos">
     <h2>Opciones y costo</h2>
-    <p class="sub">Elige una opción de cada grupo y abajo se arma la lista de compra con el enlace de cada artículo. Los precios son los que mostraba cada página el 7 de diciembre de 2026, sin envío ni impuestos. Todo funciona con batería: no hace falta enchufe en la cancha.</p>
+    <p class="sub">Elige una opción de cada grupo y abajo se arma la lista de compra con el enlace de cada artículo. Los precios son los del 10 de diciembre de 2026, con envío y sin impuestos. Todo funciona con batería: no hace falta enchufe en la cancha.</p>
     <div class="grid g2" style="align-items:start">
       <div id="optGroups"></div>
       <div class="card" style="position:sticky; top:120px">
@@ -223,8 +223,8 @@
     <p class="sub">El peso sale de la tabla de «Piezas a imprimir» y es una estimación: el número real lo da el programa de la impresora cuando prepara cada pieza. El 15 % cubre las probetas de encaje, los soportes y alguna impresión que falle. Un solo color: blanco o gris claro.</p>
     <div class="scroll"><table id="plasTable" style="min-width:720px"></table></div>
     <h3 id="compra">Lista de compra</h3>
-    <p class="sub">Los precios con «~» son aproximados: salen de resultados de búsqueda, no de la página del producto, y su enlace abre una búsqueda. Cada nombre abre la página del producto, con foto. «Amazon» abre una búsqueda del mismo artículo para comparar; esos precios no los pude leer. Varios artículos solo se venden en paquete, así que sobran piezas: si haces las dos máquinas, los repetidos se compran una sola vez. Casi todo en Walmart lo venden terceros y esas publicaciones cambian; si un enlace ya no abre, usa el de Amazon.</p>
-    <div class="scroll"><table id="buyTable" style="min-width:820px"></table></div>
+    <p class="sub">Para cada artículo está el precio más bajo que encontré con existencias el 10 de diciembre de 2026, contando el envío, en Walmart, eBay (solo vendedores en Estados Unidos, artículo nuevo y precio fijo), Elegoo y Pololu. Amazon no lo pude leer: su enlace abre la búsqueda del mismo artículo para que compares antes de pagar. Casi todo lo venden terceros y esas publicaciones cambian: si una ya no abre, usa la segunda opción. Varios artículos solo se venden en paquete, así que sobran piezas.</p>
+    <div class="scroll"><table id="buyTable" style="min-width:1040px"></table></div>
     <h3>Lo que no está en la lista</h3>
     <div class="card"><ul id="extraCompra" style="margin:0; padding-left:20px"></ul></div>
   </section>
@@ -533,51 +533,52 @@ function simA() {
   $('#verW').className = 'verdict ' + cw; $('#verW').textContent = mw;
 }
 
-/* ---------- catálogo de compra: [nombre, qué es, precio, tienda, enlace, búsqueda en Amazon] ---------- */
-const W = 'https://www.walmart.com/ip/';
+/* ---------- catálogo de compra ---------- */
+/* [nombre, qué es, precio, tienda, enlace, búsqueda en Amazon, entrega, segunda opción] */
 const IT = {
-  m775p: ['Motores 775 con doble rodamiento, paquete de 2', 'El motor que hace girar cada rueda. Es un cilindro metálico del tamaño de una lata pequeña, con un eje de 5 mm.', 29.88, 'Walmart', W + '2X-775-High-Speed-High-Torque-DC-Motor-12V-24V-Dual-Ball-Bearing-Motor/21249704069', '775 dc motor 12v double ball bearing 2 pack'],
-  m775s: ['Motor 775 de 12 V y 12.000 rpm, 1 unidad', 'El mismo tipo de motor, vendido suelto y con las revoluciones escritas en la ficha.', 18.16, 'Walmart', W + '775-Micro-DC-Electric-Motor-12V-100W-High-Speed-12000-RPM-Large-Torque-Round-Shaft-Motor-0-2-5-mm-Shaft-3-86-98-mm-Length-DIY-Power-Tools-Fans-Applia/21522503460', '775 dc motor 12v 12000rpm 5mm shaft'],
-  b3536: ['Motor sin escobillas 3536 de 1000 KV, 1 unidad', 'Motor de aeromodelo: más potente y duradero que el 775, pero necesita un controlador propio (ESC).', 35.96, 'Walmart', W + 'D3536EVO-1000KV-Brushless-Motor-for-RC-Multicopter-Helicopter-High-Performance-3-4S-Lipo-Motor-Part-1-4-x-1-4-inches-35-x-36-mm/20614059624', '3536 1000kv brushless outrunner motor'],
-  b5010: ['Motor sin escobillas 5010 de 750 KV, 1 unidad', 'Motor de dron, plano y ancho. Toda la carcasa gira, así que la rueda se atornilla directo encima.', 25.81, 'Walmart', W + 'Lazsy-5010-750KV-High-Torque-Brushless-Motor-for-MultiCopter-QuadCopter-Multi/20602369717', '5010 750kv brushless motor'],
-  esc: ['Controlador ESC de 40 A, 1 unidad', 'La cajita que maneja un motor sin escobillas. Recibe la orden del ESP32 y le da la potencia al motor.', 11.84, 'Walmart', W + 'Speed-40A-Brushless-ESC-2-4S-Electronic-Speed-Controller-XT60-Plug-5V-3A-BEC-3-5MM-Banana-Airplane-Aircraft-Helicopter-Boat-FPV-F450-Mini-Quadcopter/16303919375', '40a brushless esc 2-4s bec'],
-  bts: ['Módulo BTS7960 de 43 A, 1 unidad', 'Una placa con disipador que regula cuánta potencia le llega a un motor 775. El ESP32 le dice a qué velocidad.', 9.89, 'Walmart', W + 'Double-BTS7960-43A-High-Power-Motor-Driver-Smart-Car-Driver-Module-with-Current-Limit/1905905450', 'bts7960 43a motor driver module'],
-  mos: ['Módulos MOSFET de 15 A, paquete de 6', 'Un interruptor electrónico muy simple: prende y apaga el motor miles de veces por segundo para regular la velocidad.', 7.87, 'Walmart', W + '6-Pack-High-Power-MOSFET-Trigger-Drive-Module-for-PWM-Control-0-20KHz-DC-5V-36V-400W-15A/20956954533', 'dual mosfet pwm trigger switch module 15a 400w'],
-  tc: ['Chip TC4427, 1 unidad', 'Un chip de 8 patas que ayuda al ESP32 a manejar los módulos MOSFET a alta frecuencia. Uno sirve para los dos motores.', 1.78, 'DigiKey', 'https://www.digikey.com/en/products/detail/microchip-technology/TC4427CPA/115309', 'TC4427 mosfet driver dip'],
-  knob: ['Regulador de velocidad con perilla, 30 A', 'Una cajita con una perilla, como el regulador de un ventilador: giras y los motores van más rápido o más lento.', 11.82, 'Walmart', W + 'DC-Motor-Speed-Controller-PWM-Controller-7-70V-30A-Adjustable-Regulator-12V-24V-36V-48V/21203718005', 'dc motor speed controller pwm 30a knob'],
-  lfp: ['Batería de litio-ferrofosfato (LiFePO4) 12 V 10 Ah, ExpertPower', 'Litio del tipo seguro: no se incendia como el de los celulares, trae protección interna contra cortos y sobrecarga, pesa 1,2 kg y guardada casi no pierde carga.', 49.99, 'Walmart', W + 'ExpertPower-12V-10Ah-Lithium-LiFePO4-Deep-Cycle-Rechargeable-Battery/15784205460', '12v 10ah lifepo4 battery'],
-  lfp7: ['Batería de litio-ferrofosfato (LiFePO4) 12 V 7 Ah', 'El mismo litio seguro, con protección interna contra cortos y sobrecarga. Marca poco conocida y la ficha no da las medidas: confirma que sea de 151 × 65 × 94 mm.', 22.98, 'Walmart', W + '12V-7-0Ah-LiFePO4-Battery-Built-in-BMS-Rechargeable-Lithium-Battery-Prefect-Solar-System-Rvs-Marine-Vans-Trailer-Trolling-Motor-Backup-Camping/20012557794', '12v 7ah lifepo4 battery'],
-  lfpc: ['Cargador de 14,6 V y 2 A para LiFePO4', 'Un cargador de pared como el de un portátil. Llena la batería en 4–5 horas y se apaga solo.', 14.24, 'Walmart', W + '14-6-Volt-2A-LiFePO4-Battery-Charger-12V-LiFePO4-Battery-Dual-Alligator-Clips-Connector-Talentcell-12V-Rechargeable-Lithium-Iron-Phosphate-Battery-Pa/20025800541', '14.6v 2a lifepo4 charger'],
-  jack: ['Enchufes de carga de panel 5,5 × 2,1 mm con tapa, 6 juegos', 'El enchufe redondo que va en la caja de control. Ahí se conecta el cargador sin sacar la batería.', 13.97, 'Walmart', W + 'mistyhony-6-Sets-5-5-x-2-1mm-DC-Power-Jack-Threaded-Female-Panel-Mount-Barrel-Connector-Adapter-Kit-with-Cover-Cap-OLA012/18826851908', 'panel mount dc jack 5.5 2.1 with cap'],
-  ds: ['Servo DS3218 de 20 kg, 180°', 'Un motorcito que no da vueltas: gira a un ángulo exacto y vuelve. Es el que empuja cada pelota hacia las ruedas.', 18.66, 'Walmart', W + '1-10-1-8-RC-Car-Digital-Servo-DS3218MG-High-Torque-20KG-Digital-Servo-For-RC-Car-Mechanical-Arm-Remote-Control-Equipment/1544974149', 'ds3218mg 20kg servo 180'],
-  mg996: ['Servo MG996R, 1 unidad', 'Servo de tamaño estándar con engranajes metálicos, con la mitad de fuerza que el DS3218.', 10.53, 'Walmart', W + 'MG996R-Large-Torque-Metal-Gear-Servo-for-RC-Helicopter-Car-Truck-Boat-Kids-Toy/14387305084', 'mg996r servo 180 degree'],
-  mg90: ['Servos MG90S, paquete de 4', 'Servo miniatura, del tamaño de una caja de fósforos. Mueve la compuerta que suelta una pelota a la vez.', 13.98, 'Walmart', W + '4Pcs-Updated-MG90S-Servo-Motor-LINKPAL-MG90S-Metal-Geared-RC-Micro-Servo-Motor-9G-Compatible-for-RC-Model-Helicopter-Airplane-Remote-Control/268868020', 'mg90s metal gear micro servo 180'],
-  hall: ['Sensores Hall KY-003, paquete de 6', 'Una plaquita que detecta cuando le pasa un imán por delante. Con un imán pegado a la rueda, cuenta las vueltas.', 6.99, 'Walmart', W + '6Pieces-KY-003-A3144-Metal-Hall-Sensors-Module-Digital-Voltages-Output/21226001219', 'ky-003 a3144 hall sensor module'],
-  iman: ['Imanes de neodimio de 6 × 3 mm, 100 unidades', 'Imanes pequeños y muy fuertes. Va uno en cada rueda para el sensor; sobran muchos.', 10.44, 'Walmart', W + 'Luxtrada-Lots-100packs-6mm-X-3mm-Neodymium-Disc-Strong-Rare-Neodymium-Earth-N52-Small-Fridge-Magnets/838386762', 'neodymium disc magnets 6x3mm'],
-  dev: ['Placa ESP32 (ESP-WROOM-32), 1 unidad', 'El cerebro: un computador diminuto con WiFi y Bluetooth que se programa por USB. Es lo que usarías en vez de un Arduino.', 12.99, 'Walmart', W + '1pcs-ESP-WROOM-32-Development-Board/2460245042', 'esp32 wroom-32 development board'],
-  c3: ['Placas ESP32-C3 SuperMini, paquete de 5', 'El mismo cerebro en versión del tamaño de una estampilla. Solo lo encontré en paquete de 5.', 18.99, 'Walmart', W + '5pcs-Type-C-ESP32-C3-Development-Board-ESP32-C3-Mini-WiFi-Bluetooth-160MHz-Running-Frequency-2-4GHz-Wi-Fi-Bluetooth-5-0-ESP32-C3-Super-Mini-Arduino/20832551685', 'esp32-c3 supermini'],
-  hub: ['Acoples de aluminio para eje de 5 mm, paquete de 2', 'Un disco metálico que se aprieta al eje del motor con un tornillito y trae 4 agujeros para atornillarle la rueda.', 11.49, 'Pololu', 'https://www.pololu.com/product/1998', '5mm flange shaft coupling hub'],
-  lm: ['Reductores de voltaje LM2596, paquete de 2', 'Una plaquita que baja los 12 V de la batería a los 5 V que usan el ESP32 y el servo.', 7.99, 'Walmart', W + 'Maxmoral-2pcs-DC-DC-Buck-Converter-Power-Module-3A-Adjustable-Step-Down-LM2596-Voltage-Regulator-24V-to-12V-5V-3V/2697563563', 'lm2596 buck converter module'],
-  cap: ['Condensadores de 1000 µF 25 V, paquete de 10', 'Un cilindrito que guarda un poco de energía. Evita que el ESP32 se reinicie cuando el servo arranca.', 7.09, 'Walmart', W + 'E-Projects-Radial-Electrolytic-Capacitor-1000uF-25V-105-C-Pack-of-10/12184771886', '1000uf 25v electrolytic capacitor'],
-  sch: ['Diodos Schottky de 15 A, paquete de 5', 'Una pieza que deja pasar la corriente en un solo sentido. Protege la electrónica del golpe eléctrico del motor al apagarse.', 7.49, 'Walmart', W + 'Uxcell-5Pcs-15SQ045-Schottky-Rectifiers-Diode-15A-45V-R-6-High-Current-Electronic-Direct-Plug-in-Rectifiers-Diodes/13890719202', '15sq045 schottky diode'],
-  pf: ['Portafusibles en línea, paquete de 5', 'Un cable con una cápsula donde va el fusible. Va entre la batería y todo lo demás.', 8.99, 'Walmart', W + '5pcs-14-GAUGE-ATC-FUSE-HOLDER-IN-LINE-AWG-WIRE-COPPER-12V-POWER-BLADE/682524084', 'inline atc fuse holder 14 awg'],
-  fus: ['Fusibles de 15 A, paquete de 5', 'Los fusibles de carro, azules. Se queman si algo hace corto y así no se quema el cable.', 4.59, 'Walmart', W + 'EverStart-15-Amp-ATC-Blade-Fuses-UL-Recognized-Automotive-Fuses-5-pack/18763806985', '15 amp atc blade fuse'],
-  sw: ['Interruptor de 20 A con cables', 'El interruptor general de encendido, redondo y con luz.', 8.99, 'Walmart', W + 'Nilight-1PC-Round-Rocker-Switch-Shell-12V-24V-20A-Green-LED-Toggle-swtich-16AWG-Wires-SPST-3Pin-2-Position-Car-Truck-Vehicle-Boat-Marine-Rocker-Contr/18690469414', '12v 20a round rocker switch'],
-  btn: ['Botones pulsadores de 16 mm, paquete de 2', 'Un botón metálico que solo actúa mientras lo aprietas. Sirve para arrancar y para parar de emergencia.', 7.99, 'Walmart', W + 'Nilight-16mm-Momentary-Push-Button-Switch-12V-Waterproof-Black-Metal-Round-Starter-Power-Switches-2PCS-2-Pin-Screw-Terminal-Car-Truck-Horn-Boat-Marin/18719865012', '16mm momentary push button switch'],
-  buz: ['Zumbadores de 5 V, paquete de 10', 'Un pito pequeño. Avisa un segundo antes de que salga cada pelota.', 9.46, 'Walmart', W + 'Uxcell-10-Pcs-Active-Buzzer-DC-5V-9x5-5mm-5mm-Pitch-Electric-Tone-Buzzer-Alarm-Piezo-Beep-Sounder-Continuous-Sound-Beep-Computer-Physics-Circuits-Ala/19420804685', '5v active buzzer'],
-  wire: ['Cable de silicona 16 AWG, 5 m rojo + 5 m negro', 'El cable de potencia. El de silicona es flexible y aguanta calor.', 13.99, 'Walmart', W + 'MMOBIEL-16-AWG-Silicone-Wire-16-4FT-600V-Red-Black/19502515384', '16 awg silicone wire red black'],
-  xt: ['Conectores XT60, 10 pares', 'Enchufes amarillos que solo entran en un sentido. Sirven para conectar y desconectar la batería sin equivocarse.', 6.92, 'Walmart', W + '10-Pairs-XT60-Male-Female-Bullet-Connectors-Plug-Repair-Part-for-RC-Drone-Multirotor-FPV-Racing-Battery/16115818834', 'xt60 connectors pairs'],
-  tor: ['Surtido de tornillos y tuercas M2–M5', 'Caja con tornillos de varias medidas. Solo se usan en el cabezal, donde van los motores.', 13.99, 'Walmart', W + '1407Pcs-Metric-Hex-Nut-Bolt-Assortment-Kit-M2-M3-M4-M5-304-Stainless-Steel-Assorted-Screws-Nut-Bolt-Washer-Set-4-Hex-Wrench-Tweezers-Length-4-25-mm/20599365891', 'm3 m4 screw nut assortment kit'],
-  petg: ['Filamento PETG blanco o gris, rollo de 1 kg', 'El plástico con el que se imprime toda la estructura.', 13.99, 'Elegoo', 'https://us.elegoo.com/products/rapid-petg-filament-1-75mm-colored-1kg', 'petg filament 1.75mm 1kg white'],
-  tpu: ['Filamento TPU 95A, rollo de 1 kg', 'Plástico flexible, como caucho duro. Con él se imprimen la banda de las ruedas y los pies.', 17.99, 'Elegoo', 'https://us.elegoo.com/products/tpu-filament-1-75mm-colored-1kg', 'tpu 95a filament 1.75mm 1kg'],
-  tpus: ['Filamento TPU 95A, rollo de 250 g', 'Plástico flexible en rollo pequeño; para los tres pies alcanza de sobra.', 14.99, 'Walmart', W + 'TPU-Filament-1-75mm-Flexible-95A-TPU-250g-Spool-Dimensional-Accuracy-0-03mm-Fit-Most-FDM-Printer-white/21022521406', 'tpu 95a filament 250g'],
-  aa: ['Pilas AA recargables Rayovac, paquete de 4', 'Pilas AA normales, pero recargables (NiMH). No son de litio.', 10.96, 'Walmart', W + 'Rayovac-Rechargeable-AA-Batteries-4-Pack-NiMH-Double-A-Batteries/14860663', 'aa nimh rechargeable batteries 4 pack'],
-  aak: ['Cargador Energizer con 4 pilas AA recargables', 'El cargador de pared y las cuatro pilas, juntos.', 26.46, 'Walmart', W + 'Energizer-Rechargeable-AA-and-AAA-Battery-Charger-Recharge-Pro-with-4-AA-NiMH-Rechargeable-Batteries/37243236', 'energizer recharge pro charger 4 aa'],
-  epoxi: ['Epoxi transparente de dos componentes, 2 jeringas de 25 ml', 'Pegamento que se mezcla al usarlo y queda duro como el plástico. Para las uniones que cargan peso.', 13.56, 'Walmart', 'https://www.walmart.com/search?q=gorilla+epoxy+clear+0.85+oz+2+pack', 'gorilla 2 part epoxy clear 0.85 oz 2 pack', 1],
-  ca: ['Cianoacrilato en gel, tubo de 15 g', 'El pegamento instantáneo de siempre, en gel para que no chorree. Para las uniones que no cargan peso y para el TPU.', 5.90, 'Walmart', 'https://www.walmart.com/search?q=gorilla+super+glue+gel+15g', 'gorilla super glue gel 15g', 1],
-  proto: ['Protoboard de 830 puntos con 65 cables', 'Una tabla con agujeros donde se conecta todo sin soldar, para probar la electrónica antes de meterla en la caja.', 10.07, 'Walmart', 'https://www.walmart.com/search?q=mb102+breadboard+830+jumper+wires+kit', 'mb102 breadboard 830 jumper wires kit', 1],
-  grasa: ['Grasa de silicona, tubo de 85 g', 'Grasa que no daña el plástico. Va en el anillo sobre el que gira el cabezal.', 18.49, 'Walmart', 'https://www.walmart.com/search?q=super+lube+92003+silicone+grease+3+oz', 'super lube silicone grease 3 oz', 1],
-  hold: ['Portapilas de 4 AA con interruptor, paquete de 2', 'Una cajita con tapa donde van las 4 pilas, con interruptor y dos cables.', 7.44, 'Walmart', W + 'XIBUFE-Pack-of-2-4-Aa-6V-Battery-Holder-with-Switch-4X-1-5V-Aa-Battery-Holder-with-Leads-and-Switch-Reliable-4-Aa-Battery-Holder-with-Leads/21184815440', '4 aa battery holder with switch'],
+  m775p: ['Motores 775 con doble rodamiento, paquete de 2', 'El motor que hace girar cada rueda. Es un cilindro metálico del tamaño de una lata pequeña, con un eje de 5 mm.', 29.88, 'Walmart', 'https://www.walmart.com/ip/2X-775-High-Speed-High-Torque-DC-Motor-12V-24V-Dual-Ball-Bearing-Motor/21249704069', '775 dc motor 12v double ball bearing 2 pack', 'Hacia el 30 dic', 'eBay: $21,65 cada uno'],
+  m775s: ['Motor 775 de 12 V y 12.000 rpm, 1 unidad', 'El mismo tipo de motor, vendido suelto y con las revoluciones escritas en la ficha.', 18.16, 'Walmart', 'https://www.walmart.com/ip/775-Micro-DC-Electric-Motor-12V-100W-High-Speed-12000-RPM-Large-Torque-Round-Shaft-Motor-0-2-5-mm-Shaft-3-86-98-mm-Length-DIY-Power-Tools-Fans-Applia/21522503460', '775 dc motor 12v 12000rpm 5mm shaft', 'Hacia el 28 dic', 'eBay: $25,35'],
+  b3536: ['Motor sin escobillas 3536 de 1000 KV, 1 unidad', 'Motor de aeromodelo: más potente y duradero que el 775, pero necesita un controlador propio (ESC).', 34.92, 'eBay', 'https://www.ebay.com/itm/307234694471', '3536 1000kv brushless outrunner motor', 'Envío gratis', 'Walmart: $36,32, hacia el 21 dic'],
+  b5010: ['Motor sin escobillas 5010 de 750 KV, 1 unidad', 'Motor de dron, plano y ancho. Toda la carcasa gira, así que la rueda se atornilla directo encima.', 25.81, 'Walmart', 'https://www.walmart.com/ip/Lazsy-5010-750KV-High-Torque-Brushless-Motor-for-MultiCopter-QuadCopter-Multi/20602369717', '5010 750kv brushless motor', 'Hacia el 23 dic, más $2 de envío', 'eBay: $29,99'],
+  esc: ['Controlador ESC de 40 A, 1 unidad', 'La cajita que maneja un motor sin escobillas. Recibe la orden del ESP32 y le da la potencia al motor.', 10.45, 'Walmart', 'https://www.walmart.com/ip/14367615745', '40a brushless esc 2-4s bec', 'Hacia el 19 dic', 'eBay: $18,39'],
+  bts: ['Módulos BTS7960 de 43 A, paquete de 2', 'Una placa con disipador que regula cuánta potencia le llega a un motor 775. El ESP32 le dice a qué velocidad. Va una por motor.', 14.99, 'eBay', 'https://www.ebay.com/itm/227342070956', 'bts7960 43a motor driver module', 'Envío gratis', 'Walmart: 2 por $15,99, hacia el 18 dic'],
+  mos: ['Módulos MOSFET de 15 A, paquete de 6', 'Un interruptor electrónico muy simple: prende y apaga el motor miles de veces por segundo para regular la velocidad.', 9.1, 'Walmart', 'https://www.walmart.com/ip/6-Pack-High-Power-MOSFET-Trigger-Drive-Module-for-PWM-Control-0-20KHz-DC-5V-36V-400W-15A/20956954533', 'dual mosfet pwm trigger switch module 15a 400w', 'Hacia el 23 dic', 'eBay: $9,49'],
+  tc: ['Chip TC4427, 1 unidad', 'Un chip de 8 patas que ayuda al ESP32 a manejar los módulos MOSFET a alta frecuencia. Uno sirve para los dos motores.', 1.78, 'DigiKey', 'https://www.digikey.com/en/products/detail/microchip-technology/TC4427CPA/115309', 'TC4427 mosfet driver dip', 'Envío aparte, sin verificar', ''],
+  knob: ['Regulador de velocidad con perilla, 30 A', 'Una cajita con una perilla, como el regulador de un ventilador: giras y los motores van más rápido o más lento.', 11.82, 'Walmart', 'https://www.walmart.com/ip/DC-Motor-Speed-Controller-PWM-Controller-7-70V-30A-Adjustable-Regulator-12V-24V-36V-48V/21203718005', 'dc motor speed controller pwm 30a knob', 'Hacia el 16 dic', 'eBay: $12,05'],
+  lfp: ['Batería de litio-ferrofosfato (LiFePO4) 12 V 10 Ah, ECOBOSS', 'Litio del tipo seguro: no se incendia como el de los celulares y trae protección interna. Confirma en la ficha que mida 151 × 65 × 94 mm, o no entra en la cuna.', 29.99, 'Walmart', 'https://www.walmart.com/ip/21509320272', '12v 10ah lifepo4 battery', 'Hacia el 16 dic', 'eBay: $28,99 · ExpertPower en Walmart: $49,99'],
+  lfp7: ['Batería de litio-ferrofosfato (LiFePO4) 12 V 7 Ah', 'El mismo litio seguro, con protección interna contra cortos y sobrecarga. Marca poco conocida y la ficha no da las medidas: confirma que sea de 151 × 65 × 94 mm.', 18.99, 'eBay', 'https://www.ebay.com/itm/127104228813', '12v 7ah lifepo4 battery', 'Envío gratis', 'Walmart: $22,98, hacia el 16 dic'],
+  lfpc: ['Cargador de 14,6 V y 2 A para LiFePO4', 'Un cargador de pared como el de un portátil. Llena la batería en 4–5 horas y se apaga solo.', 14.24, 'Walmart', 'https://www.walmart.com/ip/14-6-Volt-2A-LiFePO4-Battery-Charger-12V-LiFePO4-Battery-Dual-Alligator-Clips-Connector-Talentcell-12V-Rechargeable-Lithium-Iron-Phosphate-Battery-Pa/20025800541', '14.6v 2a lifepo4 charger', 'Hacia el 12 dic', 'eBay: $16,94'],
+  jack: ['Enchufes de carga de panel 5,5 × 2,1 mm con tapa, 10 unidades', 'El enchufe redondo que va en la caja de control. Ahí se conecta el cargador sin sacar la batería.', 6.99, 'eBay', 'https://www.ebay.com/itm/366801371214', 'panel mount dc jack 5.5 2.1 with cap', 'Envío gratis', 'Walmart: 8 por $6,49, sin tapa'],
+  ds: ['Servo DS3218 de 20 kg, 180°', 'Un motorcito que no da vueltas: gira a un ángulo exacto y vuelve. Es el que empuja cada pelota hacia las ruedas.', 16.95, 'eBay', 'https://www.ebay.com/itm/276097973312', 'ds3218mg 20kg servo 180', 'En 2 a 4 días', 'Walmart: $18,66, hacia el 22 dic'],
+  mg996: ['Servo MG996R, 1 unidad', 'Servo de tamaño estándar con engranajes metálicos, con la mitad de fuerza que el DS3218.', 8.99, 'eBay', 'https://www.ebay.com/itm/227486751040', 'mg996r servo 180 degree', 'Envío gratis', 'Walmart: $10,53, hacia el 22 dic'],
+  mg90: ['Servo MG90S, 1 unidad', 'Servo miniatura, del tamaño de una caja de fósforos. Mueve la compuerta que suelta una pelota a la vez.', 5.59, 'eBay', 'https://www.ebay.com/itm/227486749665', 'mg90s metal gear micro servo 180', 'Envío gratis', 'Walmart: 4 por $13,98'],
+  hall: ['Sensores Hall KY-003, paquete de 8', 'Una plaquita que detecta cuando le pasa un imán por delante. Con un imán pegado a la rueda, cuenta las vueltas.', 8.99, 'eBay', 'https://www.ebay.com/itm/206605088958', 'ky-003 a3144 hall sensor module', 'Envío gratis', 'Walmart: 6 por $6,99 más $2,99 de envío'],
+  iman: ['Imanes de neodimio de 6 × 3 mm, 100 unidades', 'Imanes pequeños y muy fuertes. Va uno en cada rueda para el sensor; sobran muchos.', 9.99, 'eBay', 'https://www.ebay.com/itm/311570370337', 'neodymium disc magnets 6x3mm', 'Envío gratis', 'Walmart: $10,44, hacia el 17 dic'],
+  dev: ['Placas ESP32 (ESP-WROOM-32) con USB-C, paquete de 2', 'El cerebro: un computador diminuto con WiFi y Bluetooth que se programa por USB. Es lo que usarías en vez de un Arduino.', 12.59, 'Walmart', 'https://www.walmart.com/ip/19686671148', 'esp32 wroom-32 development board', 'En existencia; fecha sin verificar', 'eBay: 1 por $12,99'],
+  c3: ['Placa ESP32-C3 SuperMini, 1 unidad', 'El mismo cerebro en versión del tamaño de una estampilla.', 4.75, 'eBay', 'https://www.ebay.com/itm/227493844603', 'esp32-c3 supermini', 'Envío gratis', 'Walmart: 5 por $18,99'],
+  hub: ['Acoples de brida para eje de 5 mm, paquete de 4', 'Un disco metálico que se aprieta al eje del motor con un tornillito y trae agujeros para atornillarle la rueda. Mide la separación de los agujeros antes de imprimir el núcleo.', 9.48, 'eBay', 'https://www.ebay.com/itm/800982580335', '5mm flange shaft coupling hub', 'Envío gratis', 'Pololu: 2 por $11,49 más envío, con medidas publicadas'],
+  lm: ['Reductores de voltaje LM2596, paquete de 2', 'Una plaquita que baja los 12 V de la batería a los 5 V que usan el ESP32 y el servo.', 4.99, 'eBay', 'https://www.ebay.com/itm/227416244917', 'lm2596 buck converter module', 'Envío gratis', 'Walmart: $7,99, hacia el 28 dic'],
+  cap: ['Condensadores de 1000 µF 25 V, paquete de 5', 'Un cilindrito que guarda un poco de energía. Evita que el ESP32 se reinicie cuando el servo arranca.', 4.79, 'eBay', 'https://www.ebay.com/itm/283792645106', '1000uf 25v electrolytic capacitor', 'Envío gratis', 'Walmart: 10 por $7,09, hacia el 14 dic'],
+  sch: ['Diodos Schottky de 15 A, paquete de 5', 'Una pieza que deja pasar la corriente en un solo sentido. Protege la electrónica del golpe eléctrico del motor al apagarse.', 7.49, 'Walmart', 'https://www.walmart.com/ip/Uxcell-5Pcs-15SQ045-Schottky-Rectifiers-Diode-15A-45V-R-6-High-Current-Electronic-Direct-Plug-in-Rectifiers-Diodes/13890719202', '15sq045 schottky diode', 'Hacia el 21 dic', 'eBay: 25 por $8,46'],
+  pf: ['Portafusible en línea EverStart, 1 unidad', 'Un cable con una cápsula donde va el fusible. Va entre la batería y todo lo demás.', 4.22, 'Walmart', 'https://www.walmart.com/ip/18734411595', 'inline atc fuse holder 14 awg', 'Hacia el 15 dic; envío gratis desde $35', 'eBay: 3 por $7,95'],
+  fus: ['Fusibles de 15 A, paquete de 5', 'Los fusibles de carro, azules. Se queman si algo hace corto y así no se quema el cable.', 3.98, 'eBay', 'https://www.ebay.com/itm/285947961581', '15 amp atc blade fuse', 'Envío gratis', 'Walmart: $4,59, hacia el 14 dic'],
+  sw: ['Interruptor de 20 A con cables', 'El interruptor general de encendido, redondo y con luz.', 7.99, 'eBay', 'https://www.ebay.com/itm/127653885162', '12v 20a round rocker switch', 'Envío gratis', 'Walmart: $8,99, hacia el 18 dic'],
+  btn: ['Botones pulsadores de 16 mm, paquete de 2', 'Un botón metálico que solo actúa mientras lo aprietas. Sirve para arrancar y para parar de emergencia.', 7.99, 'Walmart', 'https://www.walmart.com/ip/Nilight-16mm-Momentary-Push-Button-Switch-12V-Waterproof-Black-Metal-Round-Starter-Power-Switches-2PCS-2-Pin-Screw-Terminal-Car-Truck-Horn-Boat-Marin/18719865012', '16mm momentary push button switch', 'Hacia el 18 dic', 'eBay: 10 sin cable por $7,99'],
+  buz: ['Zumbadores de 5 V, paquete de 10', 'Un pito pequeño. Avisa un segundo antes de que salga cada pelota.', 4.95, 'eBay', 'https://www.ebay.com/itm/287425565230', '5v active buzzer', 'Envío gratis', 'Walmart: $9,46, hacia el 19 dic'],
+  wire: ['Cable de silicona 16 AWG, 5 m rojo + 5 m negro', 'El cable de potencia. El de silicona es flexible y aguanta calor.', 13.99, 'Walmart', 'https://www.walmart.com/ip/MMOBIEL-16-AWG-Silicone-Wire-16-4FT-600V-Red-Black/19502515384', '16 awg silicone wire red black', 'Hacia el 14 dic', 'eBay: 3 m + 3 m por $11,75, última unidad'],
+  xt: ['Conectores XT60, 10 pares', 'Enchufes amarillos que solo entran en un sentido. Sirven para conectar y desconectar la batería sin equivocarse.', 6.49, 'eBay', 'https://www.ebay.com/itm/126736448227', 'xt60 connectors pairs', 'Envío gratis', 'Walmart: $6,92, hacia el 16 dic'],
+  tor: ['Surtido de tornillos y tuercas M2–M5', 'Caja con tornillos de varias medidas. Solo se usan en el cabezal, donde van los motores.', 13.99, 'Walmart', 'https://www.walmart.com/ip/1407Pcs-Metric-Hex-Nut-Bolt-Assortment-Kit-M2-M3-M4-M5-304-Stainless-Steel-Assorted-Screws-Nut-Bolt-Washer-Set-4-Hex-Wrench-Tweezers-Length-4-25-mm/20599365891', 'm3 m4 screw nut assortment kit', 'Hacia el 12 dic', 'eBay: 320 piezas por $7,73'],
+  petg: ['Filamento PETG blanco Creality CR-PETG, rollo de 1 kg', 'El plástico con el que se imprime toda la estructura.', 10.99, 'eBay', 'https://www.ebay.com/itm/357922675022', 'petg filament 1.75mm 1kg white', 'Envío gratis; quedan pocos', 'Walmart (Comgrow, gris): $12,99 · Elegoo: $13,99, envío sin verificar'],
+  tpu: ['Filamento TPU 95A Geeetech, rollo de 1 kg', 'Plástico flexible, como caucho duro. Con él se imprimen la banda de las ruedas y los pies.', 17.49, 'Walmart', 'https://www.walmart.com/ip/11604872889', 'tpu 95a filament 1.75mm 1kg', 'Hacia el 12 dic', 'Elegoo: $17,99, envío sin verificar'],
+  tpus: ['Filamento TPU 95A, rollo de 250 g', 'Plástico flexible en rollo pequeño; para los tres pies alcanza de sobra.', 14.99, 'Walmart', 'https://www.walmart.com/ip/TPU-Filament-1-75mm-Flexible-95A-TPU-250g-Spool-Dimensional-Accuracy-0-03mm-Fit-Most-FDM-Printer-white/21022521406', 'tpu 95a filament 250g', 'Hacia el 18 dic', 'El rollo de 1 kg cuesta $17,49'],
+  aa: ['Pilas AA recargables Rayovac, paquete de 4', 'Pilas AA normales, pero recargables (NiMH). No son de litio.', 10.96, 'Walmart', 'https://www.walmart.com/ip/Rayovac-Rechargeable-AA-Batteries-4-Pack-NiMH-Double-A-Batteries/14860663', 'aa nimh rechargeable batteries 4 pack', 'Hoy, recogiendo en tienda', ''],
+  aak: ['Cargador Rayovac con 4 pilas AA recargables', 'El cargador de pared y las cuatro pilas, juntos.', 13.88, 'Walmart', 'https://www.walmart.com/ip/914022076', 'energizer recharge pro charger 4 aa', 'Hoy, recogiendo en tienda', 'Energizer: $26,46'],
+  epoxi: ['Epoxi transparente J-B Weld ClearWeld, jeringa de 25 ml', 'Pegamento que se mezcla al usarlo y queda duro como el plástico. Para las uniones que cargan peso.', 5.41, 'Walmart', 'https://www.walmart.com/ip/23848096', 'gorilla 2 part epoxy clear 0.85 oz 2 pack', 'Hoy, recogiendo en tienda', 'Gorilla: $6,78'],
+  ca: ['Cianoacrilato en gel Loctite, 4 g', 'El pegamento instantáneo de siempre, en gel para que no chorree. Para las uniones que no cargan peso y para el TPU.', 3.1, 'Walmart', 'https://www.walmart.com/ip/19289668', 'gorilla super glue gel 15g', 'Hoy, recogiendo en tienda', ''],
+  proto: ['Protoboards con cables: 4 tablas y 120 cables', 'Una tabla con agujeros donde se conecta todo sin soldar, para probar la electrónica antes de meterla en la caja.', 12.39, 'eBay', 'https://www.ebay.com/itm/407419850056', 'mb102 breadboard 830 jumper wires kit', 'Envío gratis', 'Walmart: $11,97, envío sin verificar'],
+  grasa: ['Grasa de silicona AGS Sil-Glyde, tubo de 14 g', 'Grasa que no daña el plástico. Va en el anillo sobre el que gira el cabezal.', 4.46, 'Walmart', 'https://www.walmart.com/ip/17875904030', 'super lube silicone grease 3 oz', 'En existencia; fecha sin verificar', 'Super Lube de 85 g: $18,49'],
+  hold: ['Portapilas de 4 AA con interruptor, paquete de 2', 'Una cajita con tapa donde van las 4 pilas, con interruptor y dos cables.', 7.44, 'Walmart', 'https://www.walmart.com/ip/XIBUFE-Pack-of-2-4-Aa-6V-Battery-Holder-with-Switch-4X-1-5V-Aa-Battery-Holder-with-Leads-and-Switch-Reliable-4-Aa-Battery-Holder-with-Leads/21184815440', '4 aa battery holder with switch', 'Hacia el 22 dic', ''],
+  bolso: ['Bolso deportivo de 61 cm, 55 litros', 'Un bolso de gimnasio con correa al hombro. Ahí va la máquina desarmada.', 13.49, 'Walmart', 'https://www.walmart.com/ip/635703010', 'duffel bag 24 inch 55 liter', 'Hacia el 11 dic', ''],
 };
 const CFG = {
   lanzador: {
@@ -589,13 +590,13 @@ const CFG = {
         { k: 'm3536', n: '2 motores sin escobillas 3536 + 2 controladores', it: [['b3536', 2], ['esc', 2]], d: 'Similar al 5010 y más caro. La ficha no confirma que el eje sea de 5 mm.', ro: 0.62, rc: 0.13, fuse: 15, bl: 1 },
       ] },
       { id: 'driver', t: 'Control de los motores', o: [
-        { k: 'bts', n: '2 módulos BTS7960', it: [['bts', 2]], d: 'Recomendado. Regula fino, mide la corriente y puede frenar las ruedas.', def: 1 },
+        { k: 'bts', n: '2 módulos BTS7960', it: [['bts', 1]], d: 'Recomendado. Regula fino, mide la corriente y puede frenar las ruedas.', def: 1 },
         { k: 'mos', n: 'Módulos MOSFET + chip TC4427', it: [['mos', 1], ['tc', 1]], d: 'Más barato, pero no frena: al apagar, las ruedas siguen girando varios segundos.' },
         { k: 'knob', n: 'Regulador con perilla', it: [['knob', 1]], d: 'Sin programar la velocidad: una perilla para los dos motores. Pierdes el control desde el celular.', manual: 1 },
       ] },
       { id: 'power', t: 'Energía', o: [
         { k: 'lfp7', n: 'Batería LiFePO4 12 V 7 Ah + cargador + enchufe de carga', it: [['lfp7', 1], ['lfpc', 1], ['jack', 1]], d: 'Recomendada: la más barata. Se carga enchufando el cargador a la caja de control, como un portátil, sin sacar la batería.', wh: 76, kg: 0.9, def: 1 },
-        { k: 'lfp', n: 'Batería LiFePO4 12 V 10 Ah ExpertPower + cargador + enchufe de carga', it: [['lfp', 1], ['lfpc', 1], ['jack', 1]], d: 'Marca conocida y un 50 % más de autonomía, por $27 más.', wh: 115, kg: 1.2 },
+        { k: 'lfp', n: 'Batería LiFePO4 12 V 10 Ah + cargador + enchufe de carga', it: [['lfp', 1], ['lfpc', 1], ['jack', 1]], d: 'Un 50 % más de autonomía por $11 más.', wh: 115, kg: 1.2 },
       ] },
       { id: 'servo', t: 'Servo empujador', o: [
         { k: 'ds', n: 'DS3218 de 20 kg', it: [['ds', 1]], d: 'Recomendado. Mete la pelota aunque esté húmeda o con polvo.', def: 1 },
@@ -606,11 +607,11 @@ const CFG = {
         { k: 'no', n: 'Sin sensor', it: [], d: 'Hay que esperar unos 3 segundos entre pelotas a que las ruedas recuperen solas.' },
       ] },
       { id: 'mcu', t: 'Controlador', o: [
-        { k: 'dev', n: 'ESP32 normal', it: [['dev', 1]], d: 'Recomendado para empezar: se vende suelto y es más fácil de cablear.', def: 1 },
-        { k: 'c3', n: 'ESP32-C3 SuperMini', it: [['c3', 1]], d: 'Más pequeño. Conviene si vas a fabricar varias máquinas, porque viene en paquete de 5.' },
+        { k: 'dev', n: 'ESP32 normal', it: [['dev', 1]], d: 'Recomendado para empezar: es más fácil de cablear.', def: 1 },
+        { k: 'c3', n: 'ESP32-C3 SuperMini', it: [['c3', 1]], d: 'Más pequeño y más barato, pero hay que soldarle los cables.' },
       ] },
     ],
-    fixed: [['hub', 1], ['lm', 1], ['cap', 1], ['sch', 1], ['pf', 1], ['fus', 1], ['sw', 1], ['btn', 1], ['buz', 1], ['wire', 1], ['xt', 1], ['tor', 1], ['proto', 1], ['epoxi', 1], ['ca', 1], ['petg', 4], ['tpu', 1]],
+    fixed: [['hub', 1], ['lm', 1], ['cap', 1], ['sch', 1], ['pf', 1], ['fus', 1], ['sw', 1], ['btn', 1], ['buz', 1], ['wire', 1], ['xt', 1], ['tor', 1], ['proto', 1], ['epoxi', 2], ['ca', 2], ['petg', 4], ['tpu', 1]],
     kg: 3.6,
   },
   alimentador: {
@@ -620,8 +621,8 @@ const CFG = {
         { k: 't4', n: 'Mástil de 4 tubos', it: [['petg', 5]], d: 'Rebote bajo, a ~0,6 m. Las piezas pesan 3,7 kg de PETG.' },
       ] },
       { id: 'servo', t: 'Servo de la compuerta', o: [
-        { k: 'mg90', n: 'MG90S', it: [['mg90', 1]], d: 'Suficiente: las pelotas casi no hacen fuerza sobre la compuerta. Viene en paquete de 4.', def: 1 },
-        { k: 'mg996', n: 'MG996R', it: [['mg996', 1]], d: 'Más fuerza si alguna pelota se traba, y se vende suelto.' },
+        { k: 'mg90', n: 'MG90S', it: [['mg90', 1]], d: 'Suficiente: las pelotas casi no hacen fuerza sobre la compuerta.', def: 1 },
+        { k: 'mg996', n: 'MG996R', it: [['mg996', 1]], d: 'Más fuerza si alguna pelota se traba.' },
       ] },
       { id: 'power', t: 'Energía', o: [
         { k: 'aac', n: '4 pilas AA recargables + cargador + portapilas', it: [['aak', 1], ['hold', 1]], d: '12–14 horas por carga.', def: 1 },
@@ -629,15 +630,15 @@ const CFG = {
         { k: 'pb', n: 'Batería portátil de celular que ya tengas', it: [], d: 'Muchas se apagan solas con tan poco consumo; pruébala antes.' },
       ] },
       { id: 'mcu', t: 'Controlador', o: [
-        { k: 'dev', n: 'ESP32 normal', it: [['dev', 1]], d: 'Recomendado para empezar: se vende suelto y es más fácil de cablear.', def: 1 },
-        { k: 'c3', n: 'ESP32-C3 SuperMini', it: [['c3', 1]], d: 'Más pequeño. Viene en paquete de 5.' },
+        { k: 'dev', n: 'ESP32 normal', it: [['dev', 1]], d: 'Recomendado para empezar: es más fácil de cablear.', def: 1 },
+        { k: 'c3', n: 'ESP32-C3 SuperMini', it: [['c3', 1]], d: 'Más pequeño y más barato, pero hay que soldarle los cables.' },
       ] },
       { id: 'pies', t: 'Pies', o: [
         { k: 'tpu', n: 'Pies de TPU', it: [['tpus', 1]], d: 'No resbalan en cancha dura.', def: 1 },
         { k: 'petg', n: 'Pies de PETG con una banda de caucho pegada', it: [], d: 'Sirve si no quieres comprar TPU.' },
       ] },
     ],
-    fixed: [['cap', 1], ['btn', 1], ['buz', 1], ['wire', 1], ['proto', 1], ['epoxi', 1], ['ca', 1]],
+    fixed: [['cap', 1], ['btn', 1], ['buz', 1], ['wire', 1], ['proto', 1], ['epoxi', 2], ['ca', 2]],
     kg: 4.3,
   },
 };
@@ -675,9 +676,9 @@ function cfg() {
   const fx = sumIt(c.fixed); total += fx; buy.push(...c.fixed);
   rows += `<tr><td>Lo que va siempre (${c.fixed.length} artículos, abajo)</td><td class="n">${usd(fx)}</td></tr>`;
   $('#bomTable').innerHTML = `<tbody>${rows}<tr class="total"><td>Total de materiales</td><td class="n">${usd(total)}</td></tr></tbody>`;
-  $('#buyTable').innerHTML = '<thead><tr><th>Qué comprar</th><th>Qué es</th><th class="n">Cant.</th><th class="n">Precio</th><th>Dónde</th></tr></thead><tbody>' + buy.map(([k, q]) => { const i = IT[k];
-    return `<tr><td><a href="${i[4]}" target="_blank" rel="noopener">${i[0]}</a></td><td>${i[1]}</td><td class="n">${q}</td><td class="n">${i[6] ? '~' : ''}${usd2(i[2] * q)}</td><td style="white-space:nowrap"><a href="${i[4]}" target="_blank" rel="noopener">${i[3]}</a> · <a href="https://www.amazon.com/s?k=${encodeURIComponent(i[5])}" target="_blank" rel="noopener">Amazon</a></td></tr>`; }).join('') +
-    `<tr class="total"><td>Total</td><td></td><td></td><td class="n">${usd2(total)}</td><td></td></tr></tbody>`;
+  $('#buyTable').innerHTML = '<thead><tr><th>Qué comprar</th><th>Qué es</th><th class="n">Cant.</th><th class="n">Precio</th><th>Dónde sale más barato</th><th>Entrega</th><th>Segunda opción</th></tr></thead><tbody>' + buy.map(([k, q]) => { const i = IT[k];
+    return `<tr><td><a href="${i[4]}" target="_blank" rel="noopener">${i[0]}</a></td><td>${i[1]}</td><td class="n">${q}</td><td class="n">${usd2(i[2] * q)}</td><td style="white-space:nowrap"><a href="${i[4]}" target="_blank" rel="noopener">${i[3]}</a></td><td>${i[6]}</td><td>${i[7]}${i[7] ? ' · ' : ''}<a href="https://www.amazon.com/s?k=${encodeURIComponent(i[5])}" target="_blank" rel="noopener">Amazon</a></td></tr>`; }).join('') +
+    `<tr class="total"><td>Total</td><td></td><td></td><td class="n">${usd2(total)}</td><td></td><td></td><td></td></tr></tbody>`;
   plastico(pick, buy);
   $('#extraCompra').innerHTML = ['Cautín y estaño, para soldar los cables cuando la electrónica pase a la caja de control.', 'Cable USB de datos para programar el ESP32. Muchos cables de carga no pasan datos.', 'Lija de grano 120 a 220, para ajustar encajes y preparar las caras antes de pegar.', 'Destornilladores pequeños y llaves Allen.',
     PROD == 'alimentador' ? 'Lastre: dos o tres botellas de 2 litros llenas de agua.' : 'Lastre: una bolsa que cierre bien, para llenarla con unos 3,5 kg de agua o arena en la cancha.', 'Pelotas de tenis: ' + (PROD == 'alimentador' ? '28 para llenar la espiral.' : '11 para llenar el riel.')].map((x) => `<li>${x}</li>`).join('');
@@ -870,7 +871,6 @@ function gear() {
 }
 
 /* ---------- bolso y transporte: aplica a los tres productos ---------- */
-IT.bolso = ['Bolso deportivo de 61 cm, 55 litros', 'Un bolso de gimnasio con correa al hombro. Ahí va la máquina desarmada.', 13.49, 'Walmart', W + '24-Inch-55-Liter-Multi-Pocket-Duffel-Bag-for-Men-Women-Sports-Gym-Traveling-and-Commuting-in-Black/1045250053', 'duffel bag 24 inch 55 liter'];
 const G_BOLSO = { id: 'bolso', t: 'Bolso de transporte', o: [
   { k: 'si', n: 'Bolso deportivo de 61 cm', it: [['bolso', 1]], d: 'Recomendado si la vas a vender: la máquina se entrega y se lleva en el bolso. Trailmaker de 24 pulgadas, 55 litros.', def: 1 },
   { k: 'no', n: 'Sin bolso', it: [], d: 'Si ya tienes un bolso de al menos 60 × 30 × 28 cm.' },
